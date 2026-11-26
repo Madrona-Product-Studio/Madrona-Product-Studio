@@ -6,22 +6,25 @@
 import { Link } from "react-router-dom";
 import { ctaClick } from "../../lib/analytics";
 import { HeroChart } from "./HeroChart";
-import { HeroRoute } from "./HeroRoute";
+import type { ReactNode } from "react";
+import { HeroRoute, type RouteStop } from "./HeroRoute";
 
-export function Hero() {
+export type HeroCopy = { kicker?: string; headline?: ReactNode; lede?: string; stops?: RouteStop[]; routeLabel?: string; seeHref?: string; seeLabel?: string };
+
+export function Hero({ kicker = "A Pacific Northwest studio", headline, lede, stops, routeLabel, seeHref = "#area-ai-operations", seeLabel = "See the work" }: HeroCopy = {}) {
   return <section className="v3-current-hero v3-hero-plain hw-hero">
     <div className="v3-shell v3-current-main">
       <div className="v3-home-copy v3-experiment-copy hw-copy">
-        <p className="v3-kicker">A Pacific Northwest studio</p>
-        <h1>Great digital work, <span>with AI built in.</span></h1>
-        <p className="v3-lede">We design websites and brands, build new products, and put AI to work inside your business: in your inbox, your paperwork, and your customer follow-up, with a person checking what matters.</p>
+        <p className="v3-kicker">{kicker}</p>
+        <h1>{headline ?? <>Great digital work, <span>with AI built in.</span></>}</h1>
+        <p className="v3-lede">{lede ?? "We design websites and brands, build new products, and put AI to work inside your business: in your inbox, your paperwork, and your customer follow-up, with a person checking what matters."}</p>
         <div className="v3-actions">
           <Link className="v3-btn v3-btn-primary" to="/connect" onClick={ctaClick("Get in touch", "/connect", "home-hero")}>Get in touch</Link>
-          <a className="v3-hero-text-link" href="#area-ai-operations" onClick={ctaClick("See the work", "#area-ai-operations", "home-hero")}>See the work <span aria-hidden="true">→</span></a>
+          <a className="v3-hero-text-link" href={seeHref} onClick={ctaClick(seeLabel, seeHref, "home-hero")}>{seeLabel} <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div className="v3-current-images" aria-hidden="true"><HeroChart /></div>
-      <div className="v3-hero-route-wrap"><HeroRoute /></div>
+      <div className="v3-hero-route-wrap"><HeroRoute stops={stops} label={routeLabel} /></div>
     </div>
   </section>;
 }

@@ -80,7 +80,7 @@ const CONFIG: LandingConfig = {
   headline: <>The invoices, inbox, and follow-up, <span>handled.</span> You just approve.</>,
   lede: "We set AI up on the tools you already use, in about two weeks. It does the routine work; anything that matters waits for you.",
   worksWith: ["Google Workspace", "Microsoft 365", "Gmail", "QuickBooks", "Square", "Gusto"],
-  alt: { label: "Or take the free two-minute read", to: "/ai-opportunities" },
+  alt: { label: "Or take the free two-minute read (beta)", to: "/ai-opportunities" },
   heroVisual: <MondayBrief />,
   changes: { heading: "Your week, before and after.", colAfter: "After setup", rows: CHANGES },
   path: { heading: "Start small. Go further only when it pays off.", steps: AI_PATH, timing: TIMING },

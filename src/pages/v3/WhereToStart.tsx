@@ -371,14 +371,14 @@ export default function WhereToStart() {
               {stage.kind === "opener" && (
                 <>
                   <AgentBubble>
-                    <span className="wts-copy-desktop">Answer a few taps and I'll assemble your read as we go. The last three you can skip. It's yours to keep either way.</span>
-                    <span className="wts-copy-mobile">Answer a few taps and I'll put your read together. The last three you can skip. It's yours to keep either way.</span>
+                    <span className="wts-copy-desktop">Answer a few taps and I'll assemble your read as we go. The last three you can skip. It's yours to keep either way. This is a beta, so it will get some things wrong; tell us when it does.</span>
+                    <span className="wts-copy-mobile">Answer a few taps and I'll put your read together. The last three you can skip. It's yours to keep either way. This is a beta; tell us when it gets something wrong.</span>
                   </AgentBubble>
                   <section ref={islandRef} className="sa-question sa-enter wts-island" aria-labelledby="wts-q">
                     <div className="wts-island-head">
                       <AgentMark className="wts-mark--island" />
                       <div>
-                        <p className="sa-count"><em>AI opportunity assessment</em><span aria-hidden="true"> · </span>Check all that apply</p>
+                        <p className="sa-count"><em>AI opportunity assessment</em><span aria-hidden="true"> · </span>Beta<span aria-hidden="true"> · </span>Check all that apply</p>
                         <h1 id="wts-q" ref={headingRef} tabIndex={-1}>Where does your week actually go?</h1>
                         <p className="sa-support">Tap everything that eats real time. We only ask about what you flag, then hand you a read you keep either way.</p>
                       </div>

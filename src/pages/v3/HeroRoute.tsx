@@ -36,7 +36,9 @@ const AREAS = [
 const X = [0.04, 0.62, 0.14, 0.78];
 const END_X = 0.45;
 
-export function HeroRoute() {
+export type RouteStop = { id: string; name: string; words: string; href?: string };
+
+export function HeroRoute({ stops = AREAS, label = "The four areas" }: { stops?: RouteStop[]; label?: string } = {}) {
   const ref = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -57,10 +59,10 @@ export function HeroRoute() {
     return () => { io.disconnect(); unregister(); };
   }, []);
 
-  return <nav ref={ref} className="hrt" aria-label="The four areas">
+  return <nav ref={ref} className="hrt" aria-label={label}>
     <ol>
-      {AREAS.map((a, i) => {
-        const last = i === AREAS.length - 1;
+      {stops.map((a: RouteStop, i) => {
+        const last = i === stops.length - 1;
         const x0 = X[i];
         const x1 = last ? END_X : X[i + 1];
         return <li key={a.id} className={last ? "hrt-stop is-last" : "hrt-stop"} style={{ "--i": i, "--x": x0, "--dx": x1 - x0 } as CSSProperties}>
@@ -68,7 +70,7 @@ export function HeroRoute() {
             <line x1={x0 * 100} y1="0" x2={x1 * 100} y2="100" vectorEffect="non-scaling-stroke" />
           </svg>
           <i className="hrt-mark" aria-hidden="true"><i /></i>
-          <a href={`#area-${a.id}`}>
+          <a href={a.href ?? `#area-${a.id}`}>
             <span className="hrt-dot" aria-hidden="true" data-chart-fix=""><i /></span>
             <span className="hrt-lead" aria-hidden="true" />
             <span className="hrt-label" data-chart-label="">

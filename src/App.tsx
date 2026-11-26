@@ -11,6 +11,7 @@ import HomeV3 from "./pages/v3/HomeV3";
 import MadronaV2Apps from "./pages/lab/MadronaV2Apps";
 import MadronaV2Connect from "./pages/lab/MadronaV2Connect";
 import RouteGround from "./components/RouteGround";
+import AskMadrona from "./components/AskMadrona";
 const MadronaV2About = lazy(() => import("./pages/lab/MadronaV2About"));
 // Resources: Tools + Articles in one place (2026-09-30). /tools and
 // /thinking 301 here in vercel.json; their detail pages keep their URLs.
@@ -94,6 +95,7 @@ export default function App() {
       </Routes>
       </Suspense>
       </PageFade>
+      <AskMadrona />
     </BrowserRouter>
   );
 }

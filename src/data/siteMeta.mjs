@@ -62,9 +62,9 @@ export const notFound = {
 export const pages = {
   "/": {
     title: "Madrona Product Studio · PNW, USA",
-    description: "Madrona is a full-service digital studio in the Pacific Northwest. Great websites, practical AI tools, and new products, designed and built by a small senior team, with examples of each.",
-    h1: "Great digital work, with AI built in.",
-    body: "A Pacific Northwest studio. We design websites and brands, build new products, and put AI to work inside your business, with a person checking what matters. Great websites, practical AI tools, and new products, designed and built by a small senior team that brings in specialists as the work needs them. Most of the work on this page we built for ourselves first, and each example is labeled for what it is: our own products, example builds, working demos, or an illustrative example. We can build it for you. AI and operations: field notes into draft reports, bookkeeping and month-end agents, customer inbox triage, operations dashboards. Brand and website: brand systems, storefronts and online ordering, local guides with live maps. Growth and retention: follow-up, reminders, reviews, and guides grounded in your own content, for customers, members, donors, and volunteers. New products: Helm, Lila Trips, and the San Juan Boating Guide. Every engagement starts with a free first conversation, here in the PNW and beyond.",
+    description: "AI has changed how much a small team can get done. Madrona is a small senior studio in the Pacific Northwest that points these tools at what matters: AI adoption, brands and websites, online stores, and new products.",
+    h1: "So much is possible now. Let’s get to work on what matters.",
+    body: "A Pacific Northwest studio. AI has changed how much a small team can get done. The job now is focus: pointing these tools at the things that matter most to you. We do that in four places. AI adoption: making a business run more effectively, by choosing the few uses worth doing and setting them up. Brands and websites, designed and built to a high bar in weeks. Online stores, and the memberships, rewards, and follow-up that bring people back. New products: taking an idea to a first version in front of real users. We build and run our own products, so the advice comes from doing it.",
   },
   "/ai-opportunities": {
     title: "AI Opportunity Assessment · a free 2-minute read · Madrona Product Studio",

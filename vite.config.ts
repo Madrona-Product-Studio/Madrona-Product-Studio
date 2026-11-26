@@ -1,12 +1,56 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { imagetools } from 'vite-imagetools'
 
+// Dev only: serve the Ask panel's function (api/ask.ts) from `vite`, so the
+// chat can be tried locally without `vercel dev`. It needs ANTHROPIC_API_KEY
+// in the environment or .env.local; without one the route answers 503 and the
+// panel shows its "not switched on" note. Production is untouched: Vercel
+// deploys api/ask.ts as a function.
+function devAskApi(): Plugin {
+  return {
+    name: 'dev-ask-api',
+    apply: 'serve',
+    configureServer(server) {
+      const env = loadEnv('development', process.cwd(), '')
+      for (const key of ['ANTHROPIC_API_KEY', 'ASK_MODEL']) if (env[key] && !process.env[key]) process.env[key] = env[key]
+      server.middlewares.use('/api/ask', async (req, res) => {
+        try {
+          const chunks: Buffer[] = []
+          for await (const chunk of req) chunks.push(chunk as Buffer)
+          const { POST } = await server.ssrLoadModule('/api/ask.ts')
+          const response: Response = await POST(new Request('http://localhost/api/ask', {
+            method: req.method ?? 'POST',
+            headers: { 'content-type': req.headers['content-type'] ?? '', 'x-forwarded-for': '127.0.0.1' },
+            body: req.method === 'GET' ? undefined : Buffer.concat(chunks),
+          }))
+          res.statusCode = response.status
+          response.headers.forEach((value, key) => res.setHeader(key, value))
+          if (!response.body) return res.end()
+          const reader = response.body.getReader()
+          for (;;) {
+            const { value, done } = await reader.read()
+            if (done) break
+            res.write(value)
+          }
+          res.end()
+        } catch (error) {
+          server.ssrFixStacktrace(error as Error)
+          res.statusCode = 500
+          res.setHeader('content-type', 'application/json')
+          res.end(JSON.stringify({ error: 'The assistant hit an error in dev. See the terminal.' }))
+          console.error(error)
+        }
+      })
+    },
+  }
+}
+
 export default defineConfig({
   // imagetools serves the `?w=...&format=webp&as=img` imports the tile
   // images use (see src/lib/responsiveImage.ts).
-  plugins: [react(), tailwindcss(), imagetools()],
+  plugins: [react(), tailwindcss(), imagetools(), devAskApi()],
   build: {
     rolldownOptions: {
       output: {

@@ -63,7 +63,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
             <Link to="/apps">Apps</Link>
             <Link to="/resources">Resources</Link>
             <Link to="/about">About</Link>
-            <Link to="/ai-opportunities">AI opportunity assessment</Link>
+            <Link to="/ai-opportunities">AI opportunity assessment (beta)</Link>
             <Link to="/connect">Contact</Link>
           </nav>
           <div className="m2-fc-contact">
