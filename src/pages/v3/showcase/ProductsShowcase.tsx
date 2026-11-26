@@ -1,6 +1,7 @@
 // The New Products showcase (Charlie picked layout N2, 2026-09-29): Helm,
 // Lila Trips, and San Juan as three equal rows in one column.
-import { imgProps } from "../../../lib/responsiveImage";
+import { imgProps, type ResponsiveImage } from "../../../lib/responsiveImage";
+import lilaItinerary from "../../../../docs/madrona-v2-build-kit/product-proof/lila/tile-itinerary.webp?w=260;520;780&format=webp&as=img";
 import { studioProducts, STAGE_META, type ProductStage, type StudioProduct } from "../../../data/studioProducts";
 import { HELM_DEMO_URL } from "../../../data/proof";
 import { outboundClick } from "../../../lib/analytics";
@@ -25,6 +26,11 @@ interface Row {
   detail: string;
   href?: string; // overrides the product's primary link (Helm → public demo)
   focus?: string; // object-position for the image crop
+  // A homepage-only picture in place of the product's shared artifact.
+  // 2026-11-25 (home page audit, asset 19): the Lila desk scene could not be
+  // read at this size, so the row shows the top of a real phone capture of a
+  // Lila sample itinerary. /apps keeps the shared artifact.
+  image?: { src: ResponsiveImage; alt: string };
 }
 
 const ROWS: Row[] = [
@@ -39,7 +45,8 @@ const ROWS: Row[] = [
     id: "lila-trips",
     capability: "AI-planned itineraries, with a paid unlock",
     detail: "An open-ended idea becomes a day-by-day trip, with sign-up and checkout built in.",
-    focus: "78% 50%",
+    focus: "50% 0%",
+    image: { src: lilaItinerary, alt: "A Lila Trips sample itinerary on a phone: Coast, Canyon, and Connection, five days on the California coast" },
   },
   {
     id: "san-juan-boating-guide",
@@ -74,9 +81,10 @@ function Stage({ stage }: { stage: ProductStage }) {
 function ProductRow({ row }: { row: Row }) {
   const p = product(row.id);
   const href = row.href ?? p.primaryAction?.href;
+  const art = row.image ?? (p.artifact.src ? { src: p.artifact.src, alt: p.artifact.alt } : null);
   const inner = <>
     <span className="npr-frame">
-      {p.artifact.src && <img {...imgProps(p.artifact.src, SIZES)} alt={p.artifact.alt} loading="lazy" decoding="async" style={row.focus ? { objectPosition: row.focus } : undefined} />}
+      {art && <img {...imgProps(art.src, SIZES)} alt={art.alt} loading="lazy" decoding="async" style={row.focus ? { objectPosition: row.focus } : undefined} />}
     </span>
     <span className="npr-copy">
       <span className="npr-meta"><strong>{p.name}</strong><Stage stage={p.stage} /></span>
