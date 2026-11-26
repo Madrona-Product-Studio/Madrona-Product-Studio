@@ -34,7 +34,7 @@ import "./brand.css";
 // use. The phone capture is a true 390px capture and is shown as a phone
 // (fit: "phone"), cropped at the bottom edge, never shrunk to fit.
 
-type Tab = { id: string; label: string; project: string; tag: string; image: typeof brandImage; position: string; fit?: "phone"; alt: string; caption: string; href: string; linkLabel: string };
+type Tab = { id: string; label: string; project: string; tag: string; image: typeof brandImage; position: string; fit?: "phone"; zoom?: number; alt: string; caption: string; href: string; linkLabel: string };
 
 // Brand & Website: the brand system and the site on a phone. Ecommerce:
 // the storefront and ordering through pickup.
@@ -86,6 +86,7 @@ const COMMERCE_TABS: Tab[] = [
     tag: "Example build",
     image: storefrontImage,
     position: "0% 0%",
+    zoom: 1.5, // the capture's first screen only, so the frame ends where the hero ends
     alt: "The Berry Good storefront on desktop: a u-pick berry farm in the Nooksack Valley, a pint of raspberries, and today’s picking by berry",
     caption: "The storefront: what’s ripe today, ordering, and pickup, designed and built to sell.",
     href: BERRY_URL,
@@ -93,11 +94,12 @@ const COMMERCE_TABS: Tab[] = [
   },
   {
     id: "order",
-    label: "Order to pickup",
+    label: "Order online",
     project: "Berry Good Berry Farm",
     tag: "Example build",
     image: journeyImage,
-    position: "0% 0%",
+    position: "50% 0%",
+    zoom: 1.08, // ends in the band under the four berries, above the site footer
     alt: "The Berry Good order page: order by 9:00 PM for next-day pickup, with four berries, how each is picking today, and the price",
     caption: "The order page: four berries, how each is picking today, and the price. Order by 9:00 PM and pick it up at the farm the next day.",
     href: BERRY_URL,
@@ -188,6 +190,14 @@ const SL_OPS_TABS: Tab[] = [
 // scrolled away, or in a background tab, and stops for good the moment the
 // visitor picks a tab. Reduced motion: no autoplay, tabs work as normal.
 const DWELL_MS = 5200;
+
+// A capture shown larger than the frame, so its type stays readable and the
+// frame ends on a section of the page, not through a line of text. Anchored
+// left ("0% …") or centered ("50% …"), always from the top.
+function zoomStyle(zoom: number, position: string) {
+  const centered = position.startsWith("50%");
+  return { objectPosition: "0% 0%", inset: "auto", top: 0, left: centered ? `${-(zoom - 1) * 50}%` : 0, width: `${zoom * 100}%`, height: `${zoom * 100}%` };
+}
 
 // A phone capture fills under half the window (see .bsc-frame img.is-phone).
 const PHONE_SIZES = "(max-width: 600px) 60vw, (max-width: 900px) 330px, 300px";
@@ -313,7 +323,7 @@ function TabShowcase({ tabs, id, label, source = "home" }: { tabs: Tab[]; id: st
           alt={index === active ? t.alt : ""}
           aria-hidden={index !== active}
           className={[index === active ? "is-active" : "", t.fit === "phone" ? "is-phone" : ""].filter(Boolean).join(" ") || undefined}
-          style={{ objectPosition: t.position }}
+          style={t.zoom ? zoomStyle(t.zoom, t.position) : { objectPosition: t.position }}
           // The first tab is what the window opens on, so it loads with the
           // page; the others wait (audit 2026-11-25: a fast scroll saw white).
           loading={index === 0 ? "eager" : "lazy"}
