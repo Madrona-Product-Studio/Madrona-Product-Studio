@@ -90,6 +90,7 @@ export default function HomeV3() {
     <main id="main">
     <Hero
       headline={<>So much is possible now. <span>Let’s get to work on what matters.</span></>}
+      defined="We design and build websites, online stores, new products, and AI tools."
       lede={LEDE}
       stops={STOPS}
       routeLabel="Where we help"

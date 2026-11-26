@@ -23,6 +23,9 @@
 .bsc-frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--v3-paper)}
 .bsc-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity 480ms cubic-bezier(.23,1,.32,1),transform 900ms cubic-bezier(.23,1,.32,1)}
 .bsc-frame img.is-active{opacity:1;transform:none}
+/* A true phone capture: shown at phone proportions, rising off the bottom
+   edge and cropped there, so its type stays readable (2026-11-25). */
+.bsc-frame img.is-phone{inset:auto;top:7%;left:27%;width:46%;height:93%;border:1px solid var(--v3-line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 18px 40px -24px rgba(26,23,20,.35)}
 /* Autoplay: a hairline under the active tab fills while it dwells. */
 .bsc-progress{position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:1px;background:var(--v3-bark);transform:scaleX(0);transform-origin:0 50%;animation:bsc-fill linear forwards}
 .bsc.is-held .bsc-progress{animation-play-state:paused}
@@ -49,6 +52,7 @@
   .bsc-foot{grid-template-columns:minmax(0,1fr);padding:14px 14px 16px}
   .v3 .bsc-meta{flex-direction:column;align-items:flex-start}
   .v3 .bsc-caption{min-height:4.5em}
+  .bsc-frame img.is-phone{left:19%;width:62%;border-radius:14px 14px 0 0}
 }
 
 /* Spring Line spread (2026-10-08): our second demonstration business on each

@@ -33,7 +33,7 @@ const ROWS: Row[] = [
     capability: "A command center people and AI agents both work from",
     detail: "Projects, priorities, and notes that people and agents read and write together. We run our own work on it.",
     href: HELM_DEMO_URL,
-    focus: "50% 30%",
+    focus: "0% 0%", // a crop of the real capture (2026-11-25); keep the greeting and Life / Work in frame
   },
   {
     id: "lila-trips",

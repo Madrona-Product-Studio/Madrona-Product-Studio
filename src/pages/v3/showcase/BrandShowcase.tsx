@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { imgProps, SIZES } from "../../../lib/responsiveImage";
 import brandImage from "../../../../docs/madrona-v2-build-kit/placeholders/product-proof/berry-good-brand-system-wide.webp?w=640;960;1280&format=webp&as=img";
-import storefrontImage from "../../../../docs/madrona-v2-build-kit/product-proof/berry-good/berry-storefront-desktop.webp?w=640;960;1280&format=webp&as=img";
-import journeyImage from "../../../../docs/madrona-v2-build-kit/product-proof/berry-good/berry-customer-journey.webp?w=640;960;1280&format=webp&as=img";
-import mobileImage from "../../../../docs/madrona-v2-build-kit/product-proof/berry-good/berry-storefront-mobile.webp?w=640;960;1280&format=webp&as=img";
+import storefrontImage from "../../../../docs/madrona-v2-build-kit/product-proof/berry-good/tour-home.webp?w=640;960;1440&format=webp&as=img";
+import journeyImage from "../../../../docs/madrona-v2-build-kit/product-proof/berry-good/tour-order.webp?w=640;960;1440&format=webp&as=img";
+import mobileImage from "../../../../docs/madrona-v2-build-kit/product-proof/berry-good/tour-phone.webp?w=390;780&format=webp&as=img";
 import slSiteImage from "../../../../docs/madrona-v2-build-kit/product-proof/spring-line/spring-line-site-home.webp?w=640;960;1280&format=webp&as=img";
 import slRatesImage from "../../../../docs/madrona-v2-build-kit/product-proof/spring-line/spring-line-rates.webp?w=640;960;1280&format=webp&as=img";
 import slBrandImage from "../../../../docs/madrona-v2-build-kit/product-proof/spring-line/spring-line-brand-flatlay.webp?w=640;960;1280&format=webp&as=img";
@@ -26,8 +26,15 @@ import "./brand.css";
 // on 2026-10-08: one tab in each homepage window, and a labeled spread of its
 // own on each area page (SpringLineSpread below). Its images are screenshots
 // of the live demo (spring-line.vercel.app) plus its brand flat lay.
+// 2026-11-25 (home page audit, worklist item 1): the three Berry Good
+// concept mock-ups from July (storefront, phone, order journey) came out.
+// They showed a site that was never built ("Oregon grown", Salem, OR). In
+// their place: captures of the deployed storefront from Oct 12
+// (product-proof/berry-good/tour-*.webp), the same files the service pages
+// use. The phone capture is a true 390px capture and is shown as a phone
+// (fit: "phone"), cropped at the bottom edge, never shrunk to fit.
 
-type Tab = { id: string; label: string; project: string; tag: string; image: typeof brandImage; position: string; alt: string; caption: string; href: string; linkLabel: string };
+type Tab = { id: string; label: string; project: string; tag: string; image: typeof brandImage; position: string; fit?: "phone"; alt: string; caption: string; href: string; linkLabel: string };
 
 // Brand & Website: the brand system and the site on a phone. Ecommerce:
 // the storefront and ordering through pickup.
@@ -51,8 +58,9 @@ const BRAND_TABS: Tab[] = [
     tag: "Example build",
     image: mobileImage,
     position: "50% 0%",
-    alt: "The Berry Good website on a phone: what's ripe today and berries to order",
-    caption: "The same site on a phone, where most customers find it: what's ripe, what it costs, and one clear way to order.",
+    fit: "phone",
+    alt: "The Berry Good website on a phone: the farm’s headline, a What’s Ripe Today button, and a Plan Your Visit button",
+    caption: "The same site on a phone, where most customers find it: what’s ripe today, how to visit, and an Order button that stays at the top.",
     href: BERRY_URL,
     linkLabel: "Visit the farm’s site",
   },
@@ -77,8 +85,8 @@ const COMMERCE_TABS: Tab[] = [
     project: "Berry Good Berry Farm",
     tag: "Example build",
     image: storefrontImage,
-    position: "50% 0%",
-    alt: "Berry Good storefront on desktop: a hero with raspberries, what’s ripe today, and berries to order",
+    position: "0% 0%",
+    alt: "The Berry Good storefront on desktop: a u-pick berry farm in the Nooksack Valley, a pint of raspberries, and today’s picking by berry",
     caption: "The storefront: what’s ripe today, ordering, and pickup, designed and built to sell.",
     href: BERRY_URL,
     linkLabel: "Visit the storefront",
@@ -89,9 +97,9 @@ const COMMERCE_TABS: Tab[] = [
     project: "Berry Good Berry Farm",
     tag: "Example build",
     image: journeyImage,
-    position: "50% 50%",
-    alt: "Berry Good customer order journey on phones: browse, order, confirm, and pickup",
-    caption: "Browse, order, confirm, pick up: each step on a phone, with nothing to call about.",
+    position: "0% 0%",
+    alt: "The Berry Good order page: order by 9:00 PM for next-day pickup, with four berries, how each is picking today, and the price",
+    caption: "The order page: four berries, how each is picking today, and the price. Order by 9:00 PM and pick it up at the farm the next day.",
     href: BERRY_URL,
     linkLabel: "Try ordering",
   },
@@ -180,6 +188,9 @@ const SL_OPS_TABS: Tab[] = [
 // scrolled away, or in a background tab, and stops for good the moment the
 // visitor picks a tab. Reduced motion: no autoplay, tabs work as normal.
 const DWELL_MS = 5200;
+
+// A phone capture fills under half the window (see .bsc-frame img.is-phone).
+const PHONE_SIZES = "(max-width: 600px) 60vw, (max-width: 900px) 330px, 300px";
 
 // The homepage windows carry a Spring Line tab; an area page that shows
 // Spring Line in its own spread passes withSpringLine={false}.
@@ -298,12 +309,14 @@ function TabShowcase({ tabs, id, label, source = "home" }: { tabs: Tab[]; id: st
       <div className="bsc-frame">
         {tabs.map((t, index) => <img
           key={t.id}
-          {...imgProps(t.image, SIZES.berry)}
+          {...imgProps(t.image, t.fit === "phone" ? PHONE_SIZES : SIZES.berry)}
           alt={index === active ? t.alt : ""}
           aria-hidden={index !== active}
-          className={index === active ? "is-active" : undefined}
+          className={[index === active ? "is-active" : "", t.fit === "phone" ? "is-phone" : ""].filter(Boolean).join(" ") || undefined}
           style={{ objectPosition: t.position }}
-          loading="lazy"
+          // The first tab is what the window opens on, so it loads with the
+          // page; the others wait (audit 2026-11-25: a fast scroll saw white).
+          loading={index === 0 ? "eager" : "lazy"}
           decoding="async"
         />)}
       </div>

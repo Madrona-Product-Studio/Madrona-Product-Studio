@@ -8,6 +8,12 @@
    axes, stretched), so its line runs from this waypoint to the next one at
    any stop height. */
 .hw-copy .v3-kicker{margin-bottom:22px}
+/* The door (2026-11-25): what the studio is, as the lede's first sentence,
+   and what a note costs, under the button. */
+.v3 .hw-copy .hw-defined{color:var(--v3-ink);font-weight:600}
+.v3 .hw-copy .hw-terms{margin:18px 0 0;color:var(--v3-clay);font-size:13.5px;line-height:1.5}
+.v3 .hw-copy .hw-terms a{color:var(--v3-ink70);text-decoration:underline;text-decoration-color:var(--v3-line);text-underline-offset:4px;white-space:nowrap}
+.v3 .hw-copy .hw-terms a:hover{color:var(--v3-bark-dark);text-decoration-color:currentColor}
 .v3-hero-route-wrap{position:relative;z-index:4}
 /* A paper knockout on the labels, the way a printed chart clears the
    contours around its lettering (a backstop to the chart's own clearing). */
