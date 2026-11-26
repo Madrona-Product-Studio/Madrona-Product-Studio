@@ -6,7 +6,7 @@ import lilaArtifact from "../../docs/madrona-v2-build-kit/product-proof/lila/lil
 import sjbgArtifact from "../../docs/madrona-v2-build-kit/site-assets/sjbg-composite.webp?w=640;960;1280&format=webp&as=img";
 import lilaYogaArtifact from "../../docs/madrona-v2-build-kit/site-assets/lila-yoga-tile.webp?w=640;960;1280&format=webp&as=img";
 import ariaArtifact from "../../docs/madrona-v2-build-kit/site-assets/aria-health-tile.webp?w=640;960;1280&format=webp&as=img";
-import helmArtifact from "../../docs/madrona-v2-build-kit/product-proof/helm/tile-today.webp?w=260;352&format=webp&as=img";
+import helmArtifact from "../../docs/madrona-v2-build-kit/product-proof/helm/tile-today.webp?w=260;400&format=webp&as=img";
 import gardenArtifact from "../../docs/madrona-v2-build-kit/site-assets/garden-hq-tile.webp?w=640;960;1280&format=webp&as=img";
 import plainlyArtifact from "../../docs/madrona-v2-build-kit/site-assets/plainly-tile.webp?w=640;960;1280&format=webp&as=img";
 import iconLilaTrips from "../../docs/madrona-v2-build-kit/site-assets/app-icons/lila-trips.svg";

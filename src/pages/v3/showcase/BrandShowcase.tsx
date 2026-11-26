@@ -86,7 +86,7 @@ const COMMERCE_TABS: Tab[] = [
     tag: "Example build",
     image: storefrontImage,
     position: "0% 0%",
-    zoom: 1.5, // the capture's first screen only, so the frame ends where the hero ends
+    zoom: 1.47, // the capture’s first screen, wide enough to keep the whole nav row
     alt: "The Berry Good storefront on desktop: a u-pick berry farm in the Nooksack Valley, a pint of raspberries, and today’s picking by berry",
     caption: "The storefront: what’s ripe today, ordering, and pickup, designed and built to sell.",
     href: BERRY_URL,
@@ -196,7 +196,14 @@ const DWELL_MS = 5200;
 // left ("0% …") or centered ("50% …"), always from the top.
 function zoomStyle(zoom: number, position: string) {
   const centered = position.startsWith("50%");
-  return { objectPosition: "0% 0%", inset: "auto", top: 0, left: centered ? `${-(zoom - 1) * 50}%` : 0, width: `${zoom * 100}%`, height: `${zoom * 100}%` };
+  // maxWidth: the global image reset caps width at 100%, which would leave
+  // the capture short of the frame's right edge.
+  return { objectPosition: "0% 0%", maxWidth: "none", inset: "auto", top: 0, left: centered ? `${-(zoom - 1) * 50}%` : 0, width: `${zoom * 100}%`, height: `${zoom * 100}%` };
+}
+
+// The zoomed capture is wider than the window, so ask for a file that wide.
+function zoomSizes(zoom: number) {
+  return `(max-width: 600px) ${Math.round(zoom * 100)}vw, (max-width: 900px) ${Math.round(zoom * 720)}px, ${Math.round(zoom * 660)}px`;
 }
 
 // A phone capture fills under half the window (see .bsc-frame img.is-phone).
@@ -319,7 +326,7 @@ function TabShowcase({ tabs, id, label, source = "home" }: { tabs: Tab[]; id: st
       <div className="bsc-frame">
         {tabs.map((t, index) => <img
           key={t.id}
-          {...imgProps(t.image, t.fit === "phone" ? PHONE_SIZES : SIZES.berry)}
+          {...imgProps(t.image, t.fit === "phone" ? PHONE_SIZES : t.zoom ? zoomSizes(t.zoom) : SIZES.berry)}
           alt={index === active ? t.alt : ""}
           aria-hidden={index !== active}
           className={[index === active ? "is-active" : "", t.fit === "phone" ? "is-phone" : ""].filter(Boolean).join(" ") || undefined}
