@@ -347,3 +347,23 @@ html[data-theme="night"] .ais-hero,html[data-theme="dusk"] .ais-hero,html[data-t
 .v3 .hw-replay:hover{color:var(--v3-ink);border-color:var(--v3-bark)}
 .v3 .hw-replay:focus-visible{outline:2px solid var(--v3-bark);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.v3 .hw-replay{display:none}}
+
+/* People: spacing pass (Astra, 2026-11-28). Distinct gaps instead of one 36px,
+   and the six roles on one line at desktop. */
+.v3 .hw-people{padding-block:64px;align-items:start}
+.v3 .hw-people-intro{margin:16px 0 0}
+.v3 .hw-people-body{gap:0;min-width:0}
+.v3 .hw-people-me{gap:20px}
+.v3 .hw-people-me + .hw-people-group{margin-top:32px}
+.v3 .hw-people-group + .hw-people-group{margin-top:28px}
+.v3 .hw-people-label{margin:0 0 10px;letter-spacing:.1em}
+.v3 .hw-people .hw-chips{gap:6px}
+.v3 .hw-people .hw-chips li{flex:0 0 auto;padding:8px 12px;font-size:14px;line-height:18px;white-space:nowrap}
+.v3 .hw-people .hw-people-more{margin:24px 0 0}
+@media (min-width:1280px){.v3 .hw-people .hw-chips:not(.hw-chips-for){flex-wrap:nowrap}}
+@media (max-width:600px){
+  .v3 .hw-people{padding-block:48px}
+  .v3 .hw-people-me + .hw-people-group{margin-top:28px}
+  .v3 .hw-people .hw-chips{gap:8px}
+  .v3 .hw-people-note a{display:block;width:fit-content;margin:4px 0 0}
+}

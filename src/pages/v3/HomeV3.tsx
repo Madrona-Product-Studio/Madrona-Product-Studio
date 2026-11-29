@@ -5,7 +5,7 @@ import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import { Hero } from "./Hero";
 import { AiWindow } from "./showcase/AiWindow";
-import { LoyaltyStory } from "./showcase/DoorStories";
+import { StoreWindow } from "./showcase/StoreWindow";
 import { TidewaterStory } from "./showcase/TidewaterStory";
 import { IdeaWindow } from "./showcase/IdeaWindow";
 import { AREAS } from "../../data/areas";
@@ -49,9 +49,11 @@ const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`
 // leads every engagement and pulls in the right people when the work needs
 // them, the same promise the About page makes. The credential line is the one
 // published on /charlie.
-const PEOPLE_LINE = "Product leader at Microsoft, REI, and Healthline. Builds and runs Helm and Lila Trips.";
+const PEOPLE_LINE = "Former product leader at Microsoft, REI, and Healthline. Now builds and runs his own apps and products.";
+// The roles, in home-page wording (Astra, 2026-11-28); other pages keep studioProfile's.
+const ROLES = ["Designers", "Researchers", "Data & analytics", "Engineers", "Marketers", "Content & brand"];
 // Who the studio works for, said once, as chips (Charlie, 2026-11-28).
-const AUDIENCES = ["Owner-run businesses", "Nonprofits", "Founders with an idea"];
+const AUDIENCES = ["Owner-run businesses", "Nonprofits", "Founders"];
 
 // Door 01's three steps, and door 04's rail lines that pick an example (same order as
 // (ORGS and IDEAS in ChoosingShowcase).
@@ -136,7 +138,7 @@ export default function HomeV3() {
       <div className="v3-depth-rail">
         <p className="v3-kicker">Who you work with</p>
         <h2 id="people-h">Always a small, senior team.</h2>
-        <p className="hw-people-intro">Charlie leads every project as principal. Around him, a few senior people we trust join when the work needs them, and it is a real collaboration: with them, and with you.</p>
+        <p className="hw-people-intro">Charlie leads every project as principal. Trusted senior specialists join when the work needs them. You are part of every decision, and we build it together.</p>
       </div>
       <div className="hw-people-body">
         <div className="hw-people-me">
@@ -147,13 +149,13 @@ export default function HomeV3() {
           </div>
         </div>
         <div className="hw-people-group">
-          <p className="hw-people-label">Who joins, when the work needs them</p>
-          <ul className="hw-chips">{studioProfile.specialists.map(sp => <li key={sp.id}>{sp.title}</li>)}</ul>
+          <p className="hw-people-label">Specialists who join as needed</p>
+          <ul className="hw-chips">{ROLES.map(r => <li key={r}>{r}</li>)}</ul>
         </div>
         <div className="hw-people-group">
-          <p className="hw-people-label">Who we work with</p>
+          <p className="hw-people-label">Who we help</p>
           <ul className="hw-chips hw-chips-for">{AUDIENCES.map(a => <li key={a}>{a}</li>)}</ul>
-          <p className="hw-people-note">Nonprofits get a discounted rate. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit pricing", "/connect", "home-people")}>Ask about nonprofit pricing <span aria-hidden="true">→</span></Link></p>
+          <p className="hw-people-note">Reduced rates for nonprofits. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit rates", "/connect", "home-people")}>Ask about nonprofit rates <span aria-hidden="true">→</span></Link></p>
         </div>
         <Link className="hw-who-link hw-people-more" to="/about" onClick={ctaClick("More about the studio", "/about", "home-people")}>More about the studio <span aria-hidden="true">→</span></Link>
       </div>
@@ -186,7 +188,7 @@ export default function HomeV3() {
         body="A website builder gets you a storefront in an afternoon. What makes it pay is everything around it: products shown and written to sell, checkout and pickup that just work, and the follow-up that turns a first order into a regular. We set all of it up, then teach you to run it."
         makes={STORE_STEPS} makesLabel="What a template leaves to you"
         links={<Door cta="Tell us what you sell" more="How a store gets built" topic="Ecommerce & loyalty" route={store.route} source="home-store" />}
-        show={<LoyaltyStory />} />
+        show={<Replayable>{run => <StoreWindow key={run} />}</Replayable>} />
 
       {/* Door 04 · New products and tools (Charlie, 2026-11-28): plain steps,
           and the studio's own projects as the proof, in place of the

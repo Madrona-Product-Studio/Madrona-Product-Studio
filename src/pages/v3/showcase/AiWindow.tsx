@@ -11,8 +11,9 @@
 // The photographs are generated scenes with no text in them; the brand (mark,
 // wordmark, palette) is design made in code.
 //
-// Motion: each beat plays once, then the window moves to the next; it rests on
-// Run. Reduced motion: no animation, Run shown finished.
+// Motion: Pick, Build, Run, then round again, three times in all (Charlie,
+// 2026-11-28: "keep it rotating a couple more times"); it rests on Run.
+// Reduced motion: no animation, Run shown finished.
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { AiSort } from "./ChoosingShowcase";
 import { imgProps } from "../../../lib/responsiveImage";
@@ -20,7 +21,7 @@ import crew from "../../../../docs/madrona-v2-build-kit/product-proof/fern-field
 import "./ai-window.css";
 
 const OWNER = "Dana";
-const DRAFT = "Thanks again for having us out for the fall cleanup. Just a friendly note that invoice 1042 for $1,840 is two weeks past due. You can pay it from the link below, or reply and I'll sort it out.";
+const DRAFT = "Thanks for having us out for the fall cleanup. A friendly note that invoice 1042 for $1,840 is two weeks past due. You can pay from the link below, or reply and I'll sort it out.";
 const NEXT = [
   { who: "Samish Way Dental", what: "Spring plantings", n: "1038" },
   { who: "The Holm family", what: "Hedge trimming", n: "1040" },
@@ -34,6 +35,7 @@ const SETUP = [
   { k: "Check", v: `${OWNER} approves before anything sends`, done: "Always" },
 ];
 const STEPS = ["Pick", "Build", "Run"];
+const ROUNDS = 3;
 const still = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function FernMark({ className }: { className?: string }) {
@@ -57,23 +59,29 @@ function Typed({ go, done }: { go: boolean; done: boolean }) {
 export function AiWindow() {
   const [reduced] = useState(still);
   const [beat, setBeat] = useState(reduced ? 2 : 0); // 0 pick, 1 build, 2 run
+  const [round, setRound] = useState(0);
   const [sorted, setSorted] = useState(false);
   const onSorted = useCallback(() => setSorted(true), []);
   useEffect(() => { if (beat !== 0 || !sorted) return; const t = setTimeout(() => setBeat(1), 1400); return () => clearTimeout(t); }, [beat, sorted]);
   useEffect(() => { if (beat !== 1) return; const t = setTimeout(() => setBeat(2), 4200); return () => clearTimeout(t); }, [beat]);
+  // after Run has finished and been read, go round again, until the last round
+  useEffect(() => {
+    if (beat !== 2 || reduced || round >= ROUNDS - 1) return;
+    const t = setTimeout(() => { setSorted(false); setRound(r => r + 1); setBeat(0); }, 8000);
+    return () => clearTimeout(t);
+  }, [beat, round, reduced]);
 
   return <article className={`v3-artifact ff ${reduced ? "is-still" : ""}`} aria-label="Fern & Field, an example build: twelve ideas sorted to three, the first one set up, then running with the owner approving">
     <header className="ff-nav">
       <span className="ff-lockup"><FernMark className="ff-mark" /><b>Fern &amp; Field</b><small>Landscaping</small></span>
-      <span className="ff-office">Office · this week</span>
+      <ol className="ff-steps" aria-label="Three steps">
+        {STEPS.map((s, i) => <li key={s} className={i === beat ? "is-now" : i < beat ? "is-done" : ""} aria-current={i === beat ? "step" : undefined}><span>{i + 1}</span>{s}</li>)}
+      </ol>
     </header>
     <div className="ff-photo"><img {...imgProps(crew, "(max-width: 600px) 92vw, 620px")} alt="Two of the Fern & Field crew loading shrubs and a wheelbarrow into a green pickup at the yard at dawn" loading="lazy" decoding="async" /></div>
-    <ol className="ff-steps" aria-label="Three steps">
-      {STEPS.map((s, i) => <li key={s} className={i === beat ? "is-now" : i < beat ? "is-done" : ""} aria-current={i === beat ? "step" : undefined}><span>{i + 1}</span>{s}</li>)}
-    </ol>
 
     <div className={`aw-stage is-beat-${beat}`}>
-      <div className="aw-pane aw-sort" aria-hidden={beat !== 0}><AiSort onDone={onSorted} /></div>
+      <div className="aw-pane aw-sort" aria-hidden={beat !== 0}><AiSort key={round} onDone={onSorted} /></div>
 
       <div className="aw-pane aw-setup" aria-hidden={beat !== 1}>
         <p className="aw-kicker">Building 1 · Chase unpaid invoices</p>
@@ -84,7 +92,7 @@ export function AiWindow() {
         <p className="aw-on" style={{ "--i": SETUP.length } as CSSProperties}><i aria-hidden="true" /> Switched on</p>
       </div>
 
-      <div className="aw-pane aw-run" aria-hidden={beat !== 2}>
+      <div key={round} className="aw-pane aw-run" aria-hidden={beat !== 2}>
         <p className="aw-kicker">Running · this morning</p>
         <h4 className="aw-title">A little less chasing.</h4>
         <div className="aw-mail">
