@@ -63,7 +63,7 @@ export const pages = {
   "/": {
     title: "Madrona Product Studio · PNW, USA",
     description: "AI has changed how much a small team can get done. Madrona is a small senior studio in the Pacific Northwest that points these tools at what matters: AI adoption, brands and websites, online stores, and new products.",
-    h1: "So much is possible now. Let’s get to work on what matters.",
+    h1: "So much is possible now with AI. Let’s get your best work moving.",
     body: "A Pacific Northwest studio. AI has changed how much a small team can get done. The job now is focus: pointing these tools at the things that matter most to you. We do that in four places. AI adoption: making a business run more effectively, by choosing the few uses worth doing and setting them up. Brands and websites, designed and built to a high bar in weeks. Online stores, and the memberships, rewards, and follow-up that bring people back. New products: taking an idea to a first version in front of real users. We build and run our own products, so the advice comes from doing it.",
   },
   "/ai-opportunities": {

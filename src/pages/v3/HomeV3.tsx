@@ -125,7 +125,7 @@ export default function HomeV3() {
     <M2Nav />
     <main id="main">
     <Hero
-      headline={<>So much is possible now. <span>Let’s get your best work moving.</span></>}
+      headline={<>So much is possible now with AI. <span>Let’s get your best work moving.</span></>}
       defined="We design and build websites, online stores, new products, and AI tools."
       lede={LEDE}
       stops={STOPS}
