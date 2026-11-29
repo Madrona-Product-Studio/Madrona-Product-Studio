@@ -51,7 +51,7 @@ const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`
 // them, the same promise the About page makes. The credential line is the one
 // published on /charlie.
 const PEOPLE_LINE = "Product leader at Microsoft, REI, and Healthline. Builds and runs Helm and Lila Trips.";
-const NETWORK_LINE = "Designers, engineers, researchers, and marketers we trust, brought in when a project needs them.";
+const NETWORK_LINE = "Senior people we trust, brought in when a project needs them.";
 
 // The rail lines that pick an example, in the same order as the window tabs
 // (ORGS and IDEAS in ChoosingShowcase).
@@ -77,11 +77,11 @@ type You = { lines: string[]; active: number; onChange: (index: number) => void 
 // The end of every door: its own call to action (the note form, opened on this
 // door), then the quieter way to read more. No prices on the home page
 // (Charlie, 2026-11-28); they live on each service page.
-function Door({ cta, topic, route, source, extra }: { cta: string; topic: string; route: string; source: string; extra?: ReactNode }) {
+function Door({ cta, more, topic, route, source, extra }: { cta: string; more: string; topic: string; route: string; source: string; extra?: ReactNode }) {
   const to = noteFor(topic);
   return <div className="hw-door">
     <Link className="v3-btn v3-btn-primary hw-door-cta" to={to} onClick={ctaClick(cta, to, source)}>{cta}</Link>
-    <Link className="v3-practice-link" to={route} onClick={ctaClick("See how it works", route, source)}>See how it works <span aria-hidden="true">→</span></Link>
+    <Link className="v3-practice-link" to={route} onClick={ctaClick(more, route, source)}>{more} <span aria-hidden="true">→</span></Link>
     {extra}
   </div>;
 }
@@ -134,8 +134,8 @@ export default function HomeV3() {
             <div><strong>Charlie Koch</strong><span>{PEOPLE_LINE}</span></div>
           </div>
           <div className="hw-people-cell hw-people-network">
-            <span className="hw-people-plus" aria-hidden="true">+</span>
-            <div><strong>The right people, when the work needs them</strong><span>{NETWORK_LINE}</span></div>
+            <div><strong>The right people, when the work needs them</strong><span>{NETWORK_LINE}</span>
+              <ul className="hw-people-roles" aria-label="Who we bring in">{studioProfile.specialists.map(sp => <li key={sp.id}>{sp.title}</li>)}</ul></div>
           </div>
         </div>
         <p className="hw-people-for">For owner-run businesses, nonprofits (at a discounted rate), and founders with an idea worth building. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit pricing", "/connect", "home-people")}>Ask about nonprofit pricing <span aria-hidden="true">→</span></Link></p>
@@ -149,7 +149,7 @@ export default function HomeV3() {
         headline="Twelve things AI could do here. Three worth doing."
         body="Short on people? You can hire, or you can make the team you have more effective. We do the second. We go through the long list of what AI could do with you, cross most of it out, and say why. What is left is small enough to start on Monday."
         you={{ lines: BUSINESS_YOU, active: org, onChange: setOrg }}
-        links={<Door cta="Find your three worth doing" topic="AI & Operations" route={ai.route} source="home-business"
+        links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & Operations" route={ai.route} source="home-business"
           extra={<Link className="npr-all ar-extra" to="/ai-opportunities" onClick={ctaClick("Try the free assessment", "/ai-opportunities", "home-business")}>Or try the free two-minute assessment <b className="v3-beta">Beta</b> <span aria-hidden="true">→</span></Link>} />}
         show={<OpportunityList active={org} onChange={setOrg} />} />
 
@@ -164,7 +164,7 @@ export default function HomeV3() {
         headline={brand.headline}
         body="A brand and a site used to take a season. Now a senior lead, with the right designer or engineer brought in, can build them to a high bar in weeks, so the craft goes into the decisions and not the waiting."
         makes={brand.makes}
-        links={<Door cta="Send us your site, get a first read" topic="Brand & Website" route={brand.route} source="home-brand" />}
+        links={<Door cta="Send us your site, get a first read" more="How a new site comes together" topic="Brand & Website" route={brand.route} source="home-brand" />}
         show={<BrandShowcase />} />
 
       {/* Door 03 · Ecommerce and customer loyalty. */}
@@ -172,7 +172,7 @@ export default function HomeV3() {
         headline={store.headline}
         body="Standing up a store, and the memberships, rewards, and follow-up that bring people back, is far less work than it was. We set it up properly the first time and teach you to run it."
         makes={store.makes}
-        links={<Door cta="Tell us what you sell" topic="Ecommerce & Loyalty" route={store.route} source="home-store" />}
+        links={<Door cta="Tell us what you sell" more="How a store gets built" topic="Ecommerce & Loyalty" route={store.route} source="home-store" />}
         show={<CommerceShowcase />} />
 
       {/* Door 04 · New products and tools: an idea to a first version, then
@@ -181,7 +181,7 @@ export default function HomeV3() {
         headline="From a rough idea to a real product, in people’s hands."
         body="For founders, and anyone with an idea worth building. Getting to a first version in front of real users is so much faster now. We work out who it is for, what is already out there, and what it should become. Then we build it."
         you={{ lines: IDEA_YOU, active: idea, onChange: setIdea }}
-        links={<Door cta="Tell us the idea" topic="New Products" route="/services/new-products" source="home-idea" />}
+        links={<Door cta="Tell us the idea" more="How an idea gets built" topic="New Products" route="/services/new-products" source="home-idea" />}
         show={<FirstVersion active={idea} onChange={setIdea} />} />
 
       <Spread id="built" kicker="Our own products" flip
@@ -196,7 +196,7 @@ export default function HomeV3() {
       <div className="v3-shell hw-ask-row">
         <div className="hw-ask-copy">
           <p className="v3-kicker">Not sure where to start?</p>
-          <h2 id="ask-h">Ask, and get a first read.</h2>
+          <h2 id="ask-h">Ask a question, get a straight answer.</h2>
         </div>
         <ul className="hw-ask-qs">
           {QUESTIONS.map(q => <li key={q}><button type="button" onClick={() => openAsk(q)}>{q}</button></li>)}
