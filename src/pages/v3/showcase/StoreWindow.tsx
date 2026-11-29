@@ -41,7 +41,7 @@ function BerryMark({ className, fill = "currentColor" }: { className?: string; f
 }
 
 export function StoreWindow() {
-  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>();
+  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>("store");
   return <article ref={ref} className={doorClass("bg", { playing, reduced })} aria-label="Berry Good, an example store: the shop opening, the first order, then what brings one customer back over a year">
     <DoorBar mark={<BerryMark fill="#8e1d40" />} name="Berry Good" kind="Berry farm" steps={STEPS} beat={beat} />
     <div className="dw-photo bg-photo"><img {...imgProps(berries, "(max-width: 600px) 92vw, 620px")} alt="A green pulp basket of fresh raspberries on linen, from the Berry Good store" loading="lazy" decoding="async" /></div>

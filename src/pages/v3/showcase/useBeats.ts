@@ -7,6 +7,7 @@
 // Reduced motion (or no IntersectionObserver, as in the prerender) shows the
 // last beat and stays there.
 import { useEffect, useRef, useState } from "react";
+import { track } from "../../../lib/analytics";
 
 // the shared rhythm: how long beats 1 and 2 hold, then the last beat's rest
 export const DOOR_HOLDS = [6000, 6500];
@@ -17,7 +18,9 @@ const SEEN = 0.55;
 const still = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const noObserver = () => typeof IntersectionObserver === "undefined";
 
-export function useBeats<T extends HTMLElement>(holds: number[] = DOOR_HOLDS, rest = DOOR_REST, rounds = DOOR_ROUNDS) {
+// `door` names the window in analytics: door_view when it first starts playing,
+// door_played when it reaches its last beat the first time.
+export function useBeats<T extends HTMLElement>(door: string, holds: number[] = DOOR_HOLDS, rest = DOOR_REST, rounds = DOOR_ROUNDS) {
   const ref = useRef<T>(null);
   const [reduced] = useState(still);
   const last = holds.length;
@@ -47,6 +50,14 @@ export function useBeats<T extends HTMLElement>(holds: number[] = DOOR_HOLDS, re
     }, beat < last ? holds[beat] : rest);
     return () => clearTimeout(t);
   }, [beat, visible, round, holds, last, rest, rounds]);
+
+  const seen = useRef(false);
+  const played = useRef(false);
+  useEffect(() => {
+    if (fixed) return;
+    if (beat === 0 && !seen.current) { seen.current = true; track("door_view", { door }); }
+    if (beat === last && !played.current) { played.current = true; track("door_played", { door }); }
+  }, [beat, last, door, fixed]);
 
   return { ref, beat: Math.max(beat, 0), round, playing: beat >= 0 && visible, reduced };
 }

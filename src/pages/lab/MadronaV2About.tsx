@@ -5,7 +5,7 @@ import M2Nav from "./M2Nav";
 import SiteFooter from "./SiteFooter";
 import { useReveal } from "./useReveal";
 import { studioProfile } from "../../data/studioProfile";
-import { ctaClick } from "../../lib/analytics";
+import { ctaClick, track } from "../../lib/analytics";
 import { DepthSection } from "../v3/DepthSection";
 import "./madrona-v2.css";
 import "../v3/v3.css";
@@ -132,10 +132,10 @@ export default function MadronaV2About() {
         <section className="v3-final-cta"><div className="v3-shell">
           <p className="v3-kicker">Get started</p>
           <h2>Tell us what you’re working on.</h2>
-          <p>The first conversation is free. Send a note and we reply within two business days.</p>
+          <p>No cost to talk. Tell us about your project and a person replies within two business days.</p>
           <div className="m2-ab-close-actions">
             <Link className="v3-btn v3-btn-light" to="/connect" onClick={ctaClick("Tell us about your project", "/connect", "about")}>Tell us about your project</Link>
-            <a className="m2-ab-thesis-link" href="mailto:hello@madronaproduct.com">or email hello@madronaproduct.com</a>
+            <a className="m2-ab-thesis-link" href="mailto:hello@madronaproduct.com" onClick={() => track("email_click", { source: "about" })}>or email hello@madronaproduct.com</a>
             <Link className="m2-ab-thesis-link" to="/thesis">Our thinking: the Madrona Product Thesis <span aria-hidden="true">→</span></Link>
           </div>
         </div></section>

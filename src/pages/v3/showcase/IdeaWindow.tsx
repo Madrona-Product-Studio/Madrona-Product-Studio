@@ -45,7 +45,7 @@ function Screen({ fixed = false }: { fixed?: boolean }) {
 }
 
 export function IdeaWindow() {
-  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>();
+  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>("idea");
   return <div className="iw-wrap">
     <article ref={ref} className={doorClass("iw", { playing, reduced })} aria-label="Covered, an illustrative example: a founder's idea, a first version in weeks, then better once it is in real hands">
       <DoorBar mark={<SwapMark />} name="Covered" kind="Shift swaps" steps={STEPS} beat={beat} />

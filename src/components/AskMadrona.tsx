@@ -73,7 +73,7 @@ export default function AskMadrona() {
       <header className="ask-head">
         <div>
           <p className="ask-title">Ask Madrona <span className="ask-beta">Beta</span></p>
-          <p className="ask-sub">Ask about AI, your website or store, or an idea. Answers point you to the guides and working demos on this site. <Link to="/ask" onClick={() => setOpen(false)}>Open the full page</Link></p>
+          <p className="ask-sub">Ask about AI, your website or store, or an idea. Answers point you to the guides and working demos on this site. <Link to="/ask" onClick={() => { track("ask_full_page", { page: pathname }); setOpen(false); }}>Open the full page</Link></p>
         </div>
         <button type="button" className="ask-close" onClick={() => { setOpen(false); fab.current?.focus(); }} aria-label="Close">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
@@ -82,7 +82,7 @@ export default function AskMadrona() {
       <div className="ask-log" ref={log} aria-live="polite">
         {turns.length === 0 && <div className="ask-starters">
           <p>Try one</p>
-          {STARTERS.map(q => <button type="button" key={q} onClick={() => send(q)}>{q}</button>)}
+          {STARTERS.map(q => <button type="button" key={q} onClick={() => { track("ask_starter", { page: pathname }); send(q); }}>{q}</button>)}
         </div>}
         <AskThread turns={turns} busy={busy} ask={send} go={go} pathname={pathname} />
       </div>

@@ -60,7 +60,7 @@ export default function AskPage() {
             <li><b>{count("service")}</b> services</li>
             <li><b>{sections}</b> sections it can link to directly</li>
           </ul>
-          <p className="askp-fine">Answers are written by AI and can be wrong. Nothing you type is stored. <Link to="/connect">Talk to a person</Link></p>
+          <p className="askp-fine">Answers are written by AI and can be wrong. Nothing you type is stored. <Link to="/connect" onClick={() => track("cta_click", { label: "Talk to a person", to: "/connect", source: "ask-page" })}>Talk to a person</Link></p>
         </div>
 
         <div className="askp-chat" aria-label="Ask Madrona">
@@ -68,7 +68,7 @@ export default function AskPage() {
             {turns.length === 0 && <div className="askp-starters">
               {STARTER_GROUPS.map(g => <div key={g.door} className="askp-group">
                 <p className="askp-group-door">{g.door}</p>
-                {g.questions.map(q => <button type="button" key={q} onClick={() => send(q)}>{q}</button>)}
+                {g.questions.map(q => <button type="button" key={q} onClick={() => { track("ask_starter", { door: g.door, page: pathname }); send(q); }}>{q}</button>)}
               </div>)}
             </div>}
             <AskThread turns={turns} busy={busy} ask={send} go={go} pathname={pathname} />
@@ -93,7 +93,7 @@ export default function AskPage() {
         <div className="askp-lib-groups">
           {groups.map(g => <div key={g.kind} className="askp-lib-group">
             <p className="askp-group-door">{GROUP[g.kind]}</p>
-            <ul>{g.items.map(e => <li key={e.path}><Link to={e.path}>
+            <ul>{g.items.map(e => <li key={e.path}><Link to={e.path} onClick={() => track("ask_library", { to: e.path })}>
               <span className="askp-lib-kind">{KIND[e.kind]}</span>
               <span className="askp-lib-title">{e.title}</span>
               <span className="askp-lib-line">{e.line}</span>

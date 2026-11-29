@@ -11,7 +11,7 @@ import { IdeaWindow } from "./showcase/IdeaWindow";
 import { AREAS } from "../../data/areas";
 import { studioProfile } from "../../data/studioProfile";
 import { imgProps } from "../../lib/responsiveImage";
-import { ctaClick } from "../../lib/analytics";
+import { ctaClick, track } from "../../lib/analytics";
 import "../lab/madrona-v2.css";
 import "./v3.css";
 import "./home-refactor.css";
@@ -80,11 +80,11 @@ const IDEA_STEPS = [
 
 // A window that animates once can be watched again (Charlie, 2026-11-28):
 // Replay remounts it, which restarts its sequence from the top.
-function Replayable({ children }: { children: (run: number) => ReactNode }) {
+function Replayable({ door, children }: { door: string; children: (run: number) => ReactNode }) {
   const [run, setRun] = useState(0);
   return <div className="hw-replayable">
     {children(run)}
-    <button type="button" className="hw-replay" onClick={() => setRun(r => r + 1)}><span aria-hidden="true">↺</span> Replay</button>
+    <button type="button" className="hw-replay" onClick={() => { track("door_replay", { door }); setRun(r => r + 1); }}><span aria-hidden="true">↺</span> Replay</button>
   </div>;
 }
 
@@ -170,7 +170,7 @@ export default function HomeV3() {
         body="We look at your week with you and pick the few jobs AI should take on. We set them up on the tools you already use and show your team how to run them. A person still approves anything that matters."
         makes={AI_STEPS} makesLabel="How it goes"
         links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & automation" route={ai.route} source="home-business" />}
-        show={<Replayable>{run => <AiWindow key={run} />}</Replayable>} />
+        show={<Replayable door="ai">{run => <AiWindow key={run} />}</Replayable>} />
 
       {/* Door 02 · Brand and website, as one story (Charlie, 2026-11-28):
           land the brand, then build the site on it. */}
@@ -179,7 +179,7 @@ export default function HomeV3() {
         body="We start with who you are and who you are for, try a few directions, and pick one together. Then we build the site on it, so every page looks and sounds like you. Weeks, not a season."
         makes={BRAND_STEPS} makesLabel="How it goes"
         links={<Door cta="Send us your site, get a first read" more="How a new site comes together" topic="Branding & web design" route={brand.route} source="home-brand" />}
-        show={<Replayable>{run => <TidewaterStory key={run} />}</Replayable>} />
+        show={<Replayable door="brand">{run => <TidewaterStory key={run} />}</Replayable>} />
 
       {/* Door 03 · Ecommerce and customer loyalty (Charlie, 2026-11-28): the
           store, then the lifecycle follow-up that brings people back. */}
@@ -188,7 +188,7 @@ export default function HomeV3() {
         body="A website builder gets you a storefront in an afternoon. What makes it pay is everything around it: products shown and written to sell, checkout and pickup that just work, and the follow-up that turns a first order into a regular. We set all of it up, then teach you to run it."
         makes={STORE_STEPS} makesLabel="What a template leaves to you"
         links={<Door cta="Tell us what you sell" more="How a store gets built" topic="Ecommerce & loyalty" route={store.route} source="home-store" />}
-        show={<Replayable>{run => <StoreWindow key={run} />}</Replayable>} />
+        show={<Replayable door="store">{run => <StoreWindow key={run} />}</Replayable>} />
 
       {/* Door 04 · New products and tools (Charlie, 2026-11-28): plain steps,
           and the studio's own projects as the proof, in place of the
@@ -198,7 +198,7 @@ export default function HomeV3() {
         body="For founders, and anyone with an idea worth building. We work out who it is for and what already exists, build a first version in weeks, and put it in front of real people. Then we learn and keep going."
         makes={IDEA_STEPS} makesLabel="How it goes"
         links={<Door cta="Tell us the idea" more="How an idea gets built" topic="App & product development" route="/services/new-products" source="home-idea" />}
-        show={<Replayable>{run => <IdeaWindow key={run} />}</Replayable>} />
+        show={<Replayable door="idea">{run => <IdeaWindow key={run} />}</Replayable>} />
     </div>
     </main>
     <SiteFooter />

@@ -214,7 +214,7 @@ export const pages = {
     title: "Tell us about your project · Madrona Product Studio",
     description: "Tell us about your project, or email hello@madronaproduct.com. We reply within two business days, and the first conversation is free.",
     h1: "Tell us about your project.",
-    body: "Send a note about your project, or email us directly. Every way in starts the same: a free first conversation, and a reply within two business days. Email hello@madronaproduct.com.",
+    body: "Tell us about your project, or email us directly. Every way in starts the same: a free first conversation, and a reply within two business days. Email hello@madronaproduct.com.",
   },
 
   // Tool demos: one page per agent. Each is its own high-intent landing page

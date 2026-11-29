@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import MadronaLogo from "./MadronaLogo";
 import SkySwitcher from "./SkySwitcher";
-import { ctaClick } from "../../lib/analytics";
+import { ctaClick, track } from "../../lib/analytics";
 import { useFocusTrap } from "./useFocusTrap";
 
 type NavKey = "apps" | "resources" | "services" | "open" | "about";
@@ -103,10 +103,10 @@ export default function M2Nav({ active }: { active?: NavKey }) {
           <button type="button" className="m2-navmenu-parent m2-navmenu-ask" onClick={() => { setOpen(false); openAsk(); }}>Ask a question</button>
         </nav>
         <div className="m2-navmenu-foot">
-          <h2 className="m2-navmenu-title">Let’s connect.</h2>
+          <h2 className="m2-navmenu-title">Get started.</h2>
           <p className="m2-navmenu-invite">Tell us what you’re working on. We reply within two business days.</p>
           <Link className="m2-button m2-navmenu-primary" to="/connect#send" onClick={() => { ctaClick("Tell us about your project", "/connect#send", "nav-drawer")(); setOpen(false); }}>Tell us about your project</Link>
-          <a className="m2-navmenu-email" href="mailto:hello@madronaproduct.com" onClick={() => setOpen(false)}>or email hello@madronaproduct.com</a>
+          <a className="m2-navmenu-email" href="mailto:hello@madronaproduct.com" onClick={() => { track("email_click", { source: "nav-drawer" }); setOpen(false); }}>or email hello@madronaproduct.com</a>
         </div>
       </div>
     </>

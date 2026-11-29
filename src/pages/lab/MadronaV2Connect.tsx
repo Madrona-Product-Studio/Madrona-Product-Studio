@@ -98,6 +98,8 @@ export default function MadronaV2Connect() {
   const [notes, setNotes] = useState(() => seedNotes(handoff));
   // Set in the effect below (a render must stay pure); 0 until then.
   const startedAt = useRef(0);
+  const began = useRef(false);
+  const onBegin = () => { if (!began.current) { began.current = true; track("contact_start", { topic: topics[0] ?? "none" }); } };
   const attribution = useRef<Attribution | null>(null);
 
   useEffect(() => {
@@ -195,7 +197,7 @@ export default function MadronaV2Connect() {
               <p>A person reads every note and replies within two business days. A copy is on its way to your inbox.</p>
             </div>
           ) : (
-            <form className="cx2-form" onSubmit={handleSubmit} noValidate>
+            <form className="cx2-form" onSubmit={handleSubmit} onFocus={onBegin} noValidate>
               {handoff.read && <p className="cx2-carried">We carried over your read from the AI assessment. Add anything you like, then send.</p>}
               <fieldset className="cx2-topics">
                 <legend>What can we help with?</legend>

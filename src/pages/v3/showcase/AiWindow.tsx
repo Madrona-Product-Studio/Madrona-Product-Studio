@@ -58,7 +58,7 @@ function Typed({ go, done }: { go: boolean; done: boolean }) {
 }
 
 export function AiWindow() {
-  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>();
+  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>("ai");
   return <article ref={ref} className={doorClass("ff", { playing, reduced })} aria-label="Fern & Field, an example build: twelve ideas sorted to three, the first one set up, then running with the owner approving">
     <DoorBar mark={<FernMark />} name="Fern & Field" kind="Landscaping" steps={STEPS} beat={beat} />
     <div className="dw-photo ff-photo"><img {...imgProps(crew, "(max-width: 600px) 92vw, 620px")} alt="Two of the Fern & Field crew loading shrubs and a wheelbarrow into a green pickup at the yard at dawn" loading="lazy" decoding="async" /></div>
