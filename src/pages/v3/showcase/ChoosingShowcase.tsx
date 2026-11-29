@@ -28,6 +28,7 @@
 // finished frame, so reduced motion, no-JS, and a still all show it settled.
 // Transform, opacity, and color only.
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { WeekShowcase, type Job } from "./WeekShowcase";
 import "./brand.css";
 import "./choosing.css";
 
@@ -153,7 +154,7 @@ const CUT_AT: [number, number][] = [[0.60, 0.84], [0.84, 0.70], [0.58, 0.40], [0
 const at = ([x, y]: [number, number], i: number) => css({ left: `${x * 100}%`, bottom: `${y * 100}%`, "--i": i });
 // One example's map and lists. Keyed by the active tab, so picking another
 // example starts a fresh count.
-function OrgBody({ org }: { org: Org }) {
+function OrgBody({ org, compact = false }: { org: Org; compact?: boolean }) {
   const [ref, on] = useOnScreen<HTMLDivElement>(0.35);
   const [reduced] = useState(prefersReduced);
   const [started, setStarted] = useState(false);
@@ -197,10 +198,15 @@ function OrgBody({ org }: { org: Org }) {
       </li>)}
     </ol>
     </div>
-    <div className="ch-cut-wrap">
-      <CutList items={shown} />
-      {!all && <button type="button" className="ch-more" onClick={() => setAll(true)}>And {org.cut.length - shown.length} more we talked them out of <span aria-hidden="true">+</span></button>}
-    </div>
+    {compact
+      ? <div className="ch-cut-wrap">
+          {all && <CutList items={org.cut} />}
+          {!all && <button type="button" className="ch-more" onClick={() => setAll(true)}>See the {org.cut.length} we crossed off, and why <span aria-hidden="true">+</span></button>}
+        </div>
+      : <div className="ch-cut-wrap">
+          <CutList items={shown} />
+          {!all && <button type="button" className="ch-more" onClick={() => setAll(true)}>And {org.cut.length - shown.length} more we talked them out of <span aria-hidden="true">+</span></button>}
+        </div>}
   </div>;
 }
 
@@ -210,6 +216,30 @@ export function OpportunityList({ active, onChange }: Pick) {
     <OrgBody key={active} org={org} />
     <p className="ch-note">{org.who} · Illustrative example</p>
   </TabWindow>;
+}
+
+// ---- The AI integration story, in one column (Charlie, 2026-11-28) ----
+// First the sort (twelve ideas, three worth doing), then the same three jobs
+// running in an ordinary week, one waiting for a person. The week's jobs are
+// the three picks, so the second window reads as the output of the first.
+const STORY_WEEK: Job[] = [
+  { day: "Mon", title: "Unpaid invoices chased", detail: "Reminders sent from the job log", working: "Sending…", done: "Sent" },
+  { day: "Tue", title: "New inquiries answered", detail: "Drafted from your price sheet", working: "Replying…", done: "Replied" },
+  { day: "Wed", title: "An inquiry that needs a custom quote", detail: "Drafted. Yours to approve.", working: "Drafting…", done: "Needs you", needsYou: true },
+  { day: "Fri", title: "Friday summary written", detail: "Sales, bookings, what changed", working: "Writing…", done: "Ready" },
+];
+
+export function AiStory() {
+  const org = ORGS[0];
+  return <div className="ai-story">
+    <p className="ai-story-step">The first conversation</p>
+    <article className="v3-artifact ch-panel ai-story-pick" aria-label="Twelve ideas sorted to three worth doing">
+      <OrgBody org={org} compact />
+      <p className="ch-note">{org.who} · Illustrative example</p>
+    </article>
+    <p className="ai-story-step">Every week after</p>
+    <WeekShowcase jobs={STORY_WEEK} />
+  </div>;
 }
 
 // ---- For your idea: from a rough idea to a product in real hands ----

@@ -4,9 +4,8 @@ import LabMeta from "../lab/LabMeta";
 import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import { Hero } from "./Hero";
-import { FirstVersion, OpportunityList } from "./showcase/ChoosingShowcase";
+import { AiStory, FirstVersion } from "./showcase/ChoosingShowcase";
 import { ProductsShowcase } from "./showcase/ProductsShowcase";
-import { WeekShowcase } from "./showcase/WeekShowcase";
 import { BrandShowcase, CommerceShowcase } from "./showcase/BrandShowcase";
 import { AREAS } from "../../data/areas";
 import { studioProfile } from "../../data/studioProfile";
@@ -53,12 +52,12 @@ const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`
 const PEOPLE_LINE = "Leads every project. Product leader at Microsoft, REI, and Healthline; builds and runs Helm and Lila Trips.";
 const NETWORK_LINE = "Designers, engineers, researchers, and marketers we trust, brought in when a project needs them.";
 
-// The rail lines that pick an example, in the same order as the window tabs
+// Door 01's three steps, and door 04's rail lines that pick an example (same order as
 // (ORGS and IDEAS in ChoosingShowcase).
-const BUSINESS_YOU = [
-  "You run a service business, and the admin eats your evenings",
-  "You lead a nonprofit with more need than staff",
-  "You sell what you make, and answer the same questions all day",
+const AI_STEPS = [
+  "Pick the few jobs worth handing over",
+  "Set them up on the tools you already use",
+  "They run every week. You approve what matters.",
 ];
 const IDEA_YOU = [
   "You want an app for the business you already run",
@@ -86,7 +85,7 @@ function Door({ cta, more, topic, route, source, extra }: { cta: string; more: s
   </div>;
 }
 
-function Spread({ id, n, kicker, headline, body, you, makes, links, show, flip = false, light = false }: { id: string; n?: string; kicker: string; headline: string; body: string; you?: You; makes?: string[]; links?: ReactNode; show: ReactNode; flip?: boolean; light?: boolean }) {
+function Spread({ id, n, kicker, headline, body, you, makes, makesLabel = "What we make", links, show, flip = false, light = false }: { id: string; n?: string; kicker: string; headline: string; body: string; you?: You; makes?: string[]; makesLabel?: string; links?: ReactNode; show: ReactNode; flip?: boolean; light?: boolean }) {
   return <section id={`area-${id}`} className={`v3-section ar-area ${flip ? "ar-area-flip" : ""} ${light ? "v3-band-light" : ""}`} aria-labelledby={`area-${id}-h`}>
     <div className="v3-shell"><div className="ar-spread">
       <div className="ar-rail">
@@ -94,7 +93,7 @@ function Spread({ id, n, kicker, headline, body, you, makes, links, show, flip =
         <h2 id={`area-${id}-h`}>{headline}</h2>
         <p className="ar-does">{body}</p>
         {you && <div className="ar-built"><p className="ar-built-label">Sounds like you?</p><ul className="ch-you">{you.lines.map((line, index) => <li key={line}><button type="button" aria-pressed={index === you.active} onClick={() => you.onChange(index)}>{line}</button></li>)}</ul></div>}
-        {makes && makes.length > 0 && <div className="ar-built"><p className="ar-built-label">What we make</p><ul>{makes.map(m => <li key={m}><span>{m}</span></li>)}</ul></div>}
+        {makes && makes.length > 0 && <div className="ar-built"><p className="ar-built-label">{makesLabel}</p><ul>{makes.map(m => <li key={m}><span>{m}</span></li>)}</ul></div>}
         {links}
       </div>
       <div className="ar-showcase">{show}</div>
@@ -103,7 +102,6 @@ function Spread({ id, n, kicker, headline, body, you, makes, links, show, flip =
 }
 
 export default function HomeV3() {
-  const [org, setOrg] = useState(0);
   const [idea, setIdea] = useState(0);
   const [ai, brand, store] = AREAS;
   return <div className="m2 v3">
@@ -146,22 +144,16 @@ export default function HomeV3() {
       </ul>
     </section>
     <div className="ar-areas">
-      {/* Door 01 · AI integration. Opens with Charlie's understaffed framing
-          (2026-11-24): hire more, or make the team you have more effective.
-          Then choosing where it goes, and what it looks like running. */}
+      {/* Door 01 · AI integration, the whole story in one section (Charlie,
+          2026-11-28): short on people, pick the few jobs worth handing over,
+          then they run every week and a person approves what matters. The
+          window is the same story: the sort, then the week it produces. */}
       <Spread id="business" n="01" kicker="AI integration"
-        headline="Twelve things AI could do here. Three worth doing."
-        body="Short on people? You can hire, or you can make the team you have more effective. We do the second. We go through the long list of what AI could do with you, cross most of it out, and say why. What is left is small enough to start on Monday."
-        you={{ lines: BUSINESS_YOU, active: org, onChange: setOrg }}
-        links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & Operations" route={ai.route} source="home-business"
-          extra={<Link className="npr-all ar-extra" to="/ai-opportunities" onClick={ctaClick("Try the free assessment", "/ai-opportunities", "home-business")}>Or try the free two-minute assessment <b className="v3-beta">Beta</b> <span aria-hidden="true">→</span></Link>} />}
-        show={<OpportunityList active={org} onChange={setOrg} />} />
-
-      <Spread id="running" kicker="Once it is running" flip
-        headline="The routine work runs. You approve what matters."
-        body={ai.does}
-        makes={ai.makes}
-        show={<WeekShowcase />} />
+        headline="Short on people? Make the team you have get more done."
+        body="We look at your week with you and pick the few jobs AI should take on. We set them up on the tools you already use and show your team how to run them. A person still approves anything that matters."
+        makes={AI_STEPS} makesLabel="How it goes"
+        links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & Operations" route={ai.route} source="home-business" />}
+        show={<AiStory />} />
 
       {/* Door 02 · Brand and website. */}
       <Spread id="brand" n="02" kicker="Brand & website" light

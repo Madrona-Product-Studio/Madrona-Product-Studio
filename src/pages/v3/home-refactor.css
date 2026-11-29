@@ -305,3 +305,9 @@ html[data-theme="night"] .ais-hero,html[data-theme="dusk"] .ais-hero,html[data-t
 @media (max-width: 900px){
   .v3 .hw-ask-row{grid-template-columns:minmax(0,1fr);gap:20px}
 }
+
+/* Door 01's window column: the sort, then the week it produces. */
+.v3 .ai-story{display:grid;gap:14px}
+.v3 .ai-story-step{margin:0;font-size:12px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--v3-muted)}
+.v3 .ai-story-step + *{margin-top:-4px}
+.v3 .ai-story .ai-story-step:not(:first-child){margin-top:18px}
