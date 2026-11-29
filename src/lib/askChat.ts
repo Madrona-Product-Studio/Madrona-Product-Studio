@@ -107,3 +107,22 @@ export function useAskChat(pathname: string) {
   const clear = useCallback(() => setTurns([]), []);
   return { turns, busy, ask, clear };
 }
+
+// When a question is asked, bring it to the top of the conversation once and
+// leave it there while the answer streams in below, so the answer is read from
+// its first line (Charlie, 2026-11-28: following the text down was confusing).
+export function scrollToLatestQuestion(log: HTMLElement | null) {
+  if (!log) return;
+  const questions = log.querySelectorAll<HTMLElement>(".ask-msg-user");
+  const last = questions[questions.length - 1];
+  if (!last) return;
+  // Room under the newest question, so it can reach the top even before its
+  // answer has filled in (earlier answers give theirs back).
+  log.querySelectorAll<HTMLElement>(".ask-msg-assistant").forEach(m => { m.style.minHeight = ""; });
+  const answer = last.nextElementSibling as HTMLElement | null;
+  if (answer) answer.style.minHeight = `${Math.max(0, log.clientHeight - last.offsetHeight - 48)}px`;
+  const top = last.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 12;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  log.scrollTo({ top: Math.max(0, top), behavior: still ? "auto" : "smooth" });
+}
+

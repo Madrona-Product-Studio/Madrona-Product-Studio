@@ -8,7 +8,7 @@ import LabMeta from "../lab/LabMeta";
 import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import { AskThread, type Go } from "../../components/AskThread";
-import { ENTRIES, KIND, STARTER_GROUPS, useAskChat } from "../../lib/askChat";
+import { ENTRIES, KIND, STARTER_GROUPS, scrollToLatestQuestion, useAskChat } from "../../lib/askChat";
 import { track } from "../../lib/analytics";
 import "../lab/madrona-v2.css";
 import "./v3.css";
@@ -29,7 +29,9 @@ export default function AskPage() {
   const go = useCallback<Go>((href) => { track("ask_link", { to: href, page: pathname }); navigate(href); }, [navigate, pathname]);
   const send = useCallback((q: string) => { setDraft(""); void ask(q); }, [ask]);
 
-  useEffect(() => { if (log.current && turns.length) log.current.scrollTop = log.current.scrollHeight; }, [turns, busy]);
+  // A new question moves to the top once; the answer fills in below it.
+  const questions = turns.filter(t => t.role === "user").length;
+  useEffect(() => { if (questions) scrollToLatestQuestion(log.current); }, [questions]);
   useEffect(() => { if (!busy) input.current?.focus({ preventScroll: true }); }, [busy]);
   // openAsk() from anywhere on this page asks here.
   useEffect(() => {

@@ -8,7 +8,7 @@
 // this panel stays out of the way.
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { STARTERS, useAskChat } from "../lib/askChat";
+import { STARTERS, scrollToLatestQuestion, useAskChat } from "../lib/askChat";
 import { track } from "../lib/analytics";
 import { AskThread, type Go } from "./AskThread";
 import "./ask-madrona.css";
@@ -35,8 +35,10 @@ export default function AskMadrona() {
 
   const send = useCallback((q: string) => { setDraft(""); void ask(q); }, [ask]);
 
-  // Keep the newest words in view while an answer streams, and when it ends.
-  useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [turns, busy]);
+  // A new question moves to the top once; the answer then fills in below it
+  // without the view following the text. Opening the panel shows the latest.
+  const questions = turns.filter(t => t.role === "user").length;
+  useEffect(() => { if (open) scrollToLatestQuestion(log.current); }, [questions, open]);
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
   useEffect(() => { if (!busy && open) input.current?.focus(); }, [busy, open]);
 
