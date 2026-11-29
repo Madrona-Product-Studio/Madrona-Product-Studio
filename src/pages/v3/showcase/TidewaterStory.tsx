@@ -6,15 +6,16 @@
 // design made in code; the photographs are generated scenes with no text in
 // them (madrona-image-studio rule: image models never draw logos or text).
 //
-// The beats, once on screen (about 9s), then rest:
-//   1. Three sketch marks appear; two fall away; the hut mark is picked.
-//   2. The kit settles: mark + wordmark, the palette, the type.
-//   3. The kit moves down into a strip at the foot of the window while the
-//      Tidewater site builds above it, in that brand.
-// The markup is the rested state, so no-JS, a still frame and reduced motion
-// all show the site with its kit beneath it. JS arms the sequence before first
-// paint and holds it until the window is seen.
-import { useLayoutEffect, useRef } from "react";
+// The beats, on the shared door clock (useBeats) like the other three windows:
+//   Mark  three sketch marks appear; two fall away; the hut mark is picked.
+//   Kit   the kit settles: mark + wordmark, the palette, the type.
+//   Site  the kit drops into a strip at the foot while the Tidewater site
+//         builds above it, in that brand.
+// The bar carries the business's name from the start; its mark arrives once
+// it has been picked. Reduced motion and the prerender show the Site beat.
+import { DoorBar } from "./DoorFrame";
+import { doorClass, useBeats } from "./useBeats";
+import "./door-frame.css";
 import { imgProps } from "../../../lib/responsiveImage";
 import dock from "../../../../docs/madrona-v2-build-kit/product-proof/tidewater/tidewater-dock-dawn.webp?w=480;720;1080&format=webp&as=img";
 import bench from "../../../../docs/madrona-v2-build-kit/product-proof/tidewater/tidewater-bench-detail.webp?w=240;360;540&format=webp&as=img";
@@ -42,23 +43,15 @@ function Monogram() {
   return <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 18 c6 -4 12 -4 18 0 s12 4 18 0" /><path d="M32 18 V50" /><path d="M24 50 H40" /></svg>;
 }
 
+const STEPS = ["Mark", "Kit", "Site"];
 const SITE_SIZES = "(max-width: 600px) 92vw, 620px";
 const THUMB_SIZES = "(max-width: 600px) 44vw, 200px";
 
 export function TidewaterStory() {
-  const ref = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.classList.add("tw-play", "tw-hold");
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { el.classList.remove("tw-hold"); io.disconnect(); }
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return <article ref={ref} className="v3-artifact tw" aria-label="Tidewater, an example build: its brand, and the website built on it">
+  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>();
+  return <article ref={ref} className={doorClass(`tw is-beat-${beat}`, { playing, reduced })} aria-label="Tidewater, an example build: its brand, and the website built on it">
+    <DoorBar mark={<HutMark className="tw-bar-mark" />} name="Tidewater" kind="Floating sauna" steps={STEPS} beat={beat} />
+    <div key={round} className="tw-body">
     {/* Beat 1: the search for a mark (only seen while it plays). */}
     <div className="tw-search" aria-hidden="true">
       <p className="tw-search-label">Three directions for the mark</p>
@@ -104,6 +97,7 @@ export function TidewaterStory() {
       <ul className="tw-swatches" aria-label="Palette">{PALETTE.map(p => <li key={p.name}><i style={{ background: p.hex }} aria-hidden="true" /><span>{p.name}</span></li>)}</ul>
       <span className="tw-kit-type"><b>Instrument Serif</b> and Inter</span>
     </footer>
-    <p className="tw-note">Tidewater · Example build · made up for this page</p>
+    </div>
+    <p className="dw-note">Tidewater · Example build · made up for this page</p>
   </article>;
 }

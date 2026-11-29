@@ -1,40 +1,23 @@
 /* Door 01 · Fern & Field, an example landscaping crew, and the AI work in their
    office. Their colours are the client's, shown as the work, so they live here
    as values. Sibling of tidewater.css. */
-.v3 .v3-artifact.ff,.v3-artifact.ff{--ff-ink:#1f2a1f;--ff-moss:#3f5f3a;--ff-moss-deep:#2f4a2c;--ff-clay:#b4643f;--ff-cream:#f3f0e6;--ff-paper:#fbfaf5;--ff-line:rgba(31,42,31,.12);--ff-soft:rgba(31,42,31,.07);--hue-mint-deep:var(--ff-moss);background:var(--ff-cream);color:var(--ff-ink);overflow:hidden}
+.v3 .v3-artifact.ff,.v3-artifact.ff{--dw-ink:#1f2a1f;--dw-muted:#6d776a;--dw-accent:#3f5f3a;--dw-done:#3f5f3a;--dw-paper:#fbfaf5;--dw-line:rgba(31,42,31,.12);--dw-wordmark:Figtree,Inter,sans-serif;--ff-ink:#1f2a1f;--ff-moss:#3f5f3a;--ff-moss-deep:#2f4a2c;--ff-clay:#b4643f;--ff-cream:#f3f0e6;--ff-paper:#fbfaf5;--ff-line:rgba(31,42,31,.12);--ff-soft:rgba(31,42,31,.07);--hue-mint-deep:var(--ff-moss);background:var(--ff-cream);color:var(--ff-ink);overflow:hidden}
 .ff *{letter-spacing:normal}
 
-.ff-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 18px;border-bottom:1px solid var(--ff-line);background:var(--ff-paper)}
-.ff-lockup{display:flex;align-items:center;gap:8px}
-.ff-mark{width:24px;height:24px;color:var(--ff-moss)}
-.ff-lockup b{font-family:Figtree,Inter,sans-serif;font-weight:700;font-size:17px;color:var(--ff-ink);text-transform:none}
-.ff-lockup small{font-size:11px;font-weight:600;color:var(--ff-moss);letter-spacing:.08em;text-transform:uppercase;margin-left:2px}
 
-.ff-photo{aspect-ratio:16/3.1;overflow:hidden;background:#d8d6cc}
-.ff-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 28%}
+.ff-photo{aspect-ratio:16/2.8}
+.ff-photo img{object-position:60% 30%}
 
-.ff-steps{list-style:none;margin:0;padding:0;display:flex;gap:4px}
-.ff-steps li{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 6px;border-radius:999px;font-size:12.5px;font-weight:600;color:#7b8478;transition:background-color .3s ease,color .3s ease}
-.ff-steps li span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid currentColor}
-.ff-steps li.is-done{color:var(--ff-moss)}
-.ff-steps li.is-now{background:var(--ff-moss);color:#fff}
-.ff-steps li.is-now span{border-color:rgba(255,255,255,.6)}
 
 /* the three panes share one cell; the cell takes the tallest */
-.aw-stage{display:grid;background:var(--ff-paper)}
-.aw-pane{grid-area:1/1;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .5s cubic-bezier(.23,1,.32,1)}
-.aw-stage.is-beat-0 .aw-sort,.aw-stage.is-beat-1 .aw-setup,.aw-stage.is-beat-2 .aw-run{opacity:1;transform:none;pointer-events:auto}
-.aw-setup,.aw-run{padding:14px 18px 14px}
 /* the sort, in their colours */
 .ff .ch-head{padding-top:12px}
-.ff .ch-sorted .ch-keep li{padding:8px 18px 8px 16px}
+.ff .ch-sorted .ch-keep li{padding:7px 18px 7px 16px}
 /* the crossed-off nine stay on the AI page; here the window has to fit one screen */
 .ff .ch-cut-wrap{display:none}
 .ff .ch-sorted .ch-map{padding-bottom:16px}
 .ff .ch-zone{background:color-mix(in srgb,var(--ff-moss) 9%,transparent)}
 
-.aw-kicker{margin:0 0 4px;font-size:11px;font-weight:650;letter-spacing:.12em!important;text-transform:uppercase;color:#6d776a}
-.aw-title{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.01em!important;color:var(--ff-ink)}
 
 /* Build */
 .aw-setup-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -74,28 +57,13 @@
 @keyframes aw-press{40%{transform:scale(.95)}100%{opacity:0;transform:none}}
 @keyframes aw-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-.ff-note{margin:0;padding:8px 18px;font-size:11px;color:#7b8478;background:var(--ff-paper);border-top:1px solid var(--ff-line)}
 
 /* Reduced motion: Run, finished */
-.ff.is-still *{animation:none!important;transition:none!important}
 .ff.is-still .aw-btn{opacity:0}
 .ff.is-still .aw-sent{opacity:1}
 
 @media (max-width:600px){
-  .ff-lockup small{display:none}
-  .ff-steps li{padding:4px 8px 4px 4px;font-size:12px;gap:5px}
-  .ff-photo{aspect-ratio:16/6}
-  .aw-setup,.aw-run{padding:14px}
-  .aw-setup-list li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .ff-photo{aspect-ratio:16/5.5}
+          .aw-setup-list li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
   .aw-setup-list b{grid-column:1/-1}
-  .aw-title{font-size:19px}
-}
-/* the site's header styles uppercase; the client's bar keeps its own case */
-.v3 .ff-nav b,.v3 .ff-nav li{text-transform:none}
-/* phones: the bar keeps the name whole; steps show their numbers, and the
-   current one its word */
-@media (max-width:600px){
-  .ff-lockup b{white-space:nowrap}
-  .ff-steps li:not(.is-now){font-size:0;gap:0;padding:4px}
-  .ff-steps li:not(.is-now) span{font-size:11px}
-}
+  }
