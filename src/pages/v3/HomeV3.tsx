@@ -39,7 +39,7 @@ const STOPS = [
   { id: "idea", name: "New products & tools", words: "From an idea to a first version, fast" },
 ];
 
-const LEDE = "AI has changed how much a small team can get done, so the job now is focus: pointing these tools at what matters most.";
+const LEDE = "For small teams with more to do than people to do it.";
 
 // A door's call to action opens the note form with that door already chosen
 // (`?topic=` is read by MadronaV2Connect; the names match its TOPICS).
@@ -113,7 +113,7 @@ export default function HomeV3() {
     <M2Nav />
     <main id="main">
     <Hero
-      headline={<>So much is possible now. <span>Let’s get to work on what matters.</span></>}
+      headline={<>So much is possible now. <span>Here’s what’s worth doing.</span></>}
       defined="We design and build websites, online stores, new products, and AI tools."
       lede={LEDE}
       stops={STOPS}
