@@ -1,32 +1,53 @@
-// Door 01 · AI integration, one window (Charlie, 2026-11-28): the twelve
-// ideas sort down to three (the sort he likes), then the same window builds
-// pick 1, chasing unpaid invoices: the reminder drafts itself from the job
-// log, a person approves it, it goes, and the next few wait their turn.
+// Door 01 · AI & automation, one window (Charlie, 2026-11-28): it should feel
+// like Tidewater below it, a real business's own world, not generic software.
+// Fern & Field is a made-up six-person landscaping crew in Bellingham
+// (labelled "Example build"). The window is their office, in their brand,
+// and tells the whole story in three beats:
+//   Pick   the twelve ideas sort down to three (the sort Charlie likes)
+//   Build  the first one gets set up: sources connect, the rule writes itself,
+//          the owner's approval is built in, it switches on
+//   Run    this morning's reminder drafts itself, the owner approves, it goes,
+//          the next three wait
+// The photographs are generated scenes with no text in them; the brand (mark,
+// wordmark, palette) is design made in code.
 //
-// The build half's design came out of a blind Codex bake-off the same day
-// (both entries landed on draft-then-approve; Codex's card read better) and is
-// rebuilt here on the site's tokens. Illustrative example, and it says so.
-//
-// Motion: the sort plays once on screen; when it settles the window holds a
-// beat, then crossfades to the build, which plays once (~5s) and rests.
-// Reduced motion: no sort animation, and the build is shown finished.
-import { useCallback, useEffect, useState } from "react";
+// Motion: each beat plays once, then the window moves to the next; it rests on
+// Run. Reduced motion: no animation, Run shown finished.
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { AiSort } from "./ChoosingShowcase";
+import { imgProps } from "../../../lib/responsiveImage";
+import crew from "../../../../docs/madrona-v2-build-kit/product-proof/fern-field/fern-field-crew-dawn.webp?w=480;720;1080&format=webp&as=img";
 import "./ai-window.css";
 
-const DRAFT = "Just a friendly reminder that invoice 1042 for the website updates has a balance of $640 and is two weeks overdue. Could you let me know when we can expect payment?";
+const OWNER = "Dana";
+const DRAFT = "Thanks again for having us out for the fall cleanup. Just a friendly note that invoice 1042 for $1,840 is two weeks past due. You can pay it from the link below, or reply and I'll sort it out.";
 const NEXT = [
-  { who: "Fieldwork Studio", n: "1038" },
-  { who: "Juniper Coffee", n: "1040" },
-  { who: "Northside Books", n: "1045" },
+  { who: "Samish Way Dental", what: "Spring plantings", n: "1038" },
+  { who: "The Holm family", what: "Hedge trimming", n: "1040" },
+  { who: "Fairhaven Bakery", what: "Weekly upkeep", n: "1045" },
 ];
-const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SETUP = [
+  { k: "Connect", v: "The job log, where every invoice already lives", done: "Connected" },
+  { k: "Connect", v: "The office email, so reminders come from you", done: "Connected" },
+  { k: "When", v: "An invoice is 14 days unpaid", done: "Set" },
+  { k: "Draft", v: `A reminder in ${OWNER}'s words, from the job`, done: "Set" },
+  { k: "Check", v: `${OWNER} approves before anything sends`, done: "Always" },
+];
+const STEPS = ["Pick", "Build", "Run"];
+const still = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function FernMark({ className }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M16 29 V6" /><path d="M16 10 c-3 -1 -5 -3 -6 -5" /><path d="M16 10 c3 -1 5 -3 6 -5" />
+    <path d="M16 16 c-4 -1 -7 -3 -8 -6" /><path d="M16 16 c4 -1 7 -3 8 -6" /><path d="M16 22 c-4 -1 -7 -3 -9 -6" /><path d="M16 22 c4 -1 7 -3 9 -6" />
+  </svg>;
+}
 
 function Typed({ go, done }: { go: boolean; done: boolean }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!go || done) return;
-    const t = setInterval(() => setN(c => (c >= DRAFT.length ? c : c + 3)), 30);
+    const t = setInterval(() => setN(c => (c >= DRAFT.length ? c : c + 3)), 28);
     return () => clearInterval(t);
   }, [go, done]);
   const shown = done ? DRAFT.length : n;
@@ -34,40 +55,53 @@ function Typed({ go, done }: { go: boolean; done: boolean }) {
 }
 
 export function AiWindow() {
-  const [still] = useState(reduced);
+  const [reduced] = useState(still);
+  const [beat, setBeat] = useState(reduced ? 2 : 0); // 0 pick, 1 build, 2 run
   const [sorted, setSorted] = useState(false);
-  const [build, setBuild] = useState(still);
-  const onDone = useCallback(() => setSorted(true), []);
-  useEffect(() => { if (!sorted || build) return; const t = setTimeout(() => setBuild(true), 1500); return () => clearTimeout(t); }, [sorted, build]);
+  const onSorted = useCallback(() => setSorted(true), []);
+  useEffect(() => { if (beat !== 0 || !sorted) return; const t = setTimeout(() => setBeat(1), 1400); return () => clearTimeout(t); }, [beat, sorted]);
+  useEffect(() => { if (beat !== 1) return; const t = setTimeout(() => setBeat(2), 4200); return () => clearTimeout(t); }, [beat]);
 
-  return <article className="v3-artifact ch-panel aw" aria-label="Twelve ideas sorted to three worth doing, then the first one built: unpaid invoice reminders that a person approves">
-    <div className={`aw-stage ${build ? "is-build" : ""} ${still ? "is-still" : ""}`}>
-      <div className="aw-sort" aria-hidden={build}><AiSort onDone={onDone} /></div>
-      <div className="aw-build" aria-hidden={!build}>
+  return <article className={`v3-artifact ff ${reduced ? "is-still" : ""}`} aria-label="Fern & Field, an example build: twelve ideas sorted to three, the first one set up, then running with the owner approving">
+    <header className="ff-nav">
+      <span className="ff-lockup"><FernMark className="ff-mark" /><b>Fern &amp; Field</b><small>Landscaping</small></span>
+      <span className="ff-office">Office · this week</span>
+    </header>
+    <div className="ff-photo"><img {...imgProps(crew, "(max-width: 600px) 92vw, 620px")} alt="Two of the Fern & Field crew loading shrubs and a wheelbarrow into a green pickup at the yard at dawn" loading="lazy" decoding="async" /></div>
+    <ol className="ff-steps" aria-label="Three steps">
+      {STEPS.map((s, i) => <li key={s} className={i === beat ? "is-now" : i < beat ? "is-done" : ""} aria-current={i === beat ? "step" : undefined}><span>{i + 1}</span>{s}</li>)}
+    </ol>
+
+    <div className={`aw-stage is-beat-${beat}`}>
+      <div className="aw-pane aw-sort" aria-hidden={beat !== 0}><AiSort onDone={onSorted} /></div>
+
+      <div className="aw-pane aw-setup" aria-hidden={beat !== 1}>
         <p className="aw-kicker">Building 1 · Chase unpaid invoices</p>
+        <h4 className="aw-title">Set up once, on the tools you have.</h4>
+        <ul className="aw-setup-list">{SETUP.map((r, i) => <li key={r.v} style={{ "--i": i } as CSSProperties}>
+          <b>{r.k}</b><span>{r.v}</span><em>{r.done}</em>
+        </li>)}</ul>
+        <p className="aw-on" style={{ "--i": SETUP.length } as CSSProperties}><i aria-hidden="true" /> Switched on</p>
+      </div>
+
+      <div className="aw-pane aw-run" aria-hidden={beat !== 2}>
+        <p className="aw-kicker">Running · this morning</p>
         <h4 className="aw-title">A little less chasing.</h4>
-        <p className="aw-sub">AI drafts from your job log. You give the go-ahead.</p>
-        <div className="aw-source">
-          <span className="aw-doc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z M9 1.5v3h3 M6 8h4 M6 10.5h4" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" /></svg></span>
-          <span className="aw-source-text"><small>From the job log · this morning</small><b>Harbor Dental</b><em>Invoice 1042 · Website updates</em></span>
-          <span className="aw-amt"><b>$640</b><em>Two weeks late</em></span>
-        </div>
         <div className="aw-mail">
-          <p className="aw-to"><span>To</span> Sam at Harbor Dental</p>
-          <p className="aw-subject">A quick note on invoice 1042</p>
+          <p className="aw-to"><span>To</span> Lakeway Apartments · Invoice 1042 · $1,840</p>
           <div className="aw-letter">
-            <p>Hi Sam,</p>
-            <Typed go={build} done={still} />
-            <p>Thanks,<br />Alex</p>
+            <p>Hi Marcus,</p>
+            <Typed go={beat === 2} done={reduced} />
+            <p>Thanks,<br />{OWNER}, Fern &amp; Field</p>
           </div>
-          <div className="aw-mail-foot"><span>Drafted from the job log</span><span className="aw-approve"><b className="aw-btn">Approve and send</b><b className="aw-sent">✓ Approved and sent</b></span></div>
+          <div className="aw-mail-foot"><span>Drafted from the job log</span><span className="aw-approve"><b className="aw-btn">Approve and send</b><b className="aw-sent">✓ {OWNER} approved · sent</b></span></div>
         </div>
         <div className="aw-next">
-          <p className="aw-next-head"><b>Up next · {NEXT.length} reminders</b><span>Waiting for your approval</span></p>
-          <ul>{NEXT.map((r, i) => <li key={r.n} style={{ "--i": i } as React.CSSProperties}><span>{r.who} <em>#{r.n}</em></span><b>Draft ready</b></li>)}</ul>
+          <p className="aw-next-head"><b>Up next · {NEXT.length} reminders</b><span>Waiting for {OWNER}</span></p>
+          <ul>{NEXT.map((r, i) => <li key={r.n} style={{ "--i": i } as CSSProperties}><span>{r.who} <em>{r.what} · #{r.n}</em></span><b>Draft ready</b></li>)}</ul>
         </div>
       </div>
     </div>
-    <p className="ch-note">A six-person service business · Illustrative example</p>
+    <p className="ff-note">Fern &amp; Field · Example build · made up for this page</p>
   </article>;
 }

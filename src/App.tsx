@@ -32,6 +32,7 @@ const MadronaV2SystemNote = lazy(() => import("./pages/lab/MadronaV2SystemNote")
 const MadronaV2InventoryNote = lazy(() => import("./pages/lab/MadronaV2InventoryNote"));
 const MadronaV2Open = lazy(() => import("./pages/lab/MadronaV2Open"));
 const MadronaSystem = lazy(() => import("./pages/lab/MadronaSystem"));
+const AskPage = lazy(() => import("./pages/v3/AskPage"));
 const MotionAiPreview = lazy(() => import("./pages/lab/MotionAiPreview")); // TEMP motion harness, delete before ship
 const NotFound = lazy(() => import("./pages/NotFound"));
 const WhereToStart = lazy(() => import("./pages/v3/WhereToStart"));
@@ -62,6 +63,7 @@ export default function App() {
         <Route path="services" element={<ServicesV3 />} />
         <Route path="apps" element={<MadronaV2Apps />} />
         <Route path="connect" element={<MadronaV2Connect />} />
+        <Route path="ask" element={<AskPage />} />
         <Route path="about" element={<MadronaV2About />} />
         {/* Thinking — the studio feed (renamed from Our POV 2026-08-07). */}
         <Route path="resources" element={<Resources />} />

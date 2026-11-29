@@ -204,9 +204,15 @@ export const pages = {
     h1: "Open.",
     body: "Tools we build and use every day, shared because that is what being part of the community is. The belief behind them: the machine is the artifact. The flagship is operating-system, the plain-text engine we run our own studio on: you own the mind; the app renders it. The craft catalog covers motion options, animation vocabulary and review, Open Graph images, a Playwright screenshotter for visual QA, investor-ready audits, go-to-market sweeps, and pre-share cleanup. Install once with the Claude Code plugin marketplace: /plugin marketplace add Madrona-Product-Studio/madrona-open.",
   },
+  "/ask": {
+    title: "Ask Madrona: questions about AI, websites, stores and new products · Madrona Product Studio",
+    description: "Ask about your business, your idea, or AI, and get a short, honest answer that points to the guide, working demo or service on this site that goes deeper. Free, nothing stored.",
+    h1: "Ask about your business, your idea, or AI.",
+    body: "Ask Madrona answers questions about AI for small businesses, branding and web design, online stores and customer loyalty, and building a new app or product. Each answer is short and links to the guide, working demo or service on this site that goes deeper. Answers are written by AI and can be wrong; a person answers from the contact page.",
+  },
   "/connect": {
     title: "Let's connect · Madrona Product Studio",
-    description: "Send us a note about your project, or email hello@madronaproduct.com. We reply within two business days, and the first conversation is free.",
+    description: "Start a conversation about your project, or email hello@madronaproduct.com. We reply within two business days, and the first conversation is free.",
     h1: "Let's connect.",
     body: "Send a note about your project, or email us directly. Every way in starts the same: a free first conversation, and a reply within two business days. Email hello@madronaproduct.com.",
   },
