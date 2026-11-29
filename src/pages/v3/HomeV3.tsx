@@ -1,12 +1,12 @@
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import LabMeta from "../lab/LabMeta";
 import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import { Hero } from "./Hero";
-import { AiStory, FirstVersion } from "./showcase/ChoosingShowcase";
+import { AiStory } from "./showcase/ChoosingShowcase";
+import { BrandStory, LoyaltyStory } from "./showcase/DoorStories";
 import { ProductsShowcase } from "./showcase/ProductsShowcase";
-import { BrandShowcase, CommerceShowcase } from "./showcase/BrandShowcase";
 import { AREAS } from "../../data/areas";
 import { studioProfile } from "../../data/studioProfile";
 import { imgProps } from "../../lib/responsiveImage";
@@ -59,10 +59,20 @@ const AI_STEPS = [
   "Set them up on the tools you already use",
   "They run every week. You approve what matters.",
 ];
-const IDEA_YOU = [
-  "You want an app for the business you already run",
-  "You are a founder, building for a field you know",
-  "You have an idea for your community, and no technical partner",
+const BRAND_STEPS = [
+  "Try a few directions, and pick one together",
+  "Build the kit: mark, colors, type, and voice",
+  "Build the site on it, in weeks",
+];
+const STORE_STEPS = [
+  "Build the store on a proven platform",
+  "Write the follow-up once, from welcome to win-back",
+  "Watch who comes back, and tune it",
+];
+const IDEA_STEPS = [
+  "Find out who it is for, and what already exists",
+  "Build a first version, in weeks",
+  "Put it in real hands, and learn",
 ];
 
 const QUESTIONS = [
@@ -102,7 +112,6 @@ function Spread({ id, n, kicker, headline, body, you, makes, makesLabel = "What 
 }
 
 export default function HomeV3() {
-  const [idea, setIdea] = useState(0);
   const [ai, brand, store] = AREAS;
   return <div className="m2 v3">
     <LabMeta title="Madrona Product Studio · PNW, USA" />
@@ -155,36 +164,37 @@ export default function HomeV3() {
         links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & Operations" route={ai.route} source="home-business" />}
         show={<AiStory />} />
 
-      {/* Door 02 · Brand and website. */}
+      {/* Door 02 · Brand and website, as one story (Charlie, 2026-11-28):
+          land the brand, then build the site on it. */}
       <Spread id="brand" n="02" kicker="Brand & website" light
-        headline={brand.headline}
-        body="A brand and a site used to take a season. Now a senior lead, with the right designer or engineer brought in, can build them to a high bar in weeks, so the craft goes into the decisions and not the waiting."
-        makes={brand.makes}
+        headline="A brand that is yours, and a website built on it."
+        body="We start with who you are and who you are for, try a few directions, and pick one together. Then we build the site on it, so every page looks and sounds like you. Weeks, not a season."
+        makes={BRAND_STEPS} makesLabel="How it goes"
         links={<Door cta="Send us your site, get a first read" more="How a new site comes together" topic="Brand & Website" route={brand.route} source="home-brand" />}
-        show={<BrandShowcase />} />
+        show={<BrandStory />} />
 
-      {/* Door 03 · Ecommerce and customer loyalty. */}
+      {/* Door 03 · Ecommerce and customer loyalty (Charlie, 2026-11-28): the
+          store, then the lifecycle follow-up that brings people back. */}
       <Spread id="store" n="03" kicker="Ecommerce & loyalty" flip
-        headline={store.headline}
-        body="Standing up a store, and the memberships, rewards, and follow-up that bring people back, is far less work than it was. We set it up properly the first time and teach you to run it."
-        makes={store.makes}
+        headline="Sell online, and turn first orders into regulars."
+        body="We build the store, then the follow-up that brings people back: a welcome, a review ask, a reminder when they are running low, a membership for the regulars, and a note when someone drifts away. Once it is set up, it runs on its own."
+        makes={STORE_STEPS} makesLabel="How it goes"
         links={<Door cta="Tell us what you sell" more="How a store gets built" topic="Ecommerce & Loyalty" route={store.route} source="home-store" />}
-        show={<CommerceShowcase />} />
+        show={<LoyaltyStory />} />
 
-      {/* Door 04 · New products and tools: an idea to a first version, then
-          our own as proof. */}
+      {/* Door 04 · New products and tools (Charlie, 2026-11-28): plain steps,
+          and the studio's own projects as the proof, in place of the
+          five-step tabs and the separate "Our own products" section. */}
       <Spread id="idea" n="04" kicker="New products & tools" light
-        headline="From a rough idea to a real product, in people’s hands."
-        body="For founders, and anyone with an idea worth building. Getting to a first version in front of real users is so much faster now. We work out who it is for, what is already out there, and what it should become. Then we build it."
-        you={{ lines: IDEA_YOU, active: idea, onChange: setIdea }}
+        headline="Have an idea? Let’s get it into people’s hands."
+        body="For founders, and anyone with an idea worth building. We work out who it is for and what already exists, build a first version in weeks, and put it in front of real people. Then we learn and keep going."
+        makes={IDEA_STEPS} makesLabel="How it goes"
         links={<Door cta="Tell us the idea" more="How an idea gets built" topic="New Products" route="/services/new-products" source="home-idea" />}
-        show={<FirstVersion active={idea} onChange={setIdea} />} />
-
-      <Spread id="built" kicker="Our own products" flip
-        headline="We do this on our own products first."
-        body="We build and run our own, so the advice comes from doing it: what to ship first, what to cut, and what people did once it was in their hands."
-        links={<Link className="v3-practice-link" to="/apps" onClick={ctaClick("See all our products", "/apps", "home-built")}>See all our products <span aria-hidden="true">→</span></Link>}
-        show={<ProductsShowcase without={["san-juan-boating-guide"]} />} />
+        show={<div className="ai-story">
+          <p className="ai-story-step">What we’re working on</p>
+          <ProductsShowcase />
+          <Link className="v3-practice-link hw-more-projects" to="/apps" onClick={ctaClick("See all our studio projects", "/apps", "home-idea")}>See all our studio projects <span aria-hidden="true">→</span></Link>
+        </div>} />
     </div>
     {/* The second door, for the unsure (playbook C5): one quiet band before
         the close, not a full section. */}
