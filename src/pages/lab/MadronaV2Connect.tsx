@@ -88,7 +88,12 @@ export default function MadronaV2Connect() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [topics, setTopics] = useState<string[]>(() => (handoff.from || handoff.read ? ["AI & Operations"] : []));
+  // A home page door opens the form with its topic chosen (?topic=, 2026-11-28).
+  const [topics, setTopics] = useState<string[]>(() => {
+    const preset = new URLSearchParams(search).get("topic") ?? "";
+    if (TOPICS.includes(preset)) return [preset];
+    return handoff.from || handoff.read ? ["AI & Operations"] : [];
+  });
   const [notes, setNotes] = useState(() => seedNotes(handoff));
   // Set in the effect below (a render must stay pure); 0 until then.
   const startedAt = useRef(0);

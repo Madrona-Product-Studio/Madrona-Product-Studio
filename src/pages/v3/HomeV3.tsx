@@ -9,6 +9,8 @@ import { ProductsShowcase } from "./showcase/ProductsShowcase";
 import { WeekShowcase } from "./showcase/WeekShowcase";
 import { BrandShowcase, CommerceShowcase } from "./showcase/BrandShowcase";
 import { AREAS } from "../../data/areas";
+import { studioProfile } from "../../data/studioProfile";
+import { imgProps } from "../../lib/responsiveImage";
 import { openAsk } from "../../lib/ask";
 import { ctaClick } from "../../lib/analytics";
 import "../lab/madrona-v2.css";
@@ -28,20 +30,28 @@ import "./home-refactor.css";
 // The four areas, in the order Charlie tells it (2026-11-22): run the
 // business better, brands and websites, online stores and loyalty, and an
 // idea taken to a first version. Each stop lands on its section below.
+// The four front doors (Charlie, 2026-11-28): AI integration, brand and
+// website, ecommerce and customer loyalty, new products and tools. Each stop
+// lands on its door below, and each door ends in its own call to action.
 const STOPS = [
-  { id: "business", name: "AI adoption", words: "A business that runs more effectively" },
-  { id: "brand", name: "Brands & websites", words: "Beautiful, and built in weeks" },
-  { id: "store", name: "Online stores & loyalty", words: "Selling online, and bringing people back" },
-  { id: "idea", name: "New products", words: "From an idea to a first version, fast" },
+  { id: "business", name: "AI integration", words: "A team that gets more done" },
+  { id: "brand", name: "Brand & website", words: "Beautiful, and built in weeks" },
+  { id: "store", name: "Ecommerce & loyalty", words: "Selling online, and bringing people back" },
+  { id: "idea", name: "New products & tools", words: "From an idea to a first version, fast" },
 ];
 
-const LEDE = "AI has changed how much a small team can get done. The job now is focus: pointing these tools at the things that matter most, for a business, a nonprofit, or an idea worth building. Here is where we do that.";
+const LEDE = "AI has changed how much a small team can get done, so the job now is focus: pointing these tools at what matters most.";
 
-const WHO = [
-  { name: "Businesses", line: "Owner-run companies that want to run better, look better, and sell more.", link: "See where AI fits", to: "#area-business" },
-  { name: "Nonprofits", line: "Community organizations with more need than staff. We work with nonprofits at a discounted rate.", link: "Ask about nonprofit pricing", to: "/connect" },
-  { name: "Founders", line: "People with an idea, from the first sketch to a first version in front of real users.", link: "See how an idea gets built", to: "#area-idea" },
-];
+// A door's call to action opens the note form with that door already chosen
+// (`?topic=` is read by MadronaV2Connect; the names match its TOPICS).
+const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`;
+
+// Who you work with (Charlie, 2026-11-28): the cxo.dev-style strip. Charlie
+// leads every engagement and pulls in the right people when the work needs
+// them, the same promise the About page makes. The credential line is the one
+// published on /charlie.
+const PEOPLE_LINE = "Product leader at Microsoft, REI, and Healthline. Builds and runs Helm and Lila Trips.";
+const NETWORK_LINE = "Designers, engineers, researchers, and marketers we trust, brought in when a project needs them.";
 
 // The rail lines that pick an example, in the same order as the window tabs
 // (ORGS and IDEAS in ChoosingShowcase).
@@ -63,6 +73,18 @@ const QUESTIONS = [
 ];
 
 type You = { lines: string[]; active: number; onChange: (index: number) => void };
+
+// The end of every door: its own call to action (the note form, opened on this
+// door), then the quieter way to read more. No prices on the home page
+// (Charlie, 2026-11-28); they live on each service page.
+function Door({ cta, topic, route, source, extra }: { cta: string; topic: string; route: string; source: string; extra?: ReactNode }) {
+  const to = noteFor(topic);
+  return <div className="hw-door">
+    <Link className="v3-btn v3-btn-primary hw-door-cta" to={to} onClick={ctaClick(cta, to, source)}>{cta}</Link>
+    <Link className="v3-practice-link" to={route} onClick={ctaClick("See how it works", route, source)}>See how it works <span aria-hidden="true">→</span></Link>
+    {extra}
+  </div>;
+}
 
 function Spread({ id, n, kicker, headline, body, you, makes, links, show, flip = false, light = false }: { id: string; n?: string; kicker: string; headline: string; body: string; you?: You; makes?: string[]; links?: ReactNode; show: ReactNode; flip?: boolean; light?: boolean }) {
   return <section id={`area-${id}`} className={`v3-section ar-area ${flip ? "ar-area-flip" : ""} ${light ? "v3-band-light" : ""}`} aria-labelledby={`area-${id}-h`}>
@@ -97,32 +119,38 @@ export default function HomeV3() {
       seeHref="#area-business"
       seeLabel="See the work"
     />
-    {/* Who it is for (Charlie, 2026-11-22): businesses, nonprofits, and
-        founders, said once and simply, before the four areas. Nonprofits get
-        a discounted rate; how it is structured is still open, so the line
-        only says that it exists and to ask. */}
-    <section id="who" className="v3-section v3-shell v3-depth hw-who" aria-labelledby="who-h">
-      <div className="v3-depth-rail">
-        <p className="v3-kicker">Who we work with</p>
-        <h2 id="who-h">People doing work that matters.</h2>
+    {/* Who you work with (Charlie, 2026-11-28): one strip, after the hero.
+        Charlie leads; the right people come in when the work needs them.
+        The three audiences, said once, sit on its bottom line. */}
+    <section id="people" className="hw-people" aria-labelledby="people-h">
+      <div className="v3-shell">
+        <div className="hw-people-row">
+          <div className="hw-people-cell hw-people-lead">
+            <p className="v3-kicker" id="people-h">Who you work with</p>
+            <Link className="hw-people-more" to="/about" onClick={ctaClick("More about us", "/about", "home-people")}>More about us <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="hw-people-cell hw-people-person">
+            <img {...imgProps(studioProfile.intro.portraitSrc, "96px")} alt="Charlie Koch" loading="lazy" decoding="async" />
+            <div><strong>Charlie Koch</strong><span>{PEOPLE_LINE}</span></div>
+          </div>
+          <div className="hw-people-cell hw-people-network">
+            <span className="hw-people-plus" aria-hidden="true">+</span>
+            <div><strong>The right people, when the work needs them</strong><span>{NETWORK_LINE}</span></div>
+          </div>
+        </div>
+        <p className="hw-people-for">For owner-run businesses, nonprofits (at a discounted rate), and founders with an idea worth building. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit pricing", "/connect", "home-people")}>Ask about nonprofit pricing <span aria-hidden="true">→</span></Link></p>
       </div>
-      <ul className="v3-depth-list">{WHO.map(w => <li key={w.name}>
-        <strong>{w.name}</strong>
-        <p>{w.line} {w.to.startsWith("#")
-          ? <a className="hw-who-link" href={w.to} onClick={ctaClick(w.link, w.to, "home-who")}>{w.link} <span aria-hidden="true">→</span></a>
-          : <Link className="hw-who-link" to={w.to} onClick={ctaClick(w.link, w.to, "home-who")}>{w.link} <span aria-hidden="true">→</span></Link>}</p>
-      </li>)}</ul>
     </section>
     <div className="ar-areas">
-      {/* 01 · AI adoption: choosing where it goes, then what it looks like running. */}
-      <Spread id="business" n="01" kicker="AI adoption"
+      {/* Door 01 · AI integration. Opens with Charlie's understaffed framing
+          (2026-11-24): hire more, or make the team you have more effective.
+          Then choosing where it goes, and what it looks like running. */}
+      <Spread id="business" n="01" kicker="AI integration"
         headline="Twelve things AI could do here. Three worth doing."
-        body="AI can make a business run more effectively, if it is pointed at the right work. We go through the long list with you, cross most of it out, and say why. What is left is small enough to start on Monday."
+        body="Short on people? You can hire, or you can make the team you have more effective. We do the second. We go through the long list of what AI could do with you, cross most of it out, and say why. What is left is small enough to start on Monday."
         you={{ lines: BUSINESS_YOU, active: org, onChange: setOrg }}
-        links={<>
-          <Link className="v3-practice-link" to={ai.route} onClick={ctaClick("See how it works and what it costs", ai.route, "home-business")}>See how it works and what it costs <span aria-hidden="true">→</span></Link>
-          <Link className="npr-all ar-extra" to="/ai-opportunities" onClick={ctaClick("Try the free assessment", "/ai-opportunities", "home-business")}>Try the free two-minute assessment <b className="v3-beta">Beta</b> <span aria-hidden="true">→</span></Link>
-        </>}
+        links={<Door cta="Find your three worth doing" topic="AI & Operations" route={ai.route} source="home-business"
+          extra={<Link className="npr-all ar-extra" to="/ai-opportunities" onClick={ctaClick("Try the free assessment", "/ai-opportunities", "home-business")}>Or try the free two-minute assessment <b className="v3-beta">Beta</b> <span aria-hidden="true">→</span></Link>} />}
         show={<OpportunityList active={org} onChange={setOrg} />} />
 
       <Spread id="running" kicker="Once it is running" flip
@@ -131,28 +159,29 @@ export default function HomeV3() {
         makes={ai.makes}
         show={<WeekShowcase />} />
 
-      {/* 02 · Brands and websites. */}
-      <Spread id="brand" n="02" kicker="Brands & websites" light
+      {/* Door 02 · Brand and website. */}
+      <Spread id="brand" n="02" kicker="Brand & website" light
         headline={brand.headline}
-        body="A brand and a site used to take a season. Now a small senior team can design and build them to a high bar in weeks, so the craft goes into the decisions and not the waiting."
+        body="A brand and a site used to take a season. Now a senior lead, with the right designer or engineer brought in, can build them to a high bar in weeks, so the craft goes into the decisions and not the waiting."
         makes={brand.makes}
-        links={<Link className="v3-practice-link" to={brand.route} onClick={ctaClick("See how it works and what it costs", brand.route, "home-brand")}>See how it works and what it costs <span aria-hidden="true">→</span></Link>}
+        links={<Door cta="Send us your site, get a first read" topic="Brand & Website" route={brand.route} source="home-brand" />}
         show={<BrandShowcase />} />
 
-      {/* 03 · Online stores and loyalty. */}
-      <Spread id="store" n="03" kicker="Online stores & loyalty" flip
+      {/* Door 03 · Ecommerce and customer loyalty. */}
+      <Spread id="store" n="03" kicker="Ecommerce & loyalty" flip
         headline={store.headline}
         body="Standing up a store, and the memberships, rewards, and follow-up that bring people back, is far less work than it was. We set it up properly the first time and teach you to run it."
         makes={store.makes}
-        links={<Link className="v3-practice-link" to={store.route} onClick={ctaClick("See how it works and what it costs", store.route, "home-store")}>See how it works and what it costs <span aria-hidden="true">→</span></Link>}
+        links={<Door cta="Tell us what you sell" topic="Ecommerce & Loyalty" route={store.route} source="home-store" />}
         show={<CommerceShowcase />} />
 
-      {/* 04 · New products: an idea to a first version, then our own as proof. */}
-      <Spread id="idea" n="04" kicker="New products" light
+      {/* Door 04 · New products and tools: an idea to a first version, then
+          our own as proof. */}
+      <Spread id="idea" n="04" kicker="New products & tools" light
         headline="From a rough idea to a real product, in people’s hands."
         body="For founders, and anyone with an idea worth building. Getting to a first version in front of real users is so much faster now. We work out who it is for, what is already out there, and what it should become. Then we build it."
         you={{ lines: IDEA_YOU, active: idea, onChange: setIdea }}
-        links={<Link className="v3-practice-link" to="/services/new-products" onClick={ctaClick("See how it works and what it costs", "/services/new-products", "home-idea")}>See how it works and what it costs <span aria-hidden="true">→</span></Link>}
+        links={<Door cta="Tell us the idea" topic="New Products" route="/services/new-products" source="home-idea" />}
         show={<FirstVersion active={idea} onChange={setIdea} />} />
 
       <Spread id="built" kicker="Our own products" flip
@@ -160,15 +189,21 @@ export default function HomeV3() {
         body="We build and run our own, so the advice comes from doing it: what to ship first, what to cut, and what people did once it was in their hands."
         links={<Link className="v3-practice-link" to="/apps" onClick={ctaClick("See all our products", "/apps", "home-built")}>See all our products <span aria-hidden="true">→</span></Link>}
         show={<ProductsShowcase without={["san-juan-boating-guide"]} />} />
-
-      <Spread id="ask" kicker="Not sure yet" light
-        headline="Tell us what you do. Get a first read."
-        body="Ask about your business or your idea and get a short, honest answer: where AI would help, and what to skip. It is an early version, so tell us when it gets something wrong."
-        show={<ul className="hq-rows">
-          {QUESTIONS.map(q => <li key={q}><button type="button" onClick={() => openAsk(q)}><span>{q}</span><i aria-hidden="true">→</i></button></li>)}
-          <li><button type="button" onClick={() => openAsk()}><span>Ask your own question <b className="v3-beta">Beta</b></span><i aria-hidden="true">→</i></button></li>
-        </ul>} />
     </div>
+    {/* The second door, for the unsure (playbook C5): one quiet band before
+        the close, not a full section. */}
+    <section id="area-ask" className="hw-ask" aria-labelledby="ask-h">
+      <div className="v3-shell hw-ask-row">
+        <div className="hw-ask-copy">
+          <p className="v3-kicker">Not sure where to start?</p>
+          <h2 id="ask-h">Ask, and get a first read.</h2>
+        </div>
+        <ul className="hw-ask-qs">
+          {QUESTIONS.map(q => <li key={q}><button type="button" onClick={() => openAsk(q)}>{q}</button></li>)}
+          <li><button type="button" onClick={() => openAsk()}>Ask your own <b className="v3-beta">Beta</b></button></li>
+        </ul>
+      </div>
+    </section>
     </main>
     <SiteFooter />
   </div>;
