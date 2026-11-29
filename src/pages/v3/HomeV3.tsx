@@ -39,7 +39,7 @@ const STOPS = [
   { id: "idea", name: "App & product development", words: "From an idea to a first version, fast" },
 ];
 
-const LEDE = "For small teams with more to do than people to do it. Based in Bellingham, working with teams across the Pacific Northwest and beyond.";
+const LEDE = "For small teams with more to do than people to do it. Based in the PNW, working with teams across the PNW and beyond.";
 
 // A door's call to action opens the note form with that door already chosen
 // (`?topic=` is read by MadronaV2Connect; the names match its TOPICS).
