@@ -1,3 +1,4 @@
+import { openAsk } from "../../lib/ask";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import MadronaLogo from "./MadronaLogo";
@@ -99,6 +100,7 @@ export default function M2Nav({ active }: { active?: NavKey }) {
           <Link className="m2-navmenu-parent" to="/apps" aria-current={active === "apps" ? "page" : undefined} onClick={() => setOpen(false)}>Apps</Link>
           <Link className="m2-navmenu-parent" to="/resources" aria-current={active === "resources" ? "page" : undefined} onClick={() => setOpen(false)}>Resources</Link>
           <Link className="m2-navmenu-parent" to="/about" aria-current={active === "about" ? "page" : undefined} onClick={() => setOpen(false)}>About</Link>
+          <button type="button" className="m2-navmenu-parent m2-navmenu-ask" onClick={() => { setOpen(false); openAsk(); }}>Ask a question</button>
         </nav>
         <div className="m2-navmenu-foot">
           <h2 className="m2-navmenu-title">Let’s connect.</h2>

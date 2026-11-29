@@ -85,4 +85,16 @@
   .v3 .hrt a{padding-left:calc(var(--tw) + var(--d) + 14px)}
   .hrt-lead{width:calc((1 - var(--x)) * var(--tw) + 5px)}
 }
+/* Phones (2026-11-28 cold read): the drawn route depends on the chart
+   animation and could rest with a stop missing. On a phone the four doors are
+   a plain hairline list instead, always complete. */
+@media (max-width:600px){
+  .hrt .hrt-leg,.hrt .hrt-mark,.hrt .hrt-dot,.hrt .hrt-lead{display:none!important}
+  .hrt,.hrt *{animation:none!important;transition:none!important}
+  .hrt .hrt-stop,.hrt .hrt-label,.hrt .hrt-label *{opacity:1!important;transform:none!important;clip-path:none!important;visibility:visible!important}
+  .hrt ol{display:grid!important;gap:0!important;height:auto!important}
+  .hrt .hrt-stop{position:static!important;height:auto!important;margin:0!important;border-top:1px solid var(--v3-line)}
+  .hrt .hrt-stop:last-child{border-bottom:1px solid var(--v3-line)}
+  .v3 .hrt a{display:block;padding:12px 0!important}
+}
 @media (prefers-reduced-motion:reduce){.hrt-mark{display:none}.hrt *{animation:none!important;transition:none!important}}

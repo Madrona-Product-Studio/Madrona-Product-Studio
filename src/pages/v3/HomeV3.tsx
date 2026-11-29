@@ -11,7 +11,6 @@ import { IdeaWindow } from "./showcase/IdeaWindow";
 import { AREAS } from "../../data/areas";
 import { studioProfile } from "../../data/studioProfile";
 import { imgProps } from "../../lib/responsiveImage";
-import { openAsk } from "../../lib/ask";
 import { ctaClick } from "../../lib/analytics";
 import "../lab/madrona-v2.css";
 import "./v3.css";
@@ -75,12 +74,6 @@ const IDEA_STEPS = [
   "Find out who it is for, and what already exists",
   "Build a first version, in weeks",
   "Put it in real hands, and learn",
-];
-
-const QUESTIONS = [
-  "Where could AI help a small service business?",
-  "I have an idea for an app. What should I build first?",
-  "What should I not use AI for?",
 ];
 
 type You = { lines: string[]; active: number; onChange: (index: number) => void };
@@ -196,20 +189,6 @@ export default function HomeV3() {
         links={<Door cta="Tell us the idea" more="How an idea gets built" topic="New Products" route="/services/new-products" source="home-idea" />}
         show={<IdeaWindow />} />
     </div>
-    {/* The second door, for the unsure (playbook C5): one quiet band before
-        the close, not a full section. */}
-    <section id="area-ask" className="hw-ask" aria-labelledby="ask-h">
-      <div className="v3-shell hw-ask-row">
-        <div className="hw-ask-copy">
-          <p className="v3-kicker">Not sure where to start?</p>
-          <h2 id="ask-h">Ask a question, get a straight answer.</h2>
-        </div>
-        <ul className="hw-ask-qs">
-          {QUESTIONS.map(q => <li key={q}><button type="button" onClick={() => openAsk(q)}>{q}</button></li>)}
-          <li><button type="button" onClick={() => openAsk()}>Ask your own <b className="v3-beta">Beta</b></button></li>
-        </ul>
-      </div>
-    </section>
     </main>
     <SiteFooter />
   </div>;

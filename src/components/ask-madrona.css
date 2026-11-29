@@ -87,3 +87,7 @@
   .ask-panel,.ask-thinking i{animation:none}
   .ask-fab,.ask-send{transition:none}
 }
+
+/* Phones (2026-11-28 cold read): the floating button covered content on every
+   screen. On a phone, Ask is reached from the menu instead (M2Nav). */
+@media (max-width:600px){.ask-fab{display:none}}
