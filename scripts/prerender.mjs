@@ -163,7 +163,8 @@ function generateHtml(route, meta, { seoHtml, noindex = false } = {}) {
   const innerSeo = seoHtml
     ?? (route && articleContent[route]
       ? renderSections(articleContent[route])
-      : `<h1>${escapeHtml(meta.h1)}</h1>\n      <p>${escapeHtml(meta.body)}</p>`);
+      : `<h1>${escapeHtml(meta.h1)}</h1>\n      <p>${escapeHtml(meta.body)}</p>` +
+        (meta.sections ? meta.sections.map((x) => `\n      <h2>${escapeHtml(x.h2)}</h2>\n      <p>${escapeHtml(x.p)}${x.to ? ` <a href="${x.to}">Read more</a>` : ''}</p>`).join('') : ''));
   const seoBlock = `
     <noscript>
       ${innerSeo}
@@ -221,3 +222,20 @@ const sitemap =
 
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap);
 console.log(`Generated sitemap.xml with ${sitemapRoutes.length} routes.`);
+
+// llms.txt (2026-11-28): a plain-text index for AI assistants, from the same
+// route set as the sitemap, so it cannot drift either. https://llmstxt.org
+const group = (r) => r === '/' ? null : r.startsWith('/services') ? 'Services' : r.startsWith('/tools') ? 'Working demos (AI agents)' : r.startsWith('/thinking') ? 'Guides and essays' : 'About the studio';
+const home = pages['/'];
+const groups = {};
+for (const r of sitemapRoutes) { const g = group(r); if (g) (groups[g] ||= []).push(r); }
+const llms =
+  `# Madrona Product Studio\n\n> ${home.description}\n\n` +
+  `${home.body}\n\n` +
+  (home.sections || []).map((x) => `- **${x.h2}.** ${x.p}`).join('\n') + '\n\n' +
+  ['Services', 'Working demos (AI agents)', 'Guides and essays', 'About the studio'].filter((g) => groups[g]).map((g) =>
+    `## ${g}\n\n` + groups[g].map((r) => `- [${pages[r].title.split(' · ')[0]}](${SITE_ORIGIN}${r}): ${pages[r].description}`).join('\n')
+  ).join('\n\n') +
+  `\n\n## Contact\n\n- Email: hello@madronaproduct.com\n- Tell us about your project: ${SITE_ORIGIN}/connect\n- Based in the Pacific Northwest (Bellingham, WA), working with teams across the PNW and beyond.\n`;
+fs.writeFileSync(path.join(distDir, 'llms.txt'), llms);
+console.log('Generated llms.txt');

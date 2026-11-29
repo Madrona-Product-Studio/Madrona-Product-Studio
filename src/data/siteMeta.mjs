@@ -61,10 +61,22 @@ export const notFound = {
 
 export const pages = {
   "/": {
-    title: "Madrona Product Studio · PNW, USA",
-    description: "AI has changed how much a small team can get done. Madrona is a small senior studio in the Pacific Northwest that points these tools at what matters: AI adoption, brands and websites, online stores, and new products.",
+    // Search-led (2026-11-28): the four door names people search for, the
+    // place, and what a stranger needs to know in one line.
+    title: "Madrona Product Studio · AI, websites, stores and apps · PNW",
+    description: "A small senior studio in the PNW. We design and build websites and brands, online stores that bring customers back, new products, and AI tools for small teams.",
     h1: "So much is possible now with AI. Let’s get your best work moving.",
-    body: "A Pacific Northwest studio. AI has changed how much a small team can get done. The job now is focus: pointing these tools at the things that matter most to you. We do that in four places. AI adoption: making a business run more effectively, by choosing the few uses worth doing and setting them up. Brands and websites, designed and built to a high bar in weeks. Online stores, and the memberships, rewards, and follow-up that bring people back. New products: taking an idea to a first version in front of real users. We build and run our own products, so the advice comes from doing it.",
+    body: "We design and build websites, online stores, new products, and AI tools. For small teams with more to do than people to do it. Based in the beautiful PNW, working with teams across the PNW and beyond. No cost to talk; a person replies within two business days.",
+    // The page's argument as plain text, for crawlers and AI assistants that
+    // read the HTML without running it (rendered by scripts/prerender.mjs).
+    sections: [
+      { h2: "Always a small, senior team", p: "Charlie Koch leads every project as principal: a former product leader at Microsoft, REI, and Healthline who now builds and runs his own apps and products. Trusted senior specialists join when the work needs them: designers, researchers, data and analytics, engineers, marketers, content and brand. We work with owner-run businesses, nonprofits (at reduced rates), and founders." },
+      { h2: "AI & automation: make the team you have get more done", p: "We look at your week with you and pick the few jobs AI should take on, set them up on the tools you already use, and show your team how to run them. A person still approves anything that matters. Example: a landscaping crew whose unpaid-invoice reminders draft themselves from the job log, in the owner's words, for the owner to approve.", to: "/services/ai-operations" },
+      { h2: "Branding & web design: a brand that is yours, and a website built on it", p: "We start with who you are and who you are for, try a few directions, and pick one together: the mark, colors, type, and voice. Then we build the site on it, in weeks. Example: a floating cedar sauna's mark, kit, and booking site.", to: "/services/brand-website" },
+      { h2: "Ecommerce & loyalty: a store that brings people back", p: "A website builder gets you a storefront. What makes it pay is everything around it: products shown and written to sell, checkout and pickup that work the first time, and the follow-up that turns a first order into a regular: welcome, review, reorder, membership, and win-back messages. Example: a u-pick berry farm's store and one customer's year.", to: "/services/ecommerce-loyalty" },
+      { h2: "App & product development: get an idea into people's hands", p: "For founders and anyone with an idea worth building. We find out who it is for and what already exists, build a first version in weeks, put it in front of real people, and improve it from what they do. We build and run our own products too: Lila Trips, Helm, and the San Juan Boating Guide.", to: "/services/new-products" },
+      { h2: "How it starts", p: "Tell us about your project. A person replies within two business days with a clear first move. A written quote is free and yours to keep. Then, only if it makes sense, a scoped first project with its win named up front. Or ask a question first at Ask Madrona.", to: "/connect" },
+    ],
   },
   "/ai-opportunities": {
     title: "AI Opportunity Assessment · a free 2-minute read · Madrona Product Studio",
