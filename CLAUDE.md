@@ -217,6 +217,13 @@ Every page should be able to route here. Three steps, published on
    $2,000 site, $2,500 store, $3,000 validation; `src/data/offer.ts`), never
    in heroes.
 
+   **How actions look (Charlie, 2026-11-28):** one filled pill per section for
+   the main action; an outlined pill of the same size beside it for the other
+   way in; text links only inside sentences, underlined. Sentence case, 48px
+   tall (44px in the nav), → for "go on", ↗ for "opens elsewhere". On phones a
+   pair stacks full width. The system lives in `src/styles/cta.css`; don't add
+   uppercase or text-link CTAs at the end of a section.
+
 Booking was **removed** (Charlie, 2026-10-12: less time for calls). People
 reach the studio only by **a note** (the `/connect` form → `/api/contact`,
 Resend) or **email** (hello@madronaproduct.com), and every CTA says "Send
