@@ -43,7 +43,9 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const DAILY_CAP = 400;
 const MAX_TOKENS = 3000;
 
-const UNAVAILABLE = "The assistant isn't switched on for this deployment yet. Send us a note at hello@madronaproduct.com and a person will answer.";
+const UNAVAILABLE = "The assistant isn't switched on for this deployment yet (no key is set for this environment). Start a conversation at hello@madronaproduct.com and a person will answer.";
+// Distinct from UNAVAILABLE so a setup problem can be told apart (2026-11-28).
+const KEY_REJECTED = "The assistant's key was rejected, so it can't answer right now. Start a conversation at hello@madronaproduct.com and a person will answer.";
 
 const steps = (path: PathStep[]) => path.map(s => `  - ${s.name} (${s.price}): ${s.line}`).join("\n");
 
@@ -192,7 +194,7 @@ export async function POST(request: Request): Promise<Response> {
       } catch (error) {
         const message =
           error instanceof Anthropic.RateLimitError ? "Too many questions at once. Try again in a minute."
-          : error instanceof Anthropic.AuthenticationError ? UNAVAILABLE
+          : error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError ? KEY_REJECTED
           : error instanceof Anthropic.APIConnectionError ? "Could not reach the assistant. Try again."
           : "Something went wrong on our side. Try again, or send us a note.";
         const status = error instanceof Anthropic.APIError ? error.status : "";
