@@ -130,7 +130,7 @@ export default function MadronaV2About() {
       {/* 4 · The ask */}
       <div className="v3 m2-ab-v3">
         <section className="v3-final-cta"><div className="v3-shell">
-          <p className="v3-kicker">Start with a conversation</p>
+          <p className="v3-kicker">Get started</p>
           <h2>Tell us what you’re working on.</h2>
           <p>The first conversation is free. Send a note and we reply within two business days.</p>
           <div className="m2-ab-close-actions">

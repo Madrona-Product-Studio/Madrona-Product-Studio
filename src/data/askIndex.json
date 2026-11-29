@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-11-29T02:33:28.041Z",
+ "builtAt": "2026-11-29T04:38:18.728Z",
  "entries": [
   {
    "path": "/",
@@ -489,8 +489,20 @@
    "sections": []
   },
   {
+   "path": "/ask",
+   "title": "Ask Madrona: questions about AI, websites, stores and new products",
+   "kind": "page",
+   "line": "Ask about your business, your idea, or AI, and get a short, honest answer that points to the guide, working demo or service on this site that goes deeper.",
+   "sections": [
+    {
+     "id": "askp-lib-h",
+     "heading": "Everything Ask can point you to."
+    }
+   ]
+  },
+  {
    "path": "/connect",
-   "title": "Let's connect",
+   "title": "Tell us about your project",
    "kind": "page",
    "line": "Tell us about your project, or email hello@madronaproduct.com.",
    "sections": []

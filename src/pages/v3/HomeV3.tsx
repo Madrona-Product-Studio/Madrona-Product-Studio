@@ -174,7 +174,7 @@ export default function HomeV3() {
 
       {/* Door 02 · Brand and website, as one story (Charlie, 2026-11-28):
           land the brand, then build the site on it. */}
-      <Spread id="brand" n="02" kicker="Branding & web design" light
+      <Spread id="brand" n="02" kicker="Branding & web design" light flip
         headline="A brand that is yours, and a website built on it."
         body="We start with who you are and who you are for, try a few directions, and pick one together. Then we build the site on it, so every page looks and sounds like you. Weeks, not a season."
         makes={BRAND_STEPS} makesLabel="How it goes"
@@ -183,7 +183,7 @@ export default function HomeV3() {
 
       {/* Door 03 · Ecommerce and customer loyalty (Charlie, 2026-11-28): the
           store, then the lifecycle follow-up that brings people back. */}
-      <Spread id="store" n="03" kicker="Ecommerce & loyalty" flip
+      <Spread id="store" n="03" kicker="Ecommerce & loyalty"
         headline="Anyone can open a store. We build one that brings people back."
         body="A website builder gets you a storefront in an afternoon. What makes it pay is everything around it: products shown and written to sell, checkout and pickup that just work, and the follow-up that turns a first order into a regular. We set all of it up, then teach you to run it."
         makes={STORE_STEPS} makesLabel="What a template leaves to you"
@@ -193,7 +193,7 @@ export default function HomeV3() {
       {/* Door 04 · New products and tools (Charlie, 2026-11-28): plain steps,
           and the studio's own projects as the proof, in place of the
           five-step tabs and the separate "Our own products" section. */}
-      <Spread id="idea" n="04" kicker="App & product development" light
+      <Spread id="idea" n="04" kicker="App & product development" light flip
         headline="Have an idea? Let’s get it into people’s hands."
         body="For founders, and anyone with an idea worth building. We work out who it is for and what already exists, build a first version in weeks, and put it in front of real people. Then we learn and keep going."
         makes={IDEA_STEPS} makesLabel="How it goes"
