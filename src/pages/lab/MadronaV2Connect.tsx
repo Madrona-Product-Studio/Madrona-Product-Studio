@@ -6,6 +6,7 @@ import SiteFooter from "./SiteFooter";
 import { useReveal } from "./useReveal";
 import { track } from "../../lib/analytics";
 import "./madrona-v2.css";
+import "./connect.css";
 
 const CX_ICONS: Record<string, ReactNode> = {
   leaf: <path d="M5 19c0-8 6-13 14-13 0 8-6 13-14 13Zm0 0c2-5 5-8 9-10" />,
@@ -33,11 +34,11 @@ const EMAIL = "hello@madronaproduct.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TOPICS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Not sure yet"];
 
-const expectItems = [
-  { icon: "chat", title: "A real reply", body: "Within two business days, in writing, from the person who would do the work." },
-  { icon: "agenda", title: "A clear next step", body: "What we would do first, and roughly what it would take." },
-  { icon: "eye", title: "An honest point of view", body: "You’ll get straightforward feedback and ideas you can use." },
-  { icon: "compass", title: "No pressure if it’s not a fit", body: "If we’re not the right partner, we’ll help point you in the right direction." },
+// What happens next, the same three steps as the site's contact section.
+const NEXT = [
+  { title: "A real reply", body: "Within two business days, in writing, from the person who would do the work." },
+  { title: "A clear next step", body: "What we would do first, and roughly what it would take. Free, and yours to keep." },
+  { title: "Start small, if it fits", body: "One scoped first project with its win named up front. If we're not the right fit, we'll say so and point you somewhere better." },
 ];
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -168,86 +169,67 @@ export default function MadronaV2Connect() {
 
   return (
     <div className="m2 m2-cx-page">
-      <LabMeta title="Let’s connect · Madrona Product Studio" />
+      <LabMeta title="Tell us about your project · Madrona Product Studio" />
       <M2Nav />
       <main id="main">
 
-      <section className="m2-cx-hero">
-        <div className="m2-cx-hero-copy">
-          <h1>Let’s connect.</h1>
-          <span className="m2-cx-rule" aria-hidden="true" />
-          <p>Bring us an important problem, an early idea, or something already in motion. We help you figure out what to build, then build it.</p>
-          <div className="m2-cx-tags">
-            <span><CxIcon name="clock" />Reply within two business days</span>
-            <span><CxIcon name="check" />No prep needed</span>
-            <span><CxIcon name="people" />Senior team from the start</span>
-          </div>
+      {/* 2026-11-28 (Charlie: "easier to view and fill out"): one heading that
+          matches the button that brings people here, the form as the one card,
+          the easy question first, and what happens next as a quiet rail. */}
+      <section className="cx2" id="send">
+        <div className="cx2-rail">
+          <p className="cx2-kicker">Contact</p>
+          <h1>Tell us about your project.</h1>
+          <p className="cx2-lede">An important problem, an early idea, or something already in motion. A sentence or two is plenty.</p>
+          <ol className="cx2-steps" aria-label="What happens next">
+            {NEXT.map((n, i) => <li key={n.title}><span>{String(i + 1).padStart(2, "0")}</span><div><strong>{n.title}</strong><p>{n.body}</p></div></li>)}
+          </ol>
+          <p className="cx2-email">Rather email? {mailto}</p>
         </div>
-      </section>
 
-      <section className="m2-cx-main" id="send">
-        <div className="m2-cx-formwrap">
-          <h2>Send us a message</h2>
-          <p className="m2-cx-formsub">{handoff.read ? "We’ve carried your read over. Add anything you like, then send." : "We’d love to hear what you’re working on."}</p>
+        <div className="cx2-card">
           {status === "success" ? (
-            <div className="m2-cx-success">
-              <span className="m2-cx-action-icon m2-cx-action-icon--forest"><CxIcon name="check" /></span>
-              <h3>Thanks. Your message is on its way.</h3>
-              <p>We reply within two business days. A copy is on its way to your inbox.</p>
+            <div className="cx2-success" role="status">
+              <span className="cx2-success-ic"><CxIcon name="check" /></span>
+              <h2>Thanks. Your note is on its way.</h2>
+              <p>A person reads every note and replies within two business days. A copy is on its way to your inbox.</p>
             </div>
           ) : (
-            <form className="m2-cx-form" onSubmit={handleSubmit} noValidate>
-              <div className="m2-cx-row">
-                <label className={`m2-cx-field${fieldErrors.name ? " is-invalid" : ""}`}>
-                  <span>Your name <b>*</b></span>
-                  <input name="name" type="text" required autoComplete="name" placeholder="First and last name" aria-invalid={fieldErrors.name ? true : undefined} aria-describedby={fieldErrors.name ? "cx-err-name" : undefined} onChange={() => fieldErrors.name && setFieldErrors(f => ({ ...f, name: undefined }))} />
-                  {fieldErrors.name && <em className="m2-cx-field-msg" id="cx-err-name" role="alert">{fieldErrors.name}</em>}
-                </label>
-                <label className={`m2-cx-field${fieldErrors.email ? " is-invalid" : ""}`}>
-                  <span>Email address <b>*</b></span>
-                  <input name="email" type="email" required autoComplete="email" placeholder="name@company.com" aria-invalid={fieldErrors.email ? true : undefined} aria-describedby={fieldErrors.email ? "cx-err-email" : undefined} onChange={() => fieldErrors.email && setFieldErrors(f => ({ ...f, email: undefined }))} />
-                  {fieldErrors.email && <em className="m2-cx-field-msg" id="cx-err-email" role="alert">{fieldErrors.email}</em>}
-                </label>
-              </div>
-              <label className="m2-cx-field"><span>Business / Organization</span><input name="organization" type="text" autoComplete="organization" placeholder="Company or organization name" /></label>
-              <fieldset className="m2-cx-topics">
-                <legend>What do you need help with?</legend>
-                <div className="m2-cx-topic-grid">
+            <form className="cx2-form" onSubmit={handleSubmit} noValidate>
+              {handoff.read && <p className="cx2-carried">We carried over your read from the AI assessment. Add anything you like, then send.</p>}
+              <fieldset className="cx2-topics">
+                <legend>What can we help with?</legend>
+                <div className="cx2-chips">
                   {TOPICS.map(topic => (
-                    <button type="button" key={topic} className={`m2-cx-topic${topics.includes(topic) ? " is-on" : ""}`} aria-pressed={topics.includes(topic)} onClick={() => toggleTopic(topic)}>
-                      {topic}<i aria-hidden="true">{topics.includes(topic) ? "✓" : "+"}</i>
+                    <button type="button" key={topic} className={`cx2-chip${topics.includes(topic) ? " is-on" : ""}`} aria-pressed={topics.includes(topic)} onClick={() => toggleTopic(topic)}>
+                      <i aria-hidden="true">{topics.includes(topic) ? "✓" : "+"}</i>{topic}
                     </button>
                   ))}
                 </div>
               </fieldset>
-              <label className="m2-cx-field"><span>What’s going on?</span><textarea name="notes" rows={handoff.read ? 6 : 3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="A sentence or two is plenty. We’ll take it from there." /></label>
-              <input name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="m2-cx-hp" />
-              <div className="m2-cx-submit">
-                <button className="m2-button" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending…" : "Send message"} <span>↗︎</span></button>
-                <p className="m2-cx-privacy">We respect your privacy. Your information is safe with us.</p>
+              <label className="cx2-field"><span>What’s going on?</span><textarea name="notes" rows={handoff.read ? 6 : 4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Where the friction is, or what you’d like to exist next." /></label>
+              <div className="cx2-row">
+                <label className={`cx2-field${fieldErrors.name ? " is-invalid" : ""}`}>
+                  <span>Your name</span>
+                  <input name="name" type="text" required autoComplete="name" aria-invalid={fieldErrors.name ? true : undefined} aria-describedby={fieldErrors.name ? "cx-err-name" : undefined} onChange={() => fieldErrors.name && setFieldErrors(f => ({ ...f, name: undefined }))} />
+                  {fieldErrors.name && <em className="cx2-msg" id="cx-err-name" role="alert">{fieldErrors.name}</em>}
+                </label>
+                <label className={`cx2-field${fieldErrors.email ? " is-invalid" : ""}`}>
+                  <span>Email</span>
+                  <input name="email" type="email" required autoComplete="email" aria-invalid={fieldErrors.email ? true : undefined} aria-describedby={fieldErrors.email ? "cx-err-email" : undefined} onChange={() => fieldErrors.email && setFieldErrors(f => ({ ...f, email: undefined }))} />
+                  {fieldErrors.email && <em className="cx2-msg" id="cx-err-email" role="alert">{fieldErrors.email}</em>}
+                </label>
               </div>
-              {status === "error" && <p className="m2-cx-error" role="alert">{error} Or email us directly at {mailto}.</p>}
+              <label className="cx2-field"><span>Business or organization <small>optional</small></span><input name="organization" type="text" autoComplete="organization" /></label>
+              <input name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="m2-cx-hp" />
+              <div className="cx2-submit">
+                <button className="cx2-send" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending…" : "Send"}</button>
+                <p>No cost to talk. We only use this to reply.</p>
+              </div>
+              {status === "error" && <p className="cx2-error" role="alert">{error} Or email us directly at {mailto}.</p>}
             </form>
           )}
         </div>
-
-        <aside className="m2-cx-side">
-          <div className="m2-cx-card m2-cx-book">
-            <h3>What to expect</h3>
-            <ul className="m2-cx-expect">
-              {expectItems.map((it) => (
-                <li key={it.title}><span className="m2-cx-expect-ic"><CxIcon name={it.icon} /></span><div><strong>{it.title}</strong><p>{it.body}</p></div></li>
-              ))}
-            </ul>
-          </div>
-          <div className="m2-cx-card">
-            <h3>Rather email?</h3>
-            <ul className="m2-cx-contact">
-              <li><CxIcon name="mail" />{mailto}</li>
-              <li><CxIcon name="pin" />Based in the Pacific Northwest</li>
-            </ul>
-          </div>
-        </aside>
       </section>
 
       </main>

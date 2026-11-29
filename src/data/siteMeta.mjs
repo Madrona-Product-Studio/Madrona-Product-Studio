@@ -211,9 +211,9 @@ export const pages = {
     body: "Ask Madrona answers questions about AI for small businesses, branding and web design, online stores and customer loyalty, and building a new app or product. Each answer is short and links to the guide, working demo or service on this site that goes deeper. Answers are written by AI and can be wrong; a person answers from the contact page.",
   },
   "/connect": {
-    title: "Let's connect · Madrona Product Studio",
+    title: "Tell us about your project · Madrona Product Studio",
     description: "Tell us about your project, or email hello@madronaproduct.com. We reply within two business days, and the first conversation is free.",
-    h1: "Let's connect.",
+    h1: "Tell us about your project.",
     body: "Send a note about your project, or email us directly. Every way in starts the same: a free first conversation, and a reply within two business days. Email hello@madronaproduct.com.",
   },
 
