@@ -50,7 +50,8 @@ const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`
 // them, the same promise the About page makes. The credential line is the one
 // published on /charlie.
 const PEOPLE_LINE = "Leads every project. Product leader at Microsoft, REI, and Healthline; builds and runs Helm and Lila Trips.";
-const NETWORK_LINE = "Designers, engineers, researchers, and marketers we trust, brought in when a project needs them.";
+// Who the studio works for, said once, as chips (Charlie, 2026-11-28).
+const AUDIENCES = ["Owner-run businesses", "Nonprofits", "Founders with an idea"];
 
 // Door 01's three steps, and door 04's rail lines that pick an example (same order as
 // (ORGS and IDEAS in ChoosingShowcase).
@@ -134,23 +135,25 @@ export default function HomeV3() {
         <p className="v3-kicker">Who you work with</p>
         <h2 id="people-h">A senior lead, and the right people when the work needs them.</h2>
       </div>
-      <ul className="v3-depth-list">
-        <li className="hw-people-me">
-          <div className="hw-people-name">
-            <img {...imgProps(studioProfile.intro.portraitSrc, "64px")} alt="Charlie Koch" loading="lazy" decoding="async" />
+      <div className="hw-people-body">
+        <div className="hw-people-me">
+          <img {...imgProps(studioProfile.intro.portraitSrc, "80px")} alt="Charlie Koch" loading="lazy" decoding="async" />
+          <div>
             <strong>Charlie Koch</strong>
+            <p>{PEOPLE_LINE}</p>
+            <Link className="hw-who-link" to="/about" onClick={ctaClick("More about us", "/about", "home-people")}>More about us <span aria-hidden="true">→</span></Link>
           </div>
-          <p>{PEOPLE_LINE} <Link className="hw-who-link" to="/about" onClick={ctaClick("More about us", "/about", "home-people")}>More about us <span aria-hidden="true">→</span></Link></p>
-        </li>
-        <li>
-          <strong>The people we bring in</strong>
-          <p>{NETWORK_LINE}</p>
-        </li>
-        <li>
-          <strong>Who we work with</strong>
-          <p>Owner-run businesses, nonprofits, and founders with an idea worth building. Nonprofits get a discounted rate. <Link className="hw-who-link" to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit pricing", "/connect", "home-people")}>Ask about nonprofit pricing <span aria-hidden="true">→</span></Link></p>
-        </li>
-      </ul>
+        </div>
+        <div className="hw-people-group">
+          <p className="hw-people-label">Who we bring in, when a project needs them</p>
+          <ul className="hw-chips">{studioProfile.specialists.map(sp => <li key={sp.id}>{sp.title}</li>)}</ul>
+        </div>
+        <div className="hw-people-group">
+          <p className="hw-people-label">Who we work with</p>
+          <ul className="hw-chips hw-chips-for">{AUDIENCES.map(a => <li key={a}>{a}</li>)}</ul>
+          <p className="hw-people-note">Nonprofits get a discounted rate. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit pricing", "/connect", "home-people")}>Ask about nonprofit pricing <span aria-hidden="true">→</span></Link></p>
+        </div>
+      </div>
     </section>
     <div className="ar-areas">
       {/* Door 01 · AI integration, the whole story in one section (Charlie,

@@ -281,11 +281,27 @@ html[data-theme="night"] .ais-hero,html[data-theme="dusk"] .ais-hero,html[data-t
 @media(prefers-reduced-motion:reduce){.hw-who-link span{transition:none}}
 
 /* Four doors (2026-11-28) ----------------------------------------------- */
-/* Who you work with: the page's own rail + hairline rows (v3-depth), with
-   Charlie's face on the first row. */
-.v3 .hw-people .hw-people-name{display:flex;align-items:center;gap:14px}
-.v3 .hw-people .hw-people-name img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--v3-line)}
-.v3 .hw-people .hw-people-me{align-items:center}
+/* Who you work with (2026-11-28, third pass): rail on the left; on the
+   right, three groups separated by space alone, no rules. Roles and
+   audiences are chips so they read at a glance. */
+.v3 .hw-people{border-top:0}
+.v3 .hw-people-body{display:grid;gap:36px;align-content:start}
+.v3 .hw-people-me{display:grid;grid-template-columns:80px minmax(0,1fr);gap:22px;align-items:start}
+.v3 .hw-people-me img{width:80px;height:80px;border-radius:50%;object-fit:cover}
+.v3 .hw-people-me strong{display:block;font-size:20px;font-weight:600;color:var(--v3-ink);margin:4px 0 6px}
+.v3 .hw-people-me p{margin:0;font-size:16px;line-height:1.5;color:var(--v3-ink70);max-width:52ch}
+.v3 .hw-people-me .hw-who-link{margin-top:10px}
+.v3 .hw-people-label{margin:0 0 12px;font-size:12px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--v3-muted)}
+.v3 .hw-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.v3 .hw-chips li{font-size:15px;line-height:1;padding:10px 16px;border-radius:999px;color:var(--v3-ink);background:color-mix(in srgb,var(--v3-ink) 9%,transparent)}
+.v3 .hw-chips-for li{background:color-mix(in srgb,var(--v3-bark) 16%,transparent);color:var(--v3-ink)}
+.v3 .hw-people-note{margin:12px 0 0;font-size:14px;color:var(--v3-ink70)}
+.v3 .hw-people-note a{color:var(--v3-bark-dark);font-weight:650;text-decoration:none;margin-left:4px;white-space:nowrap}
+@media (max-width: 600px){
+  .v3 .hw-people-me{grid-template-columns:64px minmax(0,1fr);gap:16px}
+  .v3 .hw-people-me img{width:64px;height:64px}
+  .v3 .hw-chips li{font-size:14px;padding:9px 14px}
+}
 
 /* The end of each door: its own call to action, then "See how it works". */
 .v3 .hw-door{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}
