@@ -43,10 +43,10 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 // Triage calls per warm instance per day (spend guard; resets per instance).
 const TRIAGE_DAILY_CAP = 300;
 
-const TOPIC_LABELS = ["AI & Operations", "Brand & Website", "Ecommerce & Loyalty", "New Products", "Not sure yet"];
+const TOPIC_LABELS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Not sure yet"];
 
 const TriageSchema = z.object({
-  bucket: z.enum(["AI & Operations", "Brand & Website", "Ecommerce & Loyalty", "New Products", "Hiring or partnership", "Vendor pitch", "Unclear"]),
+  bucket: z.enum(["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Hiring or partnership", "Vendor pitch", "Unclear"]),
   urgency: z.enum(["low", "medium", "high"]),
   first_question: z.string(),
 });

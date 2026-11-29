@@ -7,19 +7,40 @@
 // Any page can open it with openAsk() from src/lib/ask.ts, which asks a
 // question too if one is given.
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import askIndex from "../data/askIndex.json";
 import { track } from "../lib/analytics";
 import "./ask-madrona.css";
 
 type Turn = { role: "user" | "assistant"; content: string; error?: boolean };
 
 const KEY = "ask-madrona";
+// Starters cover the four doors and show what Ask can point to (2026-11-28).
 const STARTERS = [
-  "Where could AI help a small service business?",
-  "I have an idea for an app. What should I build first?",
+  "Can AI chase my overdue invoices?",
+  "Show me an AI agent that actually works",
+  "What does a new website cost, and how long does it take?",
+  "I have an idea for an app. Where do I start?",
   "What should I not use AI for?",
-  "How does working with Madrona start?",
 ];
+
+// The places an answer may link to (scripts/build-ask-index.mjs). A link the
+// model writes is shown only if it is here; anything else renders as text.
+type Entry = { path: string; title: string; kind: string; line: string; sections: { id: string; heading: string }[] };
+type Place = { href: string; title: string; parent?: string; kind: string; line: string };
+const KIND: Record<string, string> = { service: "Service", guide: "Guide", tool: "Tool", page: "Page" };
+const PLACES = new Map<string, Place>();
+for (const e of (askIndex as { entries: Entry[] }).entries) {
+  PLACES.set(e.path, { href: e.path, title: e.title, kind: e.kind, line: e.line });
+  for (const x of e.sections) PLACES.set(`${e.path}#${x.id}`, { href: `${e.path}#${x.id}`, title: x.heading.replace(/\.$/, ""), parent: e.title, kind: e.kind, line: e.line });
+}
+const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+function placesIn(text: string): Place[] {
+  const out: Place[] = [];
+  for (const m of text.matchAll(LINK)) { const p = PLACES.get(m[2]); if (p && !out.some(o => o.href === p.href)) out.push(p); }
+  return out.slice(0, 3);
+}
+type Go = (href: string) => void;
 
 function load(): Turn[] {
   try {
@@ -28,27 +49,54 @@ function load(): Turn[] {
   } catch { return []; }
 }
 
-// Bold only: **like this**.
-function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part);
+// Bold (**like this**) and site links ([label](/path#anchor)), as elements.
+function inline(text: string, go: Go): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).filter(Boolean).map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (m) return PLACES.has(m[2]) ? <a key={i} className="ask-link" href={m[2]} onClick={e => { e.preventDefault(); go(m[2]); }}>{m[1]}</a> : m[1];
+    return part;
+  });
 }
 
 // Paragraphs, bullets, and bold. Built as elements, never as HTML.
-function Rendered({ text }: { text: string }) {
+function Rendered({ text, go }: { text: string; go: Go }) {
+  const inline_ = (t: string) => inline(t, go);
   return <>{text.trim().split(/\n{2,}/).map((block, i) => {
     const lines = block.split("\n").filter(Boolean);
     const isItem = (l: string) => /^\s*(-|\*|\d+\.)\s+/.test(l);
-    if (lines.length && lines.every(isItem)) return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*(-|\*|\d+\.)\s+/, ""))}</li>)}</ul>;
+    if (lines.length && lines.every(isItem)) return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline_(l.replace(/^\s*(-|\*|\d+\.)\s+/, ""))}</li>)}</ul>;
     const intro = lines.findIndex(isItem);
-    if (intro > 0 && lines.slice(intro).every(isItem)) return <div key={i}><p>{inline(lines.slice(0, intro).join(" "))}</p><ul>{lines.slice(intro).map((l, j) => <li key={j}>{inline(l.replace(/^\s*(-|\*|\d+\.)\s+/, ""))}</li>)}</ul></div>;
-    return <p key={i}>{inline(lines.join(" "))}</p>;
+    if (intro > 0 && lines.slice(intro).every(isItem)) return <div key={i}><p>{inline_(lines.slice(0, intro).join(" "))}</p><ul>{lines.slice(intro).map((l, j) => <li key={j}>{inline_(l.replace(/^\s*(-|\*|\d+\.)\s+/, ""))}</li>)}</ul></div>;
+    return <p key={i}>{inline_(lines.join(" "))}</p>;
   })}</>;
+}
+
+// "Read more": the places an answer pointed to, as cards under it.
+function Cards({ text, go }: { text: string; go: Go }) {
+  const places = placesIn(text);
+  if (!places.length) return null;
+  return <div className="ask-cards"><p className="ask-cards-label">Read more on the site</p>
+    {places.map(p => <a key={p.href} className="ask-card" href={p.href} onClick={e => { e.preventDefault(); go(p.href); }}>
+      <span className="ask-card-kind">{KIND[p.kind] ?? "Page"}</span>
+      <span className="ask-card-title">{p.title}</span>
+      {p.parent ? <span className="ask-card-line">In {p.parent}</span> : <span className="ask-card-line">{p.line}</span>}
+      <i aria-hidden="true">→</i>
+    </a>)}
+  </div>;
 }
 
 export default function AskMadrona() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  // Follow a link from an answer: go there (and to its section). On a phone
+  // the panel closes so the page can be read; on a wider screen it stays.
+  const go = useCallback<Go>((href) => {
+    track("ask_link", { to: href, page: pathname });
+    if (window.matchMedia("(max-width: 600px)").matches) setOpen(false);
+    navigate(href);
+  }, [navigate, pathname]);
   const [turns, setTurns] = useState<Turn[]>(load);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -60,8 +108,13 @@ export default function AskMadrona() {
 
   useEffect(() => {
     try { sessionStorage.setItem(KEY, JSON.stringify(turns.filter(t => !t.error).slice(-12))); } catch { /* private mode */ }
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [turns]);
+
+  // Keep the newest words in view while an answer streams, and again when it
+  // finishes (the Read-more cards appear only then).
+  useEffect(() => {
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [turns, busy]);
 
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
 
@@ -140,7 +193,7 @@ export default function AskMadrona() {
       <header className="ask-head">
         <div>
           <p className="ask-title">Ask Madrona <span className="ask-beta">Beta</span></p>
-          <p className="ask-sub">Tell us about your business or your idea. We'll say where AI could help, and what to skip.</p>
+          <p className="ask-sub">Ask about AI, your website or store, or an idea. Answers point you to the guides and working demos on this site.</p>
         </div>
         <button type="button" className="ask-close" onClick={() => { setOpen(false); fab.current?.focus(); }} aria-label="Close">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
@@ -152,7 +205,7 @@ export default function AskMadrona() {
           {STARTERS.map(q => <button type="button" key={q} onClick={() => void ask(q)}>{q}</button>)}
         </div>}
         {turns.map((turn, i) => <div key={i} className={`ask-msg ask-msg-${turn.role} ${turn.error ? "is-error" : ""}`}>
-          {turn.role === "assistant" && !turn.content ? <span className="ask-thinking" aria-label="Thinking"><i /><i /><i /></span> : turn.role === "assistant" ? <Rendered text={turn.content} /> : turn.content}
+          {turn.role === "assistant" && !turn.content ? <span className="ask-thinking" aria-label="Thinking"><i /><i /><i /></span> : turn.role === "assistant" ? <><Rendered text={turn.content} go={go} />{!(busy && i === turns.length - 1) && !turn.error && <Cards text={turn.content} go={go} />}</> : turn.content}
         </div>)}
       </div>
       <form className="ask-form" onSubmit={submit}>

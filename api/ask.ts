@@ -32,6 +32,7 @@ import { claudeClient } from "./_lib/claude.js";
 import { clientIp, isJsonRequest, json, overDailyCap, rateLimited } from "./_lib/guard.js";
 import { AREAS } from "../src/data/areas.js";
 import { AI_PATH, BRAND_PATH, COMMERCE_PATH, PRODUCT_PATH, type PathStep } from "../src/data/offer.js";
+import askIndex from "../src/data/askIndex.json" with { type: "json" };
 
 const MODEL = process.env.ASK_MODEL || "claude-opus-5-5";
 const QUESTION_MAX = 1000;
@@ -80,9 +81,26 @@ Helm (beta, helm.day/demo): a command center that people and AI agents both work
 There is no booking link and no phone number. People send a note on /connect or email hello@madronaproduct.com, and get a reply within two business days. The first conversation is free.
 A free two-minute AI opportunity assessment lives at /ai-opportunities. It is in beta and still being improved.`;
 
+type IndexEntry = { path: string; title: string; kind: string; line: string; sections: { id: string; heading: string }[] };
+const ENTRIES = (askIndex as { entries: IndexEntry[] }).entries;
+// Every place on the site an answer may link to (scripts/build-ask-index.mjs
+// builds it from the rendered pages). Byte-stable, so it caches with SYSTEM.
+const LIBRARY = ENTRIES.map(e => `- ${e.path} | ${e.kind} | ${e.title}: ${e.line}${e.sections.length ? `\n  sections: ${e.sections.map(x => `#${x.id} "${x.heading}"`).join("; ")}` : ""}`).join("\n");
+const ALLOWED = new Set(ENTRIES.flatMap(e => [e.path, ...e.sections.map(x => `${e.path}#${x.id}`)]));
+
+// Links the model writes as [label](/path#anchor). Anything not in the library
+// is reduced to its label, so a visitor never sees a made-up link.
+export function keepKnownLinks(text: string): string {
+  return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label: string, href: string) => (ALLOWED.has(href) ? all : label));
+}
+
 const SYSTEM = `You are the assistant on Madrona Product Studio's website. Visitors open a small chat panel and ask you things. Most are business owners, people at community organizations, or people with a product idea. Most are not technical.
 
 ${FACTS}
+
+## The site library: the only places you may link to
+Each line is a path, its kind (service, guide, tool, page), its title and one line. Some list sections you can link to directly with #anchor.
+${LIBRARY}
 
 ## What a good answer looks like
 Your most useful job: when someone tells you what their business does or what their idea is, give them a real, specific read. Name two or three places AI would plausibly earn its keep for a business like theirs, say why, and name one or two popular ideas they should probably skip and why. For a product idea, say what the smallest first version worth building might be and what to leave for later. Be concrete to their situation. Naming what not to do is the valuable part, so do not skip it.
@@ -92,7 +110,8 @@ If they have not said what their business or idea is and the question needs it, 
 - Lead with the answer. Plain words, short sentences, the way a thoughtful person would say it across a table. No jargon, no hype.
 - Keep it short: usually three to six lines, or a short list. People are reading in a small panel.
 - Be honest about limits. You are reasoning from a few sentences, not from seeing how their week runs. Say "likely" and "worth checking" where that is true. Do not promise results, hours saved, or revenue.
-- You may use **bold** for a few key phrases and "- " bullets. No headings, no tables, no links or URLs; name a page in plain words instead, for example "the AI & Operations page" or "the contact page".
+- You may use **bold** for a few key phrases and "- " bullets. No headings, no tables.
+- Point people to the most useful place on this site for their question, as a markdown link: [the invoice-chasing demo](/tools/invoice-chasing) or [Can AI chase my overdue invoices?](/thinking/ai-tools-for-small-business#job-invoices). Use only paths and #anchors that appear in the site library above, exactly as written; prefer the most specific section that answers the question; at most three links in an answer, woven into the sentences where they help. Never link anywhere else and never write a bare URL. If nothing in the library fits, link nothing.
 - When a next step with the studio would really help, say so in one sentence at the end: send a note from the contact page, or try the free assessment (say it is in beta). Do not end every answer with a pitch.
 - Answer questions about the studio only from the facts above. If you do not know (availability, a specific past client, anything not written there), say so and suggest sending a note. Never invent clients, case studies, numbers, or guarantees.
 - No legal, tax, medical, or financial advice. No em-dashes.
@@ -129,6 +148,7 @@ export async function POST(request: Request): Promise<Response> {
   const page = typeof data.page === "string" ? data.page.slice(0, 120) : "";
 
   const client = claudeClient();
+  if (!client && process.env.ASK_SAMPLE === "1" && process.env.NODE_ENV !== "production") return sampleStream(question);
   if (!client) return json({ error: UNAVAILABLE }, 503);
 
   if (rateLimited(`ask:${clientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) return json({ error: "That is a lot of questions in a short time. Give it a few minutes, or send us a note." }, 429);
@@ -143,6 +163,7 @@ export async function POST(request: Request): Promise<Response> {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const send = (event: unknown) => controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+      let pending = "";
       try {
         // Opus-tier requests opt into server-side fallbacks so a classifier
         // decline is re-run on another model instead of ending the turn.
@@ -157,8 +178,13 @@ export async function POST(request: Request): Promise<Response> {
           messages,
         } as unknown as Parameters<typeof client.beta.messages.stream>[0]);
         for await (const event of run) {
-          if (event.type === "content_block_delta" && event.delta.type === "text_delta") send({ type: "text", text: event.delta.text.replace(/[–—]/g, ",") });
+          if (event.type === "content_block_delta" && event.delta.type === "text_delta") pending += event.delta.text.replace(/[–—]/g, ",");
+            // Hold back a possibly unfinished link, then pass the rest on checked.
+            const cut = pending.lastIndexOf("[");
+            const safe = cut >= 0 && !/\]\([^)]*\)/.test(pending.slice(cut)) ? pending.slice(0, cut) : pending;
+            if (safe) { send({ type: "text", text: keepKnownLinks(safe) }); pending = pending.slice(safe.length); }
         }
+        if (pending) send({ type: "text", text: keepKnownLinks(pending) });
         const final = await run.finalMessage();
         if (final.stop_reason === "refusal") send({ type: "text", text: "\n\nThat is not something this panel can help with." });
         send({ type: "done" });
@@ -177,5 +203,23 @@ export async function POST(request: Request): Promise<Response> {
     },
   });
 
+  return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-store" } });
+}
+
+// ASK_SAMPLE=1 (local dev only, no key): a fixed answer streamed in small
+// pieces, so the panel's links and cards can be checked without the model.
+function sampleStream(question: string): Response {
+  const text = keepKnownLinks(`For a small service business, chasing late invoices is usually the first job worth handing over: it is the same few steps every week, and the reminders can be drafted from your own job log while **you approve each one**. Our [invoice-chasing demo](/tools/invoice-chasing) shows exactly that, and [Can AI chase my overdue invoices?](/thinking/ai-tools-for-small-business#job-invoices) explains what it can and cannot do.\n\n- Start with one job, not five.\n- Keep a person on anything a customer reads.\n- Skip the [made-up link](/nowhere), which should come through as plain text.\n\nIf you want a read on your own week, the [AI & automation page](/services/ai-operations) shows how we start. (Sample answer to: "${question.slice(0, 60)}")`);
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      for (const piece of text.match(/.{1,24}/gs) ?? []) {
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "text", text: piece })}\n\n`));
+        await new Promise(r => setTimeout(r, 25));
+      }
+      controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "done" })}\n\n`));
+      controller.close();
+    },
+  });
   return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-store" } });
 }

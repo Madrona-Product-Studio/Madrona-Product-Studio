@@ -1,0 +1,699 @@
+{
+ "builtAt": "2026-11-29T02:33:28.041Z",
+ "entries": [
+  {
+   "path": "/",
+   "title": "Madrona Product Studio",
+   "kind": "page",
+   "line": "AI has changed how much a small team can get done.",
+   "sections": [
+    {
+     "id": "people-h",
+     "heading": "Always a small, senior team."
+    },
+    {
+     "id": "area-business-h",
+     "heading": "Short on people? Make the team you have get more done."
+    },
+    {
+     "id": "area-brand-h",
+     "heading": "A brand that is yours, and a website built on it."
+    },
+    {
+     "id": "area-store-h",
+     "heading": "Anyone can open a store. We build one that brings people back."
+    },
+    {
+     "id": "area-idea-h",
+     "heading": "Have an idea? Let’s get it into people’s hands."
+    }
+   ]
+  },
+  {
+   "path": "/ai-opportunities",
+   "title": "AI Opportunity Assessment",
+   "kind": "tool",
+   "line": "Flag where your week actually goes and we hand you a short, honest map of where AI can help.",
+   "sections": []
+  },
+  {
+   "path": "/services",
+   "title": "Services",
+   "kind": "service",
+   "line": "We help you figure out what to build, then build it.",
+   "sections": []
+  },
+  {
+   "path": "/services/ai-operations",
+   "title": "AI & automation for small businesses",
+   "kind": "service",
+   "line": "Get your week back.",
+   "sections": [
+    {
+     "id": "ais-changes-h",
+     "heading": "Your week, before and after."
+    },
+    {
+     "id": "ais-cc-h",
+     "heading": "One screen for the whole business."
+    },
+    {
+     "id": "ais-path-h",
+     "heading": "Start small. Go further only when it pays off."
+    },
+    {
+     "id": "ais-faq-h",
+     "heading": "What owners ask first."
+    }
+   ]
+  },
+  {
+   "path": "/services/ecommerce-loyalty",
+   "title": "Ecommerce & loyalty",
+   "kind": "service",
+   "line": "A Shopify store set up in about two weeks from $2,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750.",
+   "sections": [
+    {
+     "id": "ais-changes-h",
+     "heading": "How you sell, before and after."
+    },
+    {
+     "id": "ais-cc-h",
+     "heading": "From the storefront to the second order."
+    },
+    {
+     "id": "ais-path-h",
+     "heading": "Close to doing it yourself, without the weekends."
+    },
+    {
+     "id": "ais-faq-h",
+     "heading": "What owners ask first."
+    }
+   ]
+  },
+  {
+   "path": "/services/brand-website",
+   "title": "Branding & web design",
+   "kind": "service",
+   "line": "A clear, fast website for your small business, designed and built from $2,000 and live in one to two weeks.",
+   "sections": [
+    {
+     "id": "ais-changes-h",
+     "heading": "Your website, before and after."
+    },
+    {
+     "id": "ais-cc-h",
+     "heading": "Built around what you sell."
+    },
+    {
+     "id": "ais-path-h",
+     "heading": "A fixed price, and no monthly fee unless you want one."
+    },
+    {
+     "id": "ais-faq-h",
+     "heading": "What owners ask first."
+    }
+   ]
+  },
+  {
+   "path": "/services/new-products",
+   "title": "App & product development",
+   "kind": "service",
+   "line": "Turn a good idea into a real product without betting the business on it.",
+   "sections": [
+    {
+     "id": "ais-changes-h",
+     "heading": "Building something new, before and after."
+    },
+    {
+     "id": "ais-cc-h",
+     "heading": "Built around the people who use them."
+    },
+    {
+     "id": "ais-path-h",
+     "heading": "Prove it before you pay to build it."
+    },
+    {
+     "id": "ais-faq-h",
+     "heading": "What owners ask first."
+    }
+   ]
+  },
+  {
+   "path": "/thesis",
+   "title": "The Madrona Product Thesis",
+   "kind": "page",
+   "line": "AI is not eliminating Product, Design, or Engineering.",
+   "sections": [
+    {
+     "id": "core-thesis",
+     "heading": "AI is not eliminating Product, Design, Engineering, or Research. It is expanding what each"
+    },
+    {
+     "id": "what-changed",
+     "heading": "The advantage is no longer shipping more software. It is learning faster through software."
+    },
+    {
+     "id": "product-leadership",
+     "heading": "The role of product leadership is to create the conditions for a multidisciplinary team to"
+    },
+    {
+     "id": "evolution",
+     "heading": "Every team starts somewhere different. The goal is one stage forward."
+    },
+    {
+     "id": "where-we-point-it",
+     "heading": "AI is leverage. What matters is where we choose to apply it."
+    }
+   ]
+  },
+  {
+   "path": "/about",
+   "title": "About",
+   "kind": "page",
+   "line": "Building changed what Charlie Koch believes product leadership is for.",
+   "sections": []
+  },
+  {
+   "path": "/apps",
+   "title": "Apps",
+   "kind": "page",
+   "line": "Apps Madrona builds to solve real customer problems, create useful software, and practice better ways of building.",
+   "sections": []
+  },
+  {
+   "path": "/resources",
+   "title": "Resources",
+   "kind": "page",
+   "line": "Tools and articles from Madrona Product Studio: interactive demos of the AI agents we deploy on real business workflows, and essays, guides, and artifacts on building software i…",
+   "sections": [
+    {
+     "id": "rs-start",
+     "heading": "Getting started with AI."
+    },
+    {
+     "id": "rs-tools",
+     "heading": "Try the AI tools we deploy."
+    },
+    {
+     "id": "rs-articles",
+     "heading": "How we think about building."
+    }
+   ]
+  },
+  {
+   "path": "/thinking/getting-started-with-ai",
+   "title": "Getting started with AI",
+   "kind": "guide",
+   "line": "Where to start with AI in a small business: what AI is good at today, three safe first projects, what to avoid, what it really costs, and a day-by-day plan for your first week.",
+   "sections": [
+    {
+     "id": "start-with-the-week",
+     "heading": "Start with the week, not the tool."
+    },
+    {
+     "id": "what-its-good-at",
+     "heading": "What AI is good at today."
+    },
+    {
+     "id": "three-first-projects",
+     "heading": "Three safe first projects."
+    },
+    {
+     "id": "what-to-avoid",
+     "heading": "What to avoid early."
+    },
+    {
+     "id": "what-it-costs",
+     "heading": "What it costs."
+    },
+    {
+     "id": "your-first-week",
+     "heading": "Your first week."
+    }
+   ]
+  },
+  {
+   "path": "/thinking/ai-prompt-starter-pack",
+   "title": "AI prompts for small business owners",
+   "kind": "guide",
+   "line": "Nine copy-and-paste AI prompts for small business owners: customer replies, review responses, follow-ups, quotes, email summaries, invoice reminders, weekly numbers, checklists,…",
+   "sections": [
+    {
+     "id": "how-to-use",
+     "heading": "How to use these."
+    },
+    {
+     "id": "customers",
+     "heading": "Answering and keeping customers."
+    },
+    {
+     "id": "paperwork",
+     "heading": "The paperwork you retype."
+    },
+    {
+     "id": "running-the-business",
+     "heading": "Running the business."
+    },
+    {
+     "id": "better-prompts",
+     "heading": "Making prompts work better."
+    }
+   ]
+  },
+  {
+   "path": "/thinking/the-era-of-agentic-operations",
+   "title": "The era of agentic operations",
+   "kind": "guide",
+   "line": "What agentic AI means for a real business: AI agents handle the workflow automation on a rhythm, one source of truth holds the state, and a person stays in charge.",
+   "sections": [
+    {
+     "id": "the-shift",
+     "heading": "Most businesses run on tool sprawl. The agentic version inverts it."
+    },
+    {
+     "id": "the-pattern",
+     "heading": "Five stages, one loop. Every arrow is a commit."
+    },
+    {
+     "id": "the-rhythm",
+     "heading": "The system works while you sleep and briefs you when you sit down."
+    },
+    {
+     "id": "what-changes",
+     "heading": "The point is not automation. It is attention."
+    },
+    {
+     "id": "where-businesses-are",
+     "heading": "Evolution over revolution"
+    },
+    {
+     "id": "how-to-start",
+     "heading": "One workflow, one agent, one card, one number."
+    },
+    {
+     "id": "the-schematic",
+     "heading": "Five components, one bus."
+    },
+    {
+     "id": "how-we-know",
+     "heading": "We sell what we run."
+    }
+   ]
+  },
+  {
+   "path": "/thinking/starter-guide-to-building-with-ai",
+   "title": "A starter guide to building real software with AI",
+   "kind": "guide",
+   "line": "How to start building software with AI, in an afternoon: install Claude Code and Codex, set up GitHub and Vercel, the six copy-paste prompts that make AI coding agents actually…",
+   "sections": [
+    {
+     "id": "the-shape",
+     "heading": "Five pieces, one loop."
+    },
+    {
+     "id": "the-setup",
+     "heading": "Six steps, one afternoon."
+    },
+    {
+     "id": "the-prompts",
+     "heading": "Six prompts that do the heavy lifting."
+    },
+    {
+     "id": "first-build",
+     "heading": "Real, small, and yours."
+    },
+    {
+     "id": "the-habits",
+     "heading": "The tools are the easy part."
+    },
+    {
+     "id": "faq",
+     "heading": "The questions I get."
+    },
+    {
+     "id": "where-this-goes",
+     "heading": "From setup to studio."
+    }
+   ]
+  },
+  {
+   "path": "/thinking/under-the-hood",
+   "title": "The engine behind everything we ship",
+   "kind": "guide",
+   "line": "Inside an AI-assisted software development process that ships real products: the bootstrap template, one monitoring setup across the whole portfolio, installed design skills, an…",
+   "sections": [
+    {
+     "id": "engine",
+     "heading": "Every product rides on the same engine."
+    },
+    {
+     "id": "foundation",
+     "heading": "What our products stand on."
+    },
+    {
+     "id": "schematic",
+     "heading": "The same engine, as a schematic."
+    },
+    {
+     "id": "parts",
+     "heading": "The parts, if you want to set this up yourself."
+    },
+    {
+     "id": "leave-behind",
+     "heading": "The engine is part of what we leave behind."
+    }
+   ]
+  },
+  {
+   "path": "/thinking/solve-the-system-not-the-symptom",
+   "title": "Solve the system, not the symptom",
+   "kind": "guide",
+   "line": "When something is wrong, the instinct is to fix the thing in front of you.",
+   "sections": [
+    {
+     "id": "the-moment",
+     "heading": "One bad image, and two ways to respond."
+    },
+    {
+     "id": "the-fix",
+     "heading": "What that tool was, and what I changed."
+    },
+    {
+     "id": "why-now",
+     "heading": "This was not a reasonable way to work until recently."
+    },
+    {
+     "id": "tool-to-engine",
+     "heading": "The more you do it, the less it is about any single tool."
+    },
+    {
+     "id": "getting-better",
+     "heading": "Point the tool at the tool."
+    },
+    {
+     "id": "the-discipline",
+     "heading": "The discipline"
+    },
+    {
+     "id": "how-i-work-now",
+     "heading": "Spend your attention where it compounds."
+    }
+   ]
+  },
+  {
+   "path": "/thinking/ai-tools-for-small-business",
+   "title": "AI Tools for Small Business",
+   "kind": "guide",
+   "line": "A living inventory of what out-of-the-box AI handles for a small business today: month-end close, invoice chasing, customer email, marketing assets, ads, reviews.",
+   "sections": [
+    {
+     "id": "the-shelf",
+     "heading": "The shelf nobody shows you."
+    },
+    {
+     "id": "at-a-glance",
+     "heading": "The inventory at a glance."
+    },
+    {
+     "id": "running-smoother",
+     "heading": "Running smoother."
+    },
+    {
+     "id": "job-close",
+     "heading": "Can AI do my month-end close?"
+    },
+    {
+     "id": "job-invoices",
+     "heading": "Can AI chase my overdue invoices?"
+    },
+    {
+     "id": "job-cash",
+     "heading": "What is my actual cash position right now?"
+    },
+    {
+     "id": "job-payroll",
+     "heading": "Can AI help me plan payroll?"
+    },
+    {
+     "id": "job-email",
+     "heading": "Can AI answer routine customer emails?"
+    },
+    {
+     "id": "job-contracts",
+     "heading": "Can AI review a contract before I sign it?"
+    },
+    {
+     "id": "getting-found",
+     "heading": "Getting found."
+    },
+    {
+     "id": "job-assets",
+     "heading": "Can AI make my marketing assets?"
+    },
+    {
+     "id": "job-campaign",
+     "heading": "Can AI plan and run a marketing campaign?"
+    },
+    {
+     "id": "job-ads",
+     "heading": "Should I let Meta and Google automate my ads?"
+    },
+    {
+     "id": "coming-back",
+     "heading": "Coming back."
+    },
+    {
+     "id": "job-follow-up",
+     "heading": "Can AI follow up with customers after the sale?"
+    },
+    {
+     "id": "job-reviews",
+     "heading": "Can AI ask customers for reviews?"
+    },
+    {
+     "id": "job-best-customers",
+     "heading": "Can AI tell me who my best customers are?"
+    },
+    {
+     "id": "how-to-start",
+     "heading": "How to actually start."
+    }
+   ]
+  },
+  {
+   "path": "/open",
+   "title": "Open: our tools, free to use",
+   "kind": "page",
+   "line": "Open-source Claude Code plugins from Madrona Product Studio: a forkable plain-text operating system kept current by agents, plus the craft catalog we ship polished product with:…",
+   "sections": []
+  },
+  {
+   "path": "/connect",
+   "title": "Let's connect",
+   "kind": "page",
+   "line": "Send us a note about your project, or email hello@madronaproduct.com.",
+   "sections": []
+  },
+  {
+   "path": "/tools/month-end-close",
+   "title": "Month-end close agent (QuickBooks)",
+   "kind": "tool",
+   "line": "Watch an AI month-end close run: it reconciles QuickBooks against Square and PayPal, flags mismatches for your approval, writes a plain-English P&L, and packages an accountant-r…",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "Four beats, one of them yours."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Deploy it on your books."
+    }
+   ]
+  },
+  {
+   "path": "/tools/invoice-chasing",
+   "title": "Invoice-chasing agent (QuickBooks)",
+   "kind": "tool",
+   "line": "An AI agent that watches for overdue invoices and drafts a polite reminder for each in your voice, queued for your approval.",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "It drafts. You decide."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Deploy it on your receivables."
+    }
+   ]
+  },
+  {
+   "path": "/tools/industry-brief",
+   "title": "Industry-intelligence agent",
+   "kind": "tool",
+   "line": "An AI agent that reads your industry’s reports, prices, and news overnight, compares them to a base file, and briefs you on what actually changed, each signal with a suggested n…",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "Reads the night, briefs the morning."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Point it at your industry."
+    }
+   ]
+  },
+  {
+   "path": "/tools/customer-inbox",
+   "title": "Customer-email agent",
+   "kind": "tool",
+   "line": "An AI agent that drafts first answers to routine customer questions in your voice (hours, availability, orders) and holds anything sensitive for you.",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "Answers the easy ones. Knows the hard ones."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Put it on your inbox."
+    }
+   ]
+  },
+  {
+   "path": "/tools/cash-position",
+   "title": "Cash-position agent (QuickBooks)",
+   "kind": "tool",
+   "line": "An AI agent that pulls every account into one honest cash number, forecasts the next 30 days, and flags shortfalls before they bite.",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "Reads everything. Moves nothing."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Put it on your accounts."
+    }
+   ]
+  },
+  {
+   "path": "/tools/payroll-planning",
+   "title": "Payroll-planning agent",
+   "kind": "tool",
+   "line": "An AI agent that settles your cash against what is landing, forecasts whether payroll clears, and ranks which invoices to chase so it does.",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "Settles the cash, forecasts the run."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Plan your next run."
+    }
+   ]
+  },
+  {
+   "path": "/tools/post-sale-followup",
+   "title": "Post-sale follow-up agent",
+   "kind": "tool",
+   "line": "An AI agent that runs the post-sale follow-up you never get to: thank-yous, check-ins, win-backs for lapsing customers, drafted in your voice and queued for your approval.",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "The follow-up you never get to."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Put it on your customers."
+    }
+   ]
+  },
+  {
+   "path": "/tools/review-requests",
+   "title": "Review-requests agent (Google)",
+   "kind": "tool",
+   "line": "An AI agent that asks the right customers for a review at the right moment in your voice, and drafts your replies.",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "Asks the right people. Answers with care."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Put it on your reviews."
+    }
+   ]
+  },
+  {
+   "path": "/tools/best-customers",
+   "title": "Best-customers agent",
+   "kind": "tool",
+   "line": "An AI agent that works your sales history into a straight answer: who your best customers are, by margin not just spend, then hands you what to do about it.",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "Answers the query, poses the question."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Point it at your sales."
+    }
+   ]
+  },
+  {
+   "path": "/tools/contract-review",
+   "title": "Contract-review agent",
+   "kind": "tool",
+   "line": "An AI agent that reads a contract before you sign, flags the terms and risks that matter in plain English, and points you to the one clause worth a lawyer.",
+   "sections": [
+    {
+     "id": "how",
+     "heading": "Reads it all. Flags what matters."
+    },
+    {
+     "id": "honest",
+     "heading": "What the demo skips, and we don't."
+    },
+    {
+     "id": "deploy",
+     "heading": "Put it on your next contract."
+    }
+   ]
+  }
+ ]
+}

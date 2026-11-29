@@ -91,3 +91,18 @@
 /* Phones (2026-11-28 cold read): the floating button covered content on every
    screen. On a phone, Ask is reached from the menu instead (M2Nav). */
 @media (max-width:600px){.ask-fab{display:none}}
+
+/* Links and "Read more" cards in answers (2026-11-28). Links go only to places
+   in src/data/askIndex.json. */
+.ask-link{color:var(--ask-orange-text);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.ask-link:hover{text-decoration-thickness:2px}
+.ask-cards{display:grid;gap:6px;margin-top:12px}
+.ask-cards-label{margin:0 0 2px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.ask-card{position:relative;display:grid;gap:2px;padding:10px 34px 10px 12px;border:1px solid rgba(26,23,20,.12);border-radius:10px;background:rgba(255,255,255,.55);color:inherit;text-decoration:none;transition:border-color 140ms ease,background-color 140ms ease}
+.ask-card:hover{border-color:var(--ask-orange,#c2552d);background:#fff}
+.ask-card:focus-visible{outline:2px solid var(--ask-orange,#c2552d);outline-offset:2px}
+.ask-card-kind{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ask-orange-text)}
+.ask-card-title{font-size:13.5px;font-weight:600;line-height:1.3}
+.ask-card-line{font-size:12px;line-height:1.35;opacity:.7}
+.ask-card i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;opacity:.55}
+.ask-card:hover i{opacity:1}
