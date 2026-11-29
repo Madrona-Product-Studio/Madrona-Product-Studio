@@ -23,10 +23,10 @@ const LINKS: { href: string; label: string; key: NavKey; primary?: boolean }[] =
 ];
 
 const SERVICE_LINKS = [
-  { href: "/services/ai-operations", label: "AI & Operations" },
-  { href: "/services/brand-website", label: "Brand & Website" },
-  { href: "/services/ecommerce-loyalty", label: "Ecommerce & Loyalty" },
-  { href: "/services/new-products", label: "New Products" },
+  { href: "/services/ai-operations", label: "AI & automation" },
+  { href: "/services/brand-website", label: "Branding & web design" },
+  { href: "/services/ecommerce-loyalty", label: "Ecommerce & loyalty" },
+  { href: "/services/new-products", label: "App & product development" },
 ];
 
 export default function M2Nav({ active }: { active?: NavKey }) {
@@ -81,7 +81,7 @@ export default function M2Nav({ active }: { active?: NavKey }) {
           ) : <Link key={l.key} to={l.href} className={l.primary ? "is-primary" : undefined} aria-current={active === l.key ? "page" : undefined}>{l.label}</Link>)}
         </nav>
         <SkySwitcher />
-        <Link className="m2-button m2-nav-cta" to="/connect" onClick={ctaClick("Get in touch", "/connect", "nav")}>Get in touch</Link>
+        <Link className="m2-button m2-nav-cta" to="/connect" onClick={ctaClick("Start a conversation", "/connect", "nav")}>Start a conversation</Link>
         <button ref={burgerRef} className="m2-nav-burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
           <span className="m2-burger" aria-hidden="true"><span /><span /><span /></span>
         </button>
@@ -105,7 +105,7 @@ export default function M2Nav({ active }: { active?: NavKey }) {
         <div className="m2-navmenu-foot">
           <h2 className="m2-navmenu-title">Let’s connect.</h2>
           <p className="m2-navmenu-invite">Tell us what you’re working on. We reply within two business days.</p>
-          <Link className="m2-button m2-navmenu-primary" to="/connect#send" onClick={() => { ctaClick("Send us a note", "/connect#send", "nav-drawer")(); setOpen(false); }}>Send us a note</Link>
+          <Link className="m2-button m2-navmenu-primary" to="/connect#send" onClick={() => { ctaClick("Start a conversation", "/connect#send", "nav-drawer")(); setOpen(false); }}>Start a conversation</Link>
           <a className="m2-navmenu-email" href="mailto:hello@madronaproduct.com" onClick={() => setOpen(false)}>or email hello@madronaproduct.com</a>
         </div>
       </div>

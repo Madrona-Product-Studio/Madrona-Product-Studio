@@ -33,13 +33,13 @@ import "./home-refactor.css";
 // website, ecommerce and customer loyalty, new products and tools. Each stop
 // lands on its door below, and each door ends in its own call to action.
 const STOPS = [
-  { id: "business", name: "AI integration", words: "A team that gets more done" },
-  { id: "brand", name: "Brand & website", words: "Beautiful, and built in weeks" },
-  { id: "store", name: "Ecommerce & loyalty", words: "Selling online, and bringing people back" },
-  { id: "idea", name: "New products & tools", words: "From an idea to a first version, fast" },
+  { id: "business", name: "AI & automation", words: "AI tools that give your team time back" },
+  { id: "brand", name: "Branding & web design", words: "A brand and website, built in weeks" },
+  { id: "store", name: "Ecommerce & loyalty", words: "Online stores that bring customers back" },
+  { id: "idea", name: "App & product development", words: "From an idea to a first version, fast" },
 ];
 
-const LEDE = "For small teams with more to do than people to do it.";
+const LEDE = "For small teams with more to do than people to do it. Based in Bellingham, working with teams across the Pacific Northwest and beyond.";
 
 // A door's call to action opens the note form with that door already chosen
 // (`?topic=` is read by MadronaV2Connect; the names match its TOPICS).
@@ -49,7 +49,7 @@ const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`
 // leads every engagement and pulls in the right people when the work needs
 // them, the same promise the About page makes. The credential line is the one
 // published on /charlie.
-const PEOPLE_LINE = "Leads every project. Product leader at Microsoft, REI, and Healthline; builds and runs Helm and Lila Trips.";
+const PEOPLE_LINE = "Product leader at Microsoft, REI, and Healthline. Builds and runs Helm and Lila Trips.";
 // Who the studio works for, said once, as chips (Charlie, 2026-11-28).
 const AUDIENCES = ["Owner-run businesses", "Nonprofits", "Founders with an idea"];
 
@@ -113,13 +113,11 @@ export default function HomeV3() {
     <M2Nav />
     <main id="main">
     <Hero
-      headline={<>So much is possible now. <span>Here’s what’s worth doing.</span></>}
+      headline={<>So much is possible now. <span>Let’s get your best work moving.</span></>}
       defined="We design and build websites, online stores, new products, and AI tools."
       lede={LEDE}
       stops={STOPS}
       routeLabel="Where we help"
-      seeHref="#area-business"
-      seeLabel="See the work"
     />
     {/* Who you work with (Charlie, 2026-11-28): one strip, after the hero.
         Charlie leads; the right people come in when the work needs them.
@@ -127,19 +125,19 @@ export default function HomeV3() {
     <section id="people" className="v3-section v3-shell v3-depth hw-who hw-people" aria-labelledby="people-h">
       <div className="v3-depth-rail">
         <p className="v3-kicker">Who you work with</p>
-        <h2 id="people-h">A senior lead, and the right people when the work needs them.</h2>
+        <h2 id="people-h">Always a small, senior team.</h2>
+        <p className="hw-people-intro">Charlie leads every project as principal. Around him, a few senior people we trust join when the work needs them, and it is a real collaboration: with them, and with you.</p>
       </div>
       <div className="hw-people-body">
         <div className="hw-people-me">
           <img {...imgProps(studioProfile.intro.portraitSrc, "80px")} alt="Charlie Koch" loading="lazy" decoding="async" />
           <div>
-            <strong>Charlie Koch</strong>
+            <strong>Charlie Koch <span className="hw-people-role">Principal</span></strong>
             <p>{PEOPLE_LINE}</p>
-            <Link className="hw-who-link" to="/about" onClick={ctaClick("More about us", "/about", "home-people")}>More about us <span aria-hidden="true">→</span></Link>
           </div>
         </div>
         <div className="hw-people-group">
-          <p className="hw-people-label">Who we bring in, when a project needs them</p>
+          <p className="hw-people-label">Who joins, when the work needs them</p>
           <ul className="hw-chips">{studioProfile.specialists.map(sp => <li key={sp.id}>{sp.title}</li>)}</ul>
         </div>
         <div className="hw-people-group">
@@ -147,6 +145,7 @@ export default function HomeV3() {
           <ul className="hw-chips hw-chips-for">{AUDIENCES.map(a => <li key={a}>{a}</li>)}</ul>
           <p className="hw-people-note">Nonprofits get a discounted rate. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit pricing", "/connect", "home-people")}>Ask about nonprofit pricing <span aria-hidden="true">→</span></Link></p>
         </div>
+        <Link className="hw-who-link hw-people-more" to="/about" onClick={ctaClick("More about the studio", "/about", "home-people")}>More about the studio <span aria-hidden="true">→</span></Link>
       </div>
     </section>
     <div className="ar-areas">
@@ -154,20 +153,20 @@ export default function HomeV3() {
           2026-11-28): short on people, pick the few jobs worth handing over,
           then they run every week and a person approves what matters. The
           window is the same story: the sort, then the week it produces. */}
-      <Spread id="business" n="01" kicker="AI integration"
+      <Spread id="business" n="01" kicker="AI & automation"
         headline="Short on people? Make the team you have get more done."
         body="We look at your week with you and pick the few jobs AI should take on. We set them up on the tools you already use and show your team how to run them. A person still approves anything that matters."
         makes={AI_STEPS} makesLabel="How it goes"
-        links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & Operations" route={ai.route} source="home-business" />}
+        links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & automation" route={ai.route} source="home-business" />}
         show={<AiWindow />} />
 
       {/* Door 02 · Brand and website, as one story (Charlie, 2026-11-28):
           land the brand, then build the site on it. */}
-      <Spread id="brand" n="02" kicker="Brand & website" light
+      <Spread id="brand" n="02" kicker="Branding & web design" light
         headline="A brand that is yours, and a website built on it."
         body="We start with who you are and who you are for, try a few directions, and pick one together. Then we build the site on it, so every page looks and sounds like you. Weeks, not a season."
         makes={BRAND_STEPS} makesLabel="How it goes"
-        links={<Door cta="Send us your site, get a first read" more="How a new site comes together" topic="Brand & Website" route={brand.route} source="home-brand" />}
+        links={<Door cta="Send us your site, get a first read" more="How a new site comes together" topic="Branding & web design" route={brand.route} source="home-brand" />}
         show={<TidewaterStory />} />
 
       {/* Door 03 · Ecommerce and customer loyalty (Charlie, 2026-11-28): the
@@ -176,17 +175,17 @@ export default function HomeV3() {
         headline="Anyone can open a store. We build one that brings people back."
         body="A website builder gets you a storefront in an afternoon. What makes it pay is everything around it: products shown and written to sell, checkout and pickup that just work, and the follow-up that turns a first order into a regular. We set all of it up, then teach you to run it."
         makes={STORE_STEPS} makesLabel="What a template leaves to you"
-        links={<Door cta="Tell us what you sell" more="How a store gets built" topic="Ecommerce & Loyalty" route={store.route} source="home-store" />}
+        links={<Door cta="Tell us what you sell" more="How a store gets built" topic="Ecommerce & loyalty" route={store.route} source="home-store" />}
         show={<LoyaltyStory />} />
 
       {/* Door 04 · New products and tools (Charlie, 2026-11-28): plain steps,
           and the studio's own projects as the proof, in place of the
           five-step tabs and the separate "Our own products" section. */}
-      <Spread id="idea" n="04" kicker="New products & tools" light
+      <Spread id="idea" n="04" kicker="App & product development" light
         headline="Have an idea? Let’s get it into people’s hands."
         body="For founders, and anyone with an idea worth building. We work out who it is for and what already exists, build a first version in weeks, and put it in front of real people. Then we learn and keep going."
         makes={IDEA_STEPS} makesLabel="How it goes"
-        links={<Door cta="Tell us the idea" more="How an idea gets built" topic="New Products" route="/services/new-products" source="home-idea" />}
+        links={<Door cta="Tell us the idea" more="How an idea gets built" topic="App & product development" route="/services/new-products" source="home-idea" />}
         show={<IdeaWindow />} />
     </div>
     </main>

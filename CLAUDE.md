@@ -197,9 +197,16 @@ Every page should be able to route here. Three steps, published on
 `/how-it-works`:
 
 1. **A free first conversation, by note or email** — reply within two
-   business days. The nav says "Get in touch"; page CTAs say "Send us a
-   note" → `/connect`, with the email address beside them. (No booking
-   since 2026-10-12.)
+   business days. Every button and link that opens the note form, nav
+   included, says "Start a conversation" → `/connect` (Charlie, 2026-11-28;
+   it replaced "Get in touch" and "Send us a note"). The second action, where
+   there is one, is "Ask a question" (the Ask panel). Under the buttons: "No
+   cost to talk. We reply within two business days." with the email beside
+   it. (No booking since 2026-10-12.)
+   The four areas are named, everywhere: AI & automation · Branding & web
+   design · Ecommerce & loyalty · App & product development (Charlie,
+   2026-11-28, chosen to match what people search for). Page URLs did not
+   change.
 2. **A written quote, free** — scope and price in writing. For AI work, an
    optional paid Operations Assessment ($300, credited toward setup) maps
    the week first (rule, Charlie 2026-10-06: first conversation free, quote

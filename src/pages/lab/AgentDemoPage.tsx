@@ -89,7 +89,7 @@ export default function AgentDemoPage() {
           <ArticleSection id="deploy" num="3" eyebrow="Start small" title={demo.deploy.title}>
             <Prose>{demo.deploy.body.map((para, index) => <p key={index}>{para}</p>)}</Prose>
             <div className="art-close-links">
-              <Link className="m2-text-link" to="/connect" onClick={ctaClick("Get in touch", "/connect", source)}>Get in touch <span aria-hidden="true">→</span></Link>
+              <Link className="m2-text-link" to="/connect" onClick={ctaClick("Start a conversation", "/connect", source)}>Start a conversation <span aria-hidden="true">→</span></Link>
               <Link className="m2-text-link" to="/resources#tools">See the other tools <span aria-hidden="true">→</span></Link>
             </div>
           </ArticleSection>

@@ -107,7 +107,7 @@ export default function MadronaV2Open() {
           <p>We share what the work teaches us. A craft gets better in the open, and a tool you can read and fork is more honest than one you can only admire. Take these, make them yours.</p>
           <div className="m2-th-close-links">
             <a className="m2-text-link" href={REPO} target="_blank" rel="noopener noreferrer" onClick={outboundClick(REPO, "open")}>The repository on GitHub <span aria-hidden="true">→</span></a>
-            <Link className="m2-text-link" to="/connect" onClick={ctaClick("Get in touch", "/connect", "open")}>Get in touch <span aria-hidden="true">→</span></Link>
+            <Link className="m2-text-link" to="/connect" onClick={ctaClick("Start a conversation", "/connect", "open")}>Start a conversation <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>

@@ -40,7 +40,7 @@ export type LandingConfig = {
 // the email address right beside it for anyone who would rather write directly.
 function NoteButton({ source }: { source: string }) {
   const to = `${CONTACT_PATH}?from=${source}`;
-  return <Link className="v3-btn v3-btn-light ais-book" to={to} onClick={ctaClick("Send us a note", to, source)}>Send us a note</Link>;
+  return <Link className="v3-btn v3-btn-light ais-book" to={to} onClick={ctaClick("Start a conversation", to, source)}>Start a conversation</Link>;
 }
 
 function EmailLink({ source }: { source: string }) {

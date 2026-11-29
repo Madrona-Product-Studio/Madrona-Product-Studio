@@ -76,7 +76,7 @@ function MondayBrief() {
 const CONFIG: LandingConfig = {
   slug: "ai-setup",
   title: "AI & Operations · Madrona Product Studio",
-  kicker: "AI & Operations",
+  kicker: "AI & automation",
   headline: <>The invoices, inbox, and follow-up, <span>handled.</span> You just approve.</>,
   lede: "We set AI up on the tools you already use, in about two weeks. It does the routine work; anything that matters waits for you.",
   worksWith: ["Google Workspace", "Microsoft 365", "Gmail", "QuickBooks", "Square", "Gusto"],

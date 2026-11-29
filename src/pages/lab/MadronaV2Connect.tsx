@@ -31,7 +31,7 @@ function CxIcon({ name }: { name: string }) {
 
 const EMAIL = "hello@madronaproduct.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TOPICS = ["AI & Operations", "Brand & Website", "Ecommerce & Loyalty", "New Products", "Not sure yet"];
+const TOPICS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Not sure yet"];
 
 const expectItems = [
   { icon: "chat", title: "A real reply", body: "Within two business days, in writing, from the person who would do the work." },
@@ -92,7 +92,7 @@ export default function MadronaV2Connect() {
   const [topics, setTopics] = useState<string[]>(() => {
     const preset = new URLSearchParams(search).get("topic") ?? "";
     if (TOPICS.includes(preset)) return [preset];
-    return handoff.from || handoff.read ? ["AI & Operations"] : [];
+    return handoff.from || handoff.read ? ["AI & automation"] : [];
   });
   const [notes, setNotes] = useState(() => seedNotes(handoff));
   // Set in the effect below (a render must stay pure); 0 until then.

@@ -134,7 +134,7 @@ export default function MadronaV2About() {
           <h2>Tell us what you’re working on.</h2>
           <p>The first conversation is free. Send a note and we reply within two business days.</p>
           <div className="m2-ab-close-actions">
-            <Link className="v3-btn v3-btn-light" to="/connect" onClick={ctaClick("Send us a note", "/connect", "about")}>Send us a note</Link>
+            <Link className="v3-btn v3-btn-light" to="/connect" onClick={ctaClick("Start a conversation", "/connect", "about")}>Start a conversation</Link>
             <a className="m2-ab-thesis-link" href="mailto:hello@madronaproduct.com">or email hello@madronaproduct.com</a>
             <Link className="m2-ab-thesis-link" to="/thesis">Our thinking: the Madrona Product Thesis <span aria-hidden="true">→</span></Link>
           </div>

@@ -24,10 +24,10 @@ import "./hero-route.css";
 
 // The four areas, in canon order, matching the section anchors in AreasSection.
 const AREAS = [
-  { id: "ai-operations", name: "AI & Operations", words: "Reports, finance agents, inbox triage" },
-  { id: "brand-website", name: "Brand & Website", words: "Brands, websites, messaging" },
-  { id: "ecommerce-loyalty", name: "Ecommerce & Loyalty", words: "Online stores, memberships, repeat orders" },
-  { id: "new-products", name: "New Products", words: "Prototype to launched product" },
+  { id: "ai-operations", name: "AI & automation", words: "Reports, finance agents, inbox triage" },
+  { id: "brand-website", name: "Branding & web design", words: "Brands, websites, messaging" },
+  { id: "ecommerce-loyalty", name: "Ecommerce & loyalty", words: "Online stores, memberships, repeat orders" },
+  { id: "new-products", name: "App & product development", words: "Prototype to launched product" },
 ];
 
 // Waypoint positions across the track, as a fraction of its width. The last

@@ -44,7 +44,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
                 <h2>It starts with <span>a short note.</span></h2>
                 <p>Tell us where the friction is, or what you’d like to exist next. We reply within two business days.</p>
                 <div className="fc-actions">
-                  <Link className="m2-fc-btn" to={CONTACT} onClick={ctaClick("Send us a note", CONTACT, "footer")}>Send us a note <I d={P.arrow} /></Link>
+                  <Link className="m2-fc-btn" to={CONTACT} onClick={ctaClick("Start a conversation", CONTACT, "footer")}>Send us a note <I d={P.arrow} /></Link>
                   <a className="fc-alt" href={`mailto:${EMAIL}`} onClick={() => track("email_click", { source: "footer-box" })}>or email {EMAIL}</a>
                 </div>
               </div>
