@@ -50,8 +50,8 @@ const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`
 // leads every engagement and pulls in the right people when the work needs
 // them, the same promise the About page makes. The credential line is the one
 // published on /charlie.
-const PEOPLE_LINE = "Product leader at Microsoft, REI, and Healthline. Builds and runs Helm and Lila Trips.";
-const NETWORK_LINE = "Senior people we trust, brought in when a project needs them.";
+const PEOPLE_LINE = "Leads every project. Product leader at Microsoft, REI, and Healthline; builds and runs Helm and Lila Trips.";
+const NETWORK_LINE = "Designers, engineers, researchers, and marketers we trust, brought in when a project needs them.";
 
 // The rail lines that pick an example, in the same order as the window tabs
 // (ORGS and IDEAS in ChoosingShowcase).
@@ -122,24 +122,28 @@ export default function HomeV3() {
     {/* Who you work with (Charlie, 2026-11-28): one strip, after the hero.
         Charlie leads; the right people come in when the work needs them.
         The three audiences, said once, sit on its bottom line. */}
-    <section id="people" className="hw-people" aria-labelledby="people-h">
-      <div className="v3-shell">
-        <div className="hw-people-row">
-          <div className="hw-people-cell hw-people-lead">
-            <p className="v3-kicker" id="people-h">Who you work with</p>
-            <Link className="hw-people-more" to="/about" onClick={ctaClick("More about us", "/about", "home-people")}>More about us <span aria-hidden="true">→</span></Link>
-          </div>
-          <div className="hw-people-cell hw-people-person">
-            <img {...imgProps(studioProfile.intro.portraitSrc, "96px")} alt="Charlie Koch" loading="lazy" decoding="async" />
-            <div><strong>Charlie Koch</strong><span>{PEOPLE_LINE}</span></div>
-          </div>
-          <div className="hw-people-cell hw-people-network">
-            <div><strong>The right people, when the work needs them</strong><span>{NETWORK_LINE}</span>
-              <ul className="hw-people-roles" aria-label="Who we bring in">{studioProfile.specialists.map(sp => <li key={sp.id}>{sp.title}</li>)}</ul></div>
-          </div>
-        </div>
-        <p className="hw-people-for">For owner-run businesses, nonprofits (at a discounted rate), and founders with an idea worth building. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit pricing", "/connect", "home-people")}>Ask about nonprofit pricing <span aria-hidden="true">→</span></Link></p>
+    <section id="people" className="v3-section v3-shell v3-depth hw-who hw-people" aria-labelledby="people-h">
+      <div className="v3-depth-rail">
+        <p className="v3-kicker">Who you work with</p>
+        <h2 id="people-h">A senior lead, and the right people when the work needs them.</h2>
       </div>
+      <ul className="v3-depth-list">
+        <li className="hw-people-me">
+          <div className="hw-people-name">
+            <img {...imgProps(studioProfile.intro.portraitSrc, "64px")} alt="Charlie Koch" loading="lazy" decoding="async" />
+            <strong>Charlie Koch</strong>
+          </div>
+          <p>{PEOPLE_LINE} <Link className="hw-who-link" to="/about" onClick={ctaClick("More about us", "/about", "home-people")}>More about us <span aria-hidden="true">→</span></Link></p>
+        </li>
+        <li>
+          <strong>The people we bring in</strong>
+          <p>{NETWORK_LINE}</p>
+        </li>
+        <li>
+          <strong>Who we work with</strong>
+          <p>Owner-run businesses, nonprofits, and founders with an idea worth building. Nonprofits get a discounted rate. <Link className="hw-who-link" to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit pricing", "/connect", "home-people")}>Ask about nonprofit pricing <span aria-hidden="true">→</span></Link></p>
+        </li>
+      </ul>
     </section>
     <div className="ar-areas">
       {/* Door 01 · AI integration. Opens with Charlie's understaffed framing
