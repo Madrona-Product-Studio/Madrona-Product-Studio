@@ -42,6 +42,15 @@ function placesIn(text: string): Place[] {
 }
 type Go = (href: string) => void;
 
+// The model ends each answer with "Follow-ups: a | b | c" (api/ask.ts). Split it
+// off; while streaming, hide any partial start of that line too.
+function splitFollowUps(text: string): { body: string; next: string[] } {
+  const m = text.match(/\n?\s*Follow-ups?:\s*(.*)$/i);
+  if (m) return { body: text.slice(0, m.index).trimEnd(), next: m[1].split("|").map(q => q.trim().replace(/^["“]|["”]$/g, "")).filter(q => q.length > 2 && q.length < 90).slice(0, 3) };
+  const partial = text.match(/\n\s*F(o(l(l(o(w(-(u(p(s)?)?)?)?)?)?)?)?)?$/i);
+  return { body: partial ? text.slice(0, partial.index).trimEnd() : text, next: [] };
+}
+
 function load(): Turn[] {
   try {
     const saved = JSON.parse(sessionStorage.getItem(KEY) || "[]");
@@ -205,7 +214,17 @@ export default function AskMadrona() {
           {STARTERS.map(q => <button type="button" key={q} onClick={() => void ask(q)}>{q}</button>)}
         </div>}
         {turns.map((turn, i) => <div key={i} className={`ask-msg ask-msg-${turn.role} ${turn.error ? "is-error" : ""}`}>
-          {turn.role === "assistant" && !turn.content ? <span className="ask-thinking" aria-label="Thinking"><i /><i /><i /></span> : turn.role === "assistant" ? <><Rendered text={turn.content} go={go} />{!(busy && i === turns.length - 1) && !turn.error && <Cards text={turn.content} go={go} />}</> : turn.content}
+          {turn.role === "assistant" && !turn.content ? <span className="ask-thinking" aria-label="Thinking"><i /><i /><i /></span> : turn.role === "assistant" ? (() => {
+            const { body, next } = splitFollowUps(turn.content);
+            const settled = !(busy && i === turns.length - 1) && !turn.error;
+            const last = i === turns.length - 1;
+            return <>
+              <Rendered text={body} go={go} />
+              {settled && <Cards text={body} go={go} />}
+              {settled && last && next.length > 0 && <div className="ask-next"><p className="ask-cards-label">Ask next</p>
+                {next.map(q => <button type="button" key={q} onClick={() => { track("ask_followup", { page: pathname }); void ask(q); }}>{q}</button>)}</div>}
+            </>;
+          })() : turn.content}
         </div>)}
       </div>
       <form className="ask-form" onSubmit={submit}>

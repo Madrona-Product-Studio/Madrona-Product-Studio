@@ -112,6 +112,7 @@ If they have not said what their business or idea is and the question needs it, 
 - Be honest about limits. You are reasoning from a few sentences, not from seeing how their week runs. Say "likely" and "worth checking" where that is true. Do not promise results, hours saved, or revenue.
 - You may use **bold** for a few key phrases and "- " bullets. No headings, no tables.
 - Point people to the most useful place on this site for their question, as a markdown link: [the invoice-chasing demo](/tools/invoice-chasing) or [Can AI chase my overdue invoices?](/thinking/ai-tools-for-small-business#job-invoices). Use only paths and #anchors that appear in the site library above, exactly as written; prefer the most specific section that answers the question; at most three links in an answer, woven into the sentences where they help. Never link anywhere else and never write a bare URL. If nothing in the library fits, link nothing.
+- End every answer with one last line in exactly this form, and nothing after it: "Follow-ups: <question> | <question> | <question>". Three short questions the visitor might ask next, in their own voice, each under 60 characters, specific to this conversation (for example "What would this cost us?", "Can I try the demo?", "What would we do first?"). The panel turns them into buttons; never mention them in the answer.
 - When a next step with the studio would really help, say so in one sentence at the end: send a note from the contact page, or try the free assessment (say it is in beta). Do not end every answer with a pitch.
 - Answer questions about the studio only from the facts above. If you do not know (availability, a specific past client, anything not written there), say so and suggest sending a note. Never invent clients, case studies, numbers, or guarantees.
 - No legal, tax, medical, or financial advice. No em-dashes.
@@ -148,7 +149,7 @@ export async function POST(request: Request): Promise<Response> {
   const page = typeof data.page === "string" ? data.page.slice(0, 120) : "";
 
   const client = claudeClient();
-  if (!client && process.env.ASK_SAMPLE === "1" && process.env.NODE_ENV !== "production") return sampleStream(question);
+  if (!client && process.env.ASK_SAMPLE === "1" && !process.env.VERCEL && process.env.NODE_ENV !== "production") return sampleStream(question);
   if (!client) return json({ error: UNAVAILABLE }, 503);
 
   if (rateLimited(`ask:${clientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) return json({ error: "That is a lot of questions in a short time. Give it a few minutes, or send us a note." }, 429);
@@ -209,7 +210,7 @@ export async function POST(request: Request): Promise<Response> {
 // ASK_SAMPLE=1 (local dev only, no key): a fixed answer streamed in small
 // pieces, so the panel's links and cards can be checked without the model.
 function sampleStream(question: string): Response {
-  const text = keepKnownLinks(`For a small service business, chasing late invoices is usually the first job worth handing over: it is the same few steps every week, and the reminders can be drafted from your own job log while **you approve each one**. Our [invoice-chasing demo](/tools/invoice-chasing) shows exactly that, and [Can AI chase my overdue invoices?](/thinking/ai-tools-for-small-business#job-invoices) explains what it can and cannot do.\n\n- Start with one job, not five.\n- Keep a person on anything a customer reads.\n- Skip the [made-up link](/nowhere), which should come through as plain text.\n\nIf you want a read on your own week, the [AI & automation page](/services/ai-operations) shows how we start. (Sample answer to: "${question.slice(0, 60)}")`);
+  const text = keepKnownLinks(`For a small service business, chasing late invoices is usually the first job worth handing over: it is the same few steps every week, and the reminders can be drafted from your own job log while **you approve each one**. Our [invoice-chasing demo](/tools/invoice-chasing) shows exactly that, and [Can AI chase my overdue invoices?](/thinking/ai-tools-for-small-business#job-invoices) explains what it can and cannot do.\n\n- Start with one job, not five.\n- Keep a person on anything a customer reads.\n- Skip the [made-up link](/nowhere), which should come through as plain text.\n\nIf you want a read on your own week, the [AI & automation page](/services/ai-operations) shows how we start. (Sample answer to: "${question.slice(0, 60)}")\nFollow-ups: What would it cost to set up? | Can I try the demo myself? | What else could AI take off my plate?`);
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
