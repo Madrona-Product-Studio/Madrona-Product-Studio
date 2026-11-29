@@ -56,6 +56,7 @@ export function StoreWindow() {
           <b>{p.name}</b><em>{p.price}</em>
         </li>)}</ul>
         <ul className="bg-setup">{SETUP.map((r, i) => <li key={r} style={{ "--i": i } as CSSProperties}><i aria-hidden="true">✓</i>{r}</li>)}</ul>
+        <p className="bg-open"><i aria-hidden="true" /> Open for orders</p>
       </div>
 
       <div className="dw-pane bg-pane bg-order" aria-hidden={beat !== 1}>

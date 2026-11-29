@@ -1,7 +1,7 @@
 /* Door 01 · Fern & Field, an example landscaping crew, and the AI work in their
    office. Their colours are the client's, shown as the work, so they live here
    as values. Sibling of tidewater.css. */
-.v3 .v3-artifact.ff,.v3-artifact.ff{--dw-ink:#1f2a1f;--dw-muted:#6d776a;--dw-accent:#3f5f3a;--dw-done:#3f5f3a;--dw-paper:#fbfaf5;--dw-line:rgba(31,42,31,.12);--dw-wordmark:Figtree,Inter,sans-serif;--ff-ink:#1f2a1f;--ff-moss:#3f5f3a;--ff-moss-deep:#2f4a2c;--ff-clay:#b4643f;--ff-cream:#f3f0e6;--ff-paper:#fbfaf5;--ff-line:rgba(31,42,31,.12);--ff-soft:rgba(31,42,31,.07);--hue-mint-deep:var(--ff-moss);background:var(--ff-cream);color:var(--ff-ink);overflow:hidden}
+.v3 .v3-artifact.ff,.v3-artifact.ff{--dw-ink:#1f2a1f;--dw-muted:#6d776a;--dw-accent:#3f5f3a;--dw-done:#3f5f3a;--dw-paper:#fbfaf5;--dw-line:rgba(31,42,31,.12);--dw-wordmark:Figtree,Inter,sans-serif;--ff-ink:#1f2a1f;--ff-moss:#3f5f3a;--ff-moss-deep:#2f4a2c;--ff-clay:#b4643f;--ff-cream:#f3f0e6;--ff-paper:#fbfaf5;--ff-line:rgba(31,42,31,.12);--ff-soft:rgba(31,42,31,.07);--hue-mint-deep:var(--ff-moss);--ch-mint:var(--ff-moss);--ch-out:cubic-bezier(.23,1,.32,1);background:var(--ff-cream);color:var(--ff-ink);overflow:hidden}
 .ff *{letter-spacing:normal}
 
 
@@ -17,6 +17,13 @@
 .ff .ch-cut-wrap{display:none}
 .ff .ch-sorted .ch-map{padding-bottom:16px}
 .ff .ch-zone{background:color-mix(in srgb,var(--ff-moss) 9%,transparent)}
+/* the sort resolves: the three are numbered on the map and in the list, then
+   the first is marked as the one being built, which is the next beat */
+.ff .ch-keep li:first-child .ch-body strong::after{content:"Building first";display:inline-block;margin-left:10px;padding:3px 8px;border-radius:999px;vertical-align:2px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ff-moss)}
+.ff .ch-anim .ch-keep li:first-child .ch-body strong::after{animation:aw-pop .4s cubic-bezier(.23,1,.32,1) 4.4s both}
+.ff .ch-anim .ch-keep li:first-child{animation:ch-rise 460ms var(--ch-out) 3350ms both,aw-glow 1.2s ease 4.4s both}
+@keyframes aw-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes aw-glow{from{background:transparent}to{background:color-mix(in srgb,var(--ff-moss) 7%,transparent)}}
 
 
 /* Build */

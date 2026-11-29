@@ -60,6 +60,7 @@ export function TidewaterStory() {
         <span className="tw-sk tw-sk-b"><Monogram /></span>
         <span className="tw-sk tw-sk-c"><HutMark /></span>
       </div>
+      <p className="tw-search-picked">The hut on the water. Picked.</p>
     </div>
 
     {/* Beat 2: the kit, large, before it moves into the strip below. */}

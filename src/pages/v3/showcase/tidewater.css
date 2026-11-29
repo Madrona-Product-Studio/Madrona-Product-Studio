@@ -55,6 +55,7 @@
 .tw-search-row{display:flex;gap:22px;justify-content:center}
 .tw-sk{display:grid;place-items:center;width:96px;height:96px;border-radius:14px;background:#fbf9f5;box-shadow:inset 0 0 0 1px rgba(30,34,36,.1);color:var(--tw-ink)}
 .tw-sk svg{width:56px;height:56px}
+.tw-search-picked{margin:0;text-align:center;font-family:var(--tw-serif);font-size:20px;color:var(--tw-ink);opacity:0}
 
 /* The kit, large (only while it plays) */
 .tw-stage{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:20px;background:var(--tw-mist);opacity:0;pointer-events:none;color:var(--tw-ink)}
@@ -77,9 +78,13 @@
 .tw.is-beat-0 .tw-sk-b{animation:tw-pop .5s cubic-bezier(.23,1,.32,1) .55s both,tw-drop .45s ease-in 2.55s forwards}
 .tw.is-beat-0 .tw-sk-c{animation:tw-pop .5s cubic-bezier(.23,1,.32,1) .8s both,tw-pick .5s cubic-bezier(.23,1,.32,1) 2.9s forwards}
 .tw.is-beat-0 .tw-search-label{animation:tw-in .4s ease-out both}
+.tw.is-beat-0 .tw-search-picked{animation:tw-rise .5s cubic-bezier(.23,1,.32,1) 3.3s both}
+.tw.is-still .tw-search-picked{opacity:1}
 @keyframes tw-pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes tw-drop{to{opacity:0;transform:translateY(10px) scale(.9)}}
-@keyframes tw-pick{to{transform:scale(1.12);box-shadow:inset 0 0 0 2px var(--tw-cedar)}}
+/* the picked mark moves to the middle once the other two have gone */
+.tw-sk-c{--to:-118px}
+@keyframes tw-pick{to{transform:translateX(var(--to)) scale(1.12);box-shadow:inset 0 0 0 2px var(--tw-cedar)}}
 /* Kit: the mark draws itself, then the name, palette and type */
 .tw.is-beat-1 .tw-stage-mark path{stroke-dasharray:1;animation:tw-draw 1s ease-out .3s both}
 .tw.is-beat-1 .tw-stage-lockup b{animation:tw-rise .5s cubic-bezier(.23,1,.32,1) .9s both}
@@ -113,4 +118,5 @@
   .tw-kit-type{margin-left:0}
   .tw-sk{width:76px;height:76px}.tw-sk svg{width:44px;height:44px}
   .tw-search-row{gap:12px}
+  .tw-sk-c{--to:-88px}
 }
