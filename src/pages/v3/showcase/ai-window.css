@@ -1,0 +1,63 @@
+/* Door 01's one window: the sort, then the build of pick 1. Both phases sit
+   in one grid cell so nothing jumps; the cell takes the taller phase. */
+.aw-stage{display:grid}
+.aw-sort,.aw-build{grid-area:1/1;transition:opacity .55s cubic-bezier(.23,1,.32,1),transform .55s cubic-bezier(.23,1,.32,1)}
+.aw-build{opacity:0;transform:translateY(10px);pointer-events:none;padding:20px 22px 18px;display:flex;flex-direction:column}
+.aw-stage.is-build .aw-sort{opacity:0;transform:scale(.985);pointer-events:none}
+.aw-stage.is-build .aw-build{opacity:1;transform:none;pointer-events:auto}
+
+.aw-kicker{margin:0 0 6px;font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--v3-muted)}
+.aw-title{margin:0;font-size:24px;font-weight:600;letter-spacing:-.015em;color:var(--v3-ink)}
+.aw-sub{margin:4px 0 16px;font-size:14px;color:var(--v3-ink70)}
+
+.aw-source{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:12px}
+.aw-doc{width:30px;height:30px;border:1px solid var(--v3-line);border-radius:7px;display:grid;place-items:center;color:var(--v3-muted)}
+.aw-doc svg{width:15px;height:15px}
+.aw-source-text{display:grid;gap:1px}
+.aw-source-text small{font-size:10px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--v3-muted)}
+.aw-source-text b{font-size:14px;color:var(--v3-ink)}
+.aw-source-text em,.aw-amt em{font-style:normal;font-size:12px;color:var(--v3-ink70)}
+.aw-amt{display:grid;justify-items:end;gap:1px}
+.aw-amt b{font-size:17px;color:var(--v3-ink)}
+
+.aw-mail{border:1px solid var(--v3-line);border-radius:10px;overflow:hidden}
+.aw-to{margin:0;padding:10px 14px 0;font-size:12px;color:var(--v3-ink70)}
+.aw-to span{color:var(--v3-muted);margin-right:8px}
+.aw-subject{margin:0;padding:2px 14px 10px;font-size:14px;font-weight:650;color:var(--v3-ink);border-bottom:1px solid var(--v3-soft)}
+.aw-letter{padding:12px 14px 4px;font-size:13.5px;line-height:1.55;color:var(--v3-ink70)}
+.aw-letter p{margin:0 0 10px}
+.aw-ghost{color:transparent}
+.aw-mail-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 14px;padding:10px 0;border-top:1px solid var(--v3-soft);font-size:12px;color:var(--hue-mint-deep,#3d7a62)}
+.aw-approve{display:grid}
+.aw-approve b{grid-area:1/1;justify-self:end;font-size:12.5px;font-weight:650;white-space:nowrap}
+.aw-btn{padding:7px 12px;border-radius:7px;color:#fff;background:var(--hue-mint-deep,#3d7a62)}
+.aw-sent{color:var(--hue-mint-deep,#3d7a62);opacity:0;align-self:center}
+
+.aw-next{margin-top:14px}
+.aw-next-head{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;font-size:12px}
+.aw-next-head b{color:var(--v3-ink)}
+.aw-next-head span{color:var(--v3-bark-dark)}
+.aw-next ul{list-style:none;margin:0;padding:0}
+.aw-next li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--v3-soft);font-size:13px;color:var(--v3-ink)}
+.aw-next li em{font-style:normal;font-size:11px;color:var(--v3-muted);margin-left:6px}
+.aw-next li b{font-size:12px;font-weight:600;color:var(--hue-mint-deep,#3d7a62)}
+
+/* the build's beats, from the moment the window turns */
+.aw-stage.is-build .aw-btn{animation:aw-press .35s ease-out 2.6s both}
+.aw-stage.is-build .aw-sent{animation:aw-in .4s ease-out 2.95s both}
+.aw-stage.is-build .aw-next li{animation:aw-in .4s ease-out both;animation-delay:calc(3.4s + var(--i) * 200ms)}
+@keyframes aw-press{40%{transform:scale(.95)}100%{opacity:0;transform:none}}
+@keyframes aw-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.aw-next li{opacity:1}
+.aw-stage.is-build:not(.is-still) .aw-next li{opacity:0}
+.aw-stage.is-still .aw-btn{opacity:0}
+.aw-stage.is-still .aw-sent{opacity:1}
+.aw-stage.is-still *{animation:none!important}
+
+@media (max-width:600px){
+  .aw-build{padding:16px 14px 14px}
+  .aw-title{font-size:21px}
+  .aw-source{grid-template-columns:minmax(0,1fr) auto}
+  .aw-doc{display:none}
+}
+@media (prefers-reduced-motion:reduce){.aw-sort,.aw-build{transition:none}}

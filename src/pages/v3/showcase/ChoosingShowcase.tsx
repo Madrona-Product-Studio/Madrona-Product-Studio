@@ -154,7 +154,7 @@ const CUT_AT: [number, number][] = [[0.60, 0.84], [0.84, 0.70], [0.58, 0.40], [0
 const at = ([x, y]: [number, number], i: number) => css({ left: `${x * 100}%`, bottom: `${y * 100}%`, "--i": i });
 // One example's map and lists. Keyed by the active tab, so picking another
 // example starts a fresh count.
-function OrgBody({ org, compact = false }: { org: Org; compact?: boolean }) {
+function OrgBody({ org, compact = false, onDone }: { org: Org; compact?: boolean; onDone?: () => void }) {
   const [ref, on] = useOnScreen<HTMLDivElement>(0.35);
   const [reduced] = useState(prefersReduced);
   const [started, setStarted] = useState(false);
@@ -173,6 +173,8 @@ function OrgBody({ org, compact = false }: { org: Org; compact?: boolean }) {
 
   const left = reduced ? org.keep.length : total - struck;
   const done = left === org.keep.length;
+  // Tell a parent when the sort has settled (the AI door's one-window story).
+  useEffect(() => { if (done && onDone) { const t = setTimeout(onDone, 0); return () => clearTimeout(t); } }, [done, onDone]);
   const shown = all ? org.cut : org.cut.slice(0, 3);
   return <div ref={ref} className={reduced ? undefined : `ch-anim${started ? "" : " is-hold"}`}>
     <div className="ch-head">
@@ -216,6 +218,11 @@ export function OpportunityList({ active, onChange }: Pick) {
     <OrgBody key={active} org={org} />
     <p className="ch-note">{org.who} · Illustrative example</p>
   </TabWindow>;
+}
+
+// The service-business sort on its own, for the door 01 motion preview.
+export function AiSort({ onDone }: { onDone?: () => void }) {
+  return <OrgBody org={ORGS[0]} compact onDone={onDone} />;
 }
 
 // ---- The AI integration story, in one column (Charlie, 2026-11-28) ----

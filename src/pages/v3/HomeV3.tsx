@@ -4,8 +4,9 @@ import LabMeta from "../lab/LabMeta";
 import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import { Hero } from "./Hero";
-import { AiStory } from "./showcase/ChoosingShowcase";
-import { BrandStory, LoyaltyStory } from "./showcase/DoorStories";
+import { AiWindow } from "./showcase/AiWindow";
+import { LoyaltyStory } from "./showcase/DoorStories";
+import { TidewaterStory } from "./showcase/TidewaterStory";
 import { ProductsShowcase } from "./showcase/ProductsShowcase";
 import { AREAS } from "../../data/areas";
 import { studioProfile } from "../../data/studioProfile";
@@ -165,7 +166,7 @@ export default function HomeV3() {
         body="We look at your week with you and pick the few jobs AI should take on. We set them up on the tools you already use and show your team how to run them. A person still approves anything that matters."
         makes={AI_STEPS} makesLabel="How it goes"
         links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & Operations" route={ai.route} source="home-business" />}
-        show={<AiStory />} />
+        show={<AiWindow />} />
 
       {/* Door 02 · Brand and website, as one story (Charlie, 2026-11-28):
           land the brand, then build the site on it. */}
@@ -174,7 +175,7 @@ export default function HomeV3() {
         body="We start with who you are and who you are for, try a few directions, and pick one together. Then we build the site on it, so every page looks and sounds like you. Weeks, not a season."
         makes={BRAND_STEPS} makesLabel="How it goes"
         links={<Door cta="Send us your site, get a first read" more="How a new site comes together" topic="Brand & Website" route={brand.route} source="home-brand" />}
-        show={<BrandStory />} />
+        show={<TidewaterStory />} />
 
       {/* Door 03 · Ecommerce and customer loyalty (Charlie, 2026-11-28): the
           store, then the lifecycle follow-up that brings people back. */}
