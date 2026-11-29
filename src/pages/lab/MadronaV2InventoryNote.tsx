@@ -326,7 +326,7 @@ export default function MadronaV2InventoryNote() {
             </Prose>
             <div className="m2-th-close-links">
               <Link className="m2-text-link" to="/ai-opportunities">Not sure which job is yours? Find your AI opportunities <span aria-hidden="true">→</span></Link>
-              <Link className="m2-text-link" to="/connect">Hit an edge? Start a conversation <span aria-hidden="true">→</span></Link>
+              <Link className="m2-text-link" to="/connect">Hit an edge? Tell us about it <span aria-hidden="true">→</span></Link>
             </div>
           </ArticleSection>
         </ArticleBody>

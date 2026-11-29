@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { HeroRoute, type RouteStop } from "./HeroRoute";
 
 // The door (2026-11-28, Charlie): every button that opens the note form says
-// "Start a conversation"; the second action asks a question (the Ask panel,
+// "Tell us about your project"; the second action asks a question (the Ask panel,
 // with its starter questions). `defined` is the plain line that says
 // what the studio is, set as the lede's first sentence.
 const EMAIL = "hello@madronaproduct.com";
@@ -26,7 +26,7 @@ export function Hero({ kicker, headline, defined, lede, stops, routeLabel, seeHr
         <h1>{headline ?? <>Great digital work, <span>with AI built in.</span></>}</h1>
         <p className="v3-lede">{defined && <><strong className="hw-defined">{defined}</strong>{" "}</>}{lede ?? "We design websites and brands, build new products, and put AI to work inside your business: in your inbox, your paperwork, and your customer follow-up, with a person checking what matters."}</p>
         <div className="v3-actions">
-          <Link className="v3-btn v3-btn-primary" to="/connect" onClick={ctaClick("Start a conversation", "/connect", "home-hero")}>Start a conversation</Link>
+          <Link className="v3-btn v3-btn-primary" to="/connect" onClick={ctaClick("Tell us about your project", "/connect", "home-hero")}>Tell us about your project</Link>
           {seeHref
             ? <a className="v3-hero-text-link" href={seeHref} onClick={ctaClick(seeLabel, seeHref, "home-hero")}>{seeLabel} <span aria-hidden="true">→</span></a>
             : <button type="button" className="v3-hero-text-link hw-ask-link" onClick={() => { track("ask_open", { source: "home-hero" }); openAsk(); }}>Ask a question <span aria-hidden="true">→</span></button>}

@@ -78,7 +78,7 @@
         { "type": "li", "text": "Days 4 and 5: Use it on the real work. Read every result, and note what it gets wrong." },
         { "type": "li", "text": "End of the week: keep it, adjust the instructions, or drop it and try the next job." },
         { "type": "p", "text": "When one job works, add the next. When you hit an edge, like two tools that will not talk to each other or a process that almost fits, that is the moment a conversation is worth having." },
-        { "type": "link", "to": "/connect", "text": "Hit an edge? Start a conversation" }
+        { "type": "link", "to": "/connect", "text": "Hit an edge? Tell us about it" }
       ]
     }
   ]

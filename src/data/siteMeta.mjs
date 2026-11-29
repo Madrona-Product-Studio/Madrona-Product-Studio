@@ -55,7 +55,7 @@ export const notFound = {
     { to: "/", label: "Home" },
     { to: "/services", label: "Services" },
     { to: "/ai-opportunities", label: "Find your AI opportunities" },
-    { to: "/connect", label: "Start a conversation" },
+    { to: "/connect", label: "Tell us about your project" },
   ],
 };
 
@@ -212,7 +212,7 @@ export const pages = {
   },
   "/connect": {
     title: "Let's connect · Madrona Product Studio",
-    description: "Start a conversation about your project, or email hello@madronaproduct.com. We reply within two business days, and the first conversation is free.",
+    description: "Tell us about your project, or email hello@madronaproduct.com. We reply within two business days, and the first conversation is free.",
     h1: "Let's connect.",
     body: "Send a note about your project, or email us directly. Every way in starts the same: a free first conversation, and a reply within two business days. Email hello@madronaproduct.com.",
   },

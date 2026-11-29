@@ -60,7 +60,7 @@
         { "type": "li", "text": "Tell it what to do when it does not know. \"Say so instead of guessing\" prevents most confident mistakes." },
         { "type": "p", "text": "When a prompt works every week, it is a sign the job could run with less of you in it. That is the step past a starter pack." },
         { "type": "link", "to": "/thinking/getting-started-with-ai", "text": "New to all of this? Read the plain-language guide for owners" },
-        { "type": "link", "to": "/connect", "text": "Ready to take a job off your plate? Start a conversation" }
+        { "type": "link", "to": "/connect", "text": "Ready to take a job off your plate? Tell us about it" }
       ]
     }
   ]

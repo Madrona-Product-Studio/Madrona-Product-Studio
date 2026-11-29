@@ -507,7 +507,7 @@ export default function WhereToStart() {
         <nav aria-label="Madrona site">
           <Link to="/">madronaproduct.com</Link>
           <Link to="/services">How we help</Link>
-          <Link to="/connect">Start a conversation</Link>
+          <Link to="/connect">Tell us about your project</Link>
         </nav>
       </footer>
     </div>

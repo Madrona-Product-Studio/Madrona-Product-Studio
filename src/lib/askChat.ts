@@ -76,7 +76,7 @@ export function useAskChat(pathname: string) {
       const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, history, page: pathname }) });
       if (!res.ok || !res.body || !(res.headers.get("content-type") ?? "").includes("text/event-stream")) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(typeof body.error === "string" ? body.error : "The assistant isn't available right now. Start a conversation and a person will answer.");
+        throw new Error(typeof body.error === "string" ? body.error : "The assistant isn't available right now. Tell us about your project and a person will answer.");
       }
       const reader = res.body.getReader();
       const decoder = new TextDecoder();

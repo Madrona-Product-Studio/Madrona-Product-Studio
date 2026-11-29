@@ -198,8 +198,9 @@ Every page should be able to route here. Three steps, published on
 
 1. **A free first conversation, by note or email** — reply within two
    business days. Every button and link that opens the note form, nav
-   included, says "Start a conversation" → `/connect` (Charlie, 2026-11-28;
-   it replaced "Get in touch" and "Send us a note"). The second action, where
+   included, says "Tell us about your project" → `/connect` (Charlie,
+   2026-11-28: it replaced "Start a conversation", which read too close to
+   the Ask chat; before that "Get in touch" and "Send us a note"). The second action, where
    there is one, is "Ask a question" (the Ask panel). Under the buttons: "No
    cost to talk. We reply within two business days." with the email beside
    it. (No booking since 2026-10-12.)

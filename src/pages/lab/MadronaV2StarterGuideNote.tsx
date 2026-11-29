@@ -340,7 +340,7 @@ export default function MadronaV2StarterGuideNote() {
             </Prose>
             <div className="m2-th-close-links">
               <Link className="m2-text-link" to="/resources#articles">More articles <span aria-hidden="true">→</span></Link>
-              <Link className="m2-text-link" to="/connect">Start a conversation <span aria-hidden="true">→</span></Link>
+              <Link className="m2-text-link" to="/connect">Tell us about your project <span aria-hidden="true">→</span></Link>
             </div>
           </ArticleSection>
         </ArticleBody>
