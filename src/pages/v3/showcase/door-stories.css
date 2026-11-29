@@ -55,3 +55,7 @@
   .ds-year li{grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:12px 14px}
   .ds-year .ds-msg{grid-column:2}
 }
+
+/* Door 03 as one card: a short strip of the store, then the year. */
+.ds-shot-strip{aspect-ratio:16/6;border-bottom:1px solid var(--v3-soft)}
+.ds-shot-strip img{object-position:50% 18%}

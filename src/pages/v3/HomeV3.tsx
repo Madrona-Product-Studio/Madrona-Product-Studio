@@ -7,7 +7,7 @@ import { Hero } from "./Hero";
 import { AiWindow } from "./showcase/AiWindow";
 import { LoyaltyStory } from "./showcase/DoorStories";
 import { TidewaterStory } from "./showcase/TidewaterStory";
-import { ProductsShowcase } from "./showcase/ProductsShowcase";
+import { IdeaWindow } from "./showcase/IdeaWindow";
 import { AREAS } from "../../data/areas";
 import { studioProfile } from "../../data/studioProfile";
 import { imgProps } from "../../lib/responsiveImage";
@@ -67,9 +67,9 @@ const BRAND_STEPS = [
   "Build the site on it, in weeks",
 ];
 const STORE_STEPS = [
-  "Build the store on a proven platform",
-  "Write the follow-up once, from welcome to win-back",
-  "Watch who comes back, and tune it",
+  "Products photographed and written to sell",
+  "Checkout, shipping, pickup, and tax that work the first time",
+  "The follow-up that turns first orders into regulars",
 ];
 const IDEA_STEPS = [
   "Find out who it is for, and what already exists",
@@ -180,9 +180,9 @@ export default function HomeV3() {
       {/* Door 03 · Ecommerce and customer loyalty (Charlie, 2026-11-28): the
           store, then the lifecycle follow-up that brings people back. */}
       <Spread id="store" n="03" kicker="Ecommerce & loyalty" flip
-        headline="Sell online, and turn first orders into regulars."
-        body="We build the store, then the follow-up that brings people back: a welcome, a review ask, a reminder when they are running low, a membership for the regulars, and a note when someone drifts away. Once it is set up, it runs on its own."
-        makes={STORE_STEPS} makesLabel="How it goes"
+        headline="Anyone can open a store. We build one that brings people back."
+        body="A website builder gets you a storefront in an afternoon. What makes it pay is everything around it: products shown and written to sell, checkout and pickup that just work, and the follow-up that turns a first order into a regular. We set all of it up, then teach you to run it."
+        makes={STORE_STEPS} makesLabel="What a template leaves to you"
         links={<Door cta="Tell us what you sell" more="How a store gets built" topic="Ecommerce & Loyalty" route={store.route} source="home-store" />}
         show={<LoyaltyStory />} />
 
@@ -194,11 +194,7 @@ export default function HomeV3() {
         body="For founders, and anyone with an idea worth building. We work out who it is for and what already exists, build a first version in weeks, and put it in front of real people. Then we learn and keep going."
         makes={IDEA_STEPS} makesLabel="How it goes"
         links={<Door cta="Tell us the idea" more="How an idea gets built" topic="New Products" route="/services/new-products" source="home-idea" />}
-        show={<div className="ai-story">
-          <p className="ai-story-step">What we’re working on</p>
-          <ProductsShowcase />
-          <Link className="v3-practice-link hw-more-projects" to="/apps" onClick={ctaClick("See all our studio projects", "/apps", "home-idea")}>See all our studio projects <span aria-hidden="true">→</span></Link>
-        </div>} />
+        show={<IdeaWindow />} />
     </div>
     {/* The second door, for the unsure (playbook C5): one quiet band before
         the close, not a full section. */}

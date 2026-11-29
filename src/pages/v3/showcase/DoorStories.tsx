@@ -43,7 +43,7 @@ const SWATCHES = [
 ];
 
 function Out({ href, label, source }: { href: string; label: string; source: string }) {
-  return <a className="ds-out" href={href} target="_blank" rel="noreferrer" onClick={outboundClick(href, source)}>{label} <span aria-hidden="true">↗</span><span className="npr-sr"> (opens in a new tab)</span></a>;
+  return <a className="ds-out" href={href} target="_blank" rel="noreferrer" onClick={outboundClick(href, source)}>{label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>;
 }
 
 export function BrandStory() {
@@ -89,23 +89,16 @@ const YEAR: Touch[] = [
 ];
 
 export function LoyaltyStory() {
-  return <div className="ai-story">
-    <p className="ai-story-step">First, the store</p>
-    <article className="v3-artifact ds-card ds-shot">
-      <span className="ds-shot-frame"><img {...imgProps(storefrontImage, WIDE_SIZES)} alt="The Berry Good storefront: a u-pick berry farm in the Nooksack Valley, a pint of raspberries, and today’s picking by berry" loading="lazy" decoding="async" /></span>
-      <div className="ds-foot"><span>Berry Good Berry Farm · Example build</span><Out href={BERRY_URL} label="Visit the store" source="home-store-site" /></div>
-    </article>
-    <p className="ai-story-step">Then, what brings them back</p>
-    <article className="v3-artifact ds-card" aria-label="One customer's year: the messages that bring them back">
-      <div className="ds-head"><strong>One customer’s year</strong><span>Written once, sent on its own</span></div>
-      <ol className="ds-year">
-        {YEAR.map(t => <li key={t.tactic}>
-          <span className="ds-when">{t.when}</span>
-          <span className="ds-tactic"><b>{t.tactic}</b><small>{t.channel}</small></span>
-          <span className="ds-msg">{t.message}</span>
-        </li>)}
-      </ol>
-      <div className="ds-foot"><span>Illustrative example</span></div>
-    </article>
-  </div>;
+  return <article className="v3-artifact ds-card ds-one" aria-label="An example store, then one customer's year of follow-up that brings them back">
+    <span className="ds-shot-frame ds-shot-strip"><img {...imgProps(storefrontImage, WIDE_SIZES)} alt="The Berry Good storefront: a u-pick berry farm in the Nooksack Valley, a pint of raspberries, and today’s picking by berry" loading="lazy" decoding="async" /></span>
+    <div className="ds-head"><strong>The store is the start. This is what brings them back.</strong><span>One customer’s year</span></div>
+    <ol className="ds-year">
+      {YEAR.map(t => <li key={t.tactic}>
+        <span className="ds-when">{t.when}</span>
+        <span className="ds-tactic"><b>{t.tactic}</b><small>{t.channel}</small></span>
+        <span className="ds-msg">{t.message}</span>
+      </li>)}
+    </ol>
+    <div className="ds-foot"><span>Berry Good Berry Farm · Example build · the year is illustrative</span><Out href={BERRY_URL} label="Visit the store" source="home-store-site" /></div>
+  </article>;
 }
