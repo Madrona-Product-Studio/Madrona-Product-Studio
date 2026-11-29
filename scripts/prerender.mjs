@@ -21,6 +21,10 @@ const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
 // extracted from the article components. Baked into the static SEO block below so
 // crawlers see the complete essay on the first pass, not just a teaser. Keep in
 // sync with the React article components when their copy changes.
+// Each page's real text, captured by scripts/build-seo-text.mjs (2026-11-28).
+const seoTextPath = path.resolve('src/data/seoText.json');
+const seoText = fs.existsSync(seoTextPath) ? JSON.parse(fs.readFileSync(seoTextPath, 'utf-8')).pages : {};
+const PROVIDER = { '@type': 'ProfessionalService', name: 'Madrona Product Studio', url: SITE_ORIGIN, areaServed: ['Bellingham WA', 'Whatcom County', 'Pacific Northwest', 'United States'] };
 const articleContent = JSON.parse(
   fs.readFileSync(path.resolve('scripts/thinking-content.json'), 'utf-8')
 );
@@ -144,12 +148,45 @@ function generateHtml(route, meta, { seoHtml, noindex = false } = {}) {
     html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n  </head>`);
   }
 
-  // FAQ structured data, where a page carries a Q&A section.
-  if (meta.faq) {
+  // A service page names its service (2026-11-28).
+  if (route && route.startsWith('/services/')) {
+    const serviceLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: meta.title.split(' · ')[0],
+      serviceType: meta.title.split(' · ')[0].split(' for ')[0],
+      description: meta.description,
+      url,
+      provider: PROVIDER,
+      areaServed: PROVIDER.areaServed,
+    };
+    html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(serviceLd)}</script>\n  </head>`);
+  }
+
+  // The person behind the studio, on the pages about him (2026-11-28).
+  if (route === '/about' || route === '/charlie') {
+    const personLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Charlie Koch',
+      jobTitle: 'Principal, Madrona Product Studio',
+      description: 'Former product leader at Microsoft, REI, and Healthline. Leads every Madrona Product Studio project and builds and runs his own apps and products.',
+      url: `${SITE_ORIGIN}${route}`,
+      worksFor: { '@type': 'Organization', name: 'Madrona Product Studio', url: SITE_ORIGIN },
+      homeLocation: { '@type': 'Place', name: 'Bellingham, Washington' },
+      knowsAbout: ['Product leadership', 'AI automation for small businesses', 'Mobile products', 'Membership and loyalty', 'Ecommerce', 'Branding and web design'],
+    };
+    html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(personLd)}</script>\n  </head>`);
+  }
+
+  // FAQ structured data, where a page carries a Q&A section: siteMeta's, or the
+  // one the page shows (captured into seoText.json).
+  const pageFaq = meta.faq || (route && seoText[route]?.faq);
+  if (pageFaq) {
     const faqLd = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: meta.faq.map((f) => ({
+      mainEntity: pageFaq.map((f) => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -163,6 +200,8 @@ function generateHtml(route, meta, { seoHtml, noindex = false } = {}) {
   const innerSeo = seoHtml
     ?? (route && articleContent[route]
       ? renderSections(articleContent[route])
+      : !meta.sections && route && seoText[route]?.blocks?.length
+      ? seoText[route].blocks.map((b) => `<${b.t}>${escapeHtml(b.x)}</${b.t}>`).join('\n      ')
       : `<h1>${escapeHtml(meta.h1)}</h1>\n      <p>${escapeHtml(meta.body)}</p>` +
         (meta.sections ? meta.sections.map((x) => `\n      <h2>${escapeHtml(x.h2)}</h2>\n      <p>${escapeHtml(x.p)}${x.to ? ` <a href="${x.to}">Read more</a>` : ''}</p>`).join('') : ''));
   const seoBlock = `

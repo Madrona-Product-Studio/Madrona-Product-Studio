@@ -349,3 +349,21 @@ bold-stroke frond on the charcoal disc (regular weight washes out below
 The topo/contour motif (the hero's "chart of the bay" and the static
 field on OG cards) is the sanctioned madrona-adjacent visual element —
 sensibility over depiction, as always.
+
+## Findability: search and AI assistants (2026-11-28)
+
+- Crawlers and AI assistants that do not run JavaScript read each page's
+  `<noscript>` text. It comes from `src/data/seoText.json` (captured by
+  `scripts/build-seo-text.mjs` from the rendered pages), from article content,
+  or from a page's curated `sections` in `siteMeta.mjs` (the home page). After
+  changing a page's copy, re-run the capture with the dev server up:
+  `PLAYWRIGHT_PATH=~/.claude-tools/screenshot/node_modules/playwright/index.mjs node scripts/build-seo-text.mjs http://localhost:5185`
+- Structured data: LocalBusiness on every page (`index.html`), Service on each
+  `/services/*` page, Person on `/about` and `/charlie`, FAQPage wherever a page
+  shows a FAQ, Article on articles (all in `scripts/prerender.mjs`).
+- `llms.txt` and `sitemap.xml` are generated at build from the same routes.
+- After a production deploy, `node scripts/indexnow.mjs` tells Bing (and so
+  ChatGPT search) what changed.
+- Titles: about 60 characters, the searchable name first ("AI automation for
+  small businesses · Madrona Product Studio").
+
