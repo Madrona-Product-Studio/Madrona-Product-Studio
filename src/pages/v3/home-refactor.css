@@ -340,3 +340,10 @@ html[data-theme="night"] .ais-hero,html[data-theme="dusk"] .ais-hero,html[data-t
 .v3 .hw-people-intro{margin:18px 0 0;max-width:40ch;font-size:17px;line-height:1.55;color:var(--v3-ink70)}
 .v3 .hw-people-role{display:inline-block;margin-left:8px;font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--v3-bark-dark);vertical-align:2px}
 .v3 .hw-people .hw-people-more{margin-top:-8px}
+
+/* Replay under an animated window */
+.v3 .hw-replayable{display:grid;gap:10px}
+.v3 .hw-replay{justify-self:end;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--v3-line);border-radius:999px;background:transparent;color:var(--v3-ink70);font:600 12px/1 Inter,sans-serif;letter-spacing:.02em;cursor:pointer}
+.v3 .hw-replay:hover{color:var(--v3-ink);border-color:var(--v3-bark)}
+.v3 .hw-replay:focus-visible{outline:2px solid var(--v3-bark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.v3 .hw-replay{display:none}}
