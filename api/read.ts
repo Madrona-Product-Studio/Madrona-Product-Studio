@@ -18,31 +18,17 @@ import { computeOpportunityReport, isComplete, summarizeAnswers, chipShort } fro
 import { decodeAnswers, encodeAnswers } from "../src/pages/v3/readLink.js";
 import { renderReadText, SITE_ORIGIN } from "../src/pages/v3/readText.js";
 import { report } from "./_lib/report.js";
+import { clientIp, isJsonRequest, json, overDailyCap, rateLimited, rejectForeignOrigin } from "./_lib/guard.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TO = process.env.CONTACT_TO || "hello@madronaproduct.com";
 const FROM = process.env.CONTACT_FROM || "Madrona Product Studio <hello@madronaproduct.com>";
+// Per-IP: three reads in ten minutes, two per address per day, and a
+// per-instance daily ceiling on emails to typed-in addresses.
+const RATE_LIMIT = 3;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_MAX = 5;
-
-const hits = new Map<string, number[]>();
-
-function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
-}
-
-function clientIp(request: Request): string {
-  return request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
-}
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter(t => now - t < RATE_WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > RATE_MAX;
-}
+const PER_ADDRESS_MS = 24 * 60 * 60 * 1000;
+const DAILY_CAP = 100;
 
 async function send(apiKey: string, message: Record<string, unknown>): Promise<boolean> {
   const res = await fetch("https://api.resend.com/emails", {
@@ -58,6 +44,10 @@ async function send(apiKey: string, message: Record<string, unknown>): Promise<b
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const foreign = rejectForeignOrigin(request);
+  if (foreign) return foreign;
+  if (!isJsonRequest(request)) return json({ error: "Invalid request." }, 415);
+
   let data: Record<string, unknown>;
   try {
     data = await request.json();
@@ -80,8 +70,11 @@ export async function POST(request: Request): Promise<Response> {
     return json({ error: "That read couldn't be rebuilt. Try the Copy link button instead." }, 400);
   }
 
-  if (rateLimited(clientIp(request))) {
+  if (rateLimited(`read:${clientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS) || rateLimited(`read-to:${email.toLowerCase()}`, 2, PER_ADDRESS_MS)) {
     return json({ error: "That's a few in a row. Try again in a little while." }, 429);
+  }
+  if (overDailyCap(DAILY_CAP, "read")) {
+    return json({ error: "Email is resting for today. Use Copy link to keep this read." }, 429);
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -90,15 +83,24 @@ export async function POST(request: Request): Promise<Response> {
     return json({ error: "Email isn't set up yet. Use Copy link to keep this read." }, 500);
   }
 
+  // The visitor's copy goes to a typed-in address, so it carries no
+  // visitor-written text: the free-text answer is dropped from the read and
+  // from its link (same reason as the contact confirmation). The studio's
+  // copy below keeps it.
+  const { otherText: _otherText, ...structured } = answers;
+  void _otherText;
+  const visitorReport = computeOpportunityReport(structured);
+  const visitorPermalink = `${SITE_ORIGIN}/ai-opportunities?r=${encodeAnswers(structured)}`;
   const report = computeOpportunityReport(answers);
   const permalink = `${SITE_ORIGIN}/ai-opportunities?r=${encodeAnswers(answers)}`;
   const today = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const visitorText = renderReadText(visitorReport, { permalink: visitorPermalink, today });
   const text = renderReadText(report, { permalink, today });
 
   const toVisitor = await send(apiKey, {
     to: [email],
-    subject: `Your read: ${report.title}`,
-    text: `Here is the read you asked for, once, and nothing else.\n\n${text}`,
+    subject: `Your read: ${visitorReport.title}`,
+    text: `Here is the read you asked for, once, and nothing else.\n\n${visitorText}`,
   });
   if (!toVisitor) {
     return json({ error: "Something went wrong sending it. Use Copy link to keep this read." }, 502);

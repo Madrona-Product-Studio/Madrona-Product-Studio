@@ -24,11 +24,11 @@
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { claudeClient, MODEL } from "./_lib/claude.js";
-import { clientIp, isJsonRequest, json, overDailyCap, rateLimited } from "./_lib/guard.js";
+import { clientIp, isJsonRequest, json, overDailyCap, rateLimited, rejectForeignOrigin } from "./_lib/guard.js";
 import { report } from "./_lib/report.js";
 
 const INPUT_MAX = 4000;
-const RATE_LIMIT = 8;
+const RATE_LIMIT = 6;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const DAILY_CAP = 200;
 const TIMEOUT_MS = 20_000;
@@ -87,6 +87,8 @@ const TOOLS = {
 type ToolId = keyof typeof TOOLS;
 
 export async function POST(request: Request): Promise<Response> {
+  const foreign = rejectForeignOrigin(request);
+  if (foreign) return foreign;
   if (!isJsonRequest(request)) return json({ error: "Invalid request." }, 415);
 
   const ip = clientIp(request);
@@ -110,7 +112,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const client = claudeClient();
   if (!client) return json({ error: UNAVAILABLE, unavailable: true }, 503);
-  if (overDailyCap(DAILY_CAP)) return json({ error: "The demo has had a busy day. Try again tomorrow, or run the scripted version beside it." }, 503);
+  if (overDailyCap(DAILY_CAP, "agent-demo")) return json({ error: "The demo has had a busy day. Try again tomorrow, or run the scripted version beside it." }, 503);
 
   const def = TOOLS[tool];
   try {

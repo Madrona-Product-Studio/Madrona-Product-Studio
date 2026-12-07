@@ -29,7 +29,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { claudeClient } from "./_lib/claude.js";
-import { clientIp, isJsonRequest, json, overDailyCap, rateLimited } from "./_lib/guard.js";
+import { clientIp, isJsonRequest, json, overDailyCap, rateLimited, rejectForeignOrigin } from "./_lib/guard.js";
 import { AREAS } from "../src/data/areas.js";
 import { AI_PATH, BRAND_PATH, COMMERCE_PATH, PRODUCT_PATH, type PathStep } from "../src/data/offer.js";
 import askIndex from "../src/data/askIndex.json" with { type: "json" };
@@ -38,7 +38,7 @@ const MODEL = process.env.ASK_MODEL || "claude-opus-5-5";
 const QUESTION_MAX = 1000;
 const HISTORY_TURNS = 8;
 const HISTORY_CHARS = 3000;
-const RATE_LIMIT = 12;
+const RATE_LIMIT = 10;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const DAILY_CAP = 400;
 const MAX_TOKENS = 3000;
@@ -136,6 +136,8 @@ function readHistory(value: unknown): Turn[] {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const foreign = rejectForeignOrigin(request);
+  if (foreign) return foreign;
   if (!isJsonRequest(request)) return json({ error: "Invalid request." }, 415);
 
   let data: Record<string, unknown>;
@@ -155,7 +157,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!client) return json({ error: UNAVAILABLE }, 503);
 
   if (rateLimited(`ask:${clientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) return json({ error: "That is a lot of questions in a short time. Give it a few minutes, or send us a note." }, 429);
-  if (overDailyCap(DAILY_CAP)) return json({ error: "The assistant has had a busy day and is resting. Send us a note and a person will answer." }, 429);
+  if (overDailyCap(DAILY_CAP, "ask")) return json({ error: "The assistant has had a busy day and is resting. Send us a note and a person will answer." }, 429);
 
   const messages: Turn[] = [
     ...readHistory(data.history),

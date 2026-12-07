@@ -2,7 +2,8 @@
  * Contact form handler — Vercel Serverless Function.
  *
  * Receives a JSON POST from /connect and emails it via Resend, then sends the
- * visitor a short confirmation. Required env vars (Vercel project, all
+ * visitor a short, fixed-wording confirmation that carries none of their text
+ * (api/_lib/confirmation.ts). Required env vars (Vercel project, all
  * environments):
  *   RESEND_API_KEY     — from resend.com (the sending domain must be verified)
  *   CONTACT_TO         — where inquiries land (default: hello@madronaproduct.com)
@@ -15,8 +16,9 @@
  *                        urgency, a first question) is appended to Charlie's
  *                        copy. Never sent to the visitor. No key, no line.
  *
- * Guards (see api/_lib/guard.ts): JSON content type, a honeypot field, a
- * minimum time-on-page token, and a small per-IP window. The durable rate
+ * Guards (see api/_lib/guard.ts): exact Origin allow-list, JSON content type,
+ * a honeypot field, a minimum time-on-page token, a small per-IP window, one
+ * confirmation per address per day, and a daily cap on confirmations. The durable rate
  * limit is a Vercel WAF rule on /api/(.*) in the dashboard.
  *
  * Local testing requires `vercel dev` (functions don't run under `vite`).
@@ -25,7 +27,8 @@ import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { claudeClient, MODEL } from "./_lib/claude.js";
 import { report } from "./_lib/report.js";
-import { clientIp, isEmail, isJsonRequest, json, overDailyCap, rateLimited, str, strList } from "./_lib/guard.js";
+import { buildConfirmationText, CONFIRMATION_SUBJECT } from "./_lib/confirmation.js";
+import { clientIp, isEmail, isJsonRequest, json, overDailyCap, rateLimited, rejectForeignOrigin, str, strList } from "./_lib/guard.js";
 
 const TO = process.env.CONTACT_TO || "hello@madronaproduct.com";
 const FROM = process.env.CONTACT_FROM || "Madrona Product Studio <hello@madronaproduct.com>";
@@ -38,9 +41,14 @@ const NOTIFY_FROM = process.env.CONTACT_NOTIFY_FROM || "Madrona website <form@ma
 // A submission must have sat on the page at least this long. Real people take
 // longer than three seconds to type a name and an email.
 const MIN_TIME_ON_PAGE_MS = 3000;
-// Per-IP: five sends in ten minutes is generous for a human.
-const RATE_LIMIT = 5;
+// Per-IP: three sends in ten minutes is generous for a human.
+const RATE_LIMIT = 3;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
+// Confirmations go to a typed-in address, so bound them: one per address per
+// day, and a per-instance daily ceiling. Over either, the studio still gets
+// the inquiry; only the visitor's copy is skipped.
+const CONFIRM_PER_ADDRESS_MS = 24 * 60 * 60 * 1000;
+const CONFIRM_DAILY_CAP = 100;
 // Triage calls per warm instance per day (spend guard; resets per instance).
 const TRIAGE_DAILY_CAP = 300;
 
@@ -55,7 +63,7 @@ const TriageSchema = z.object({
 async function triageLine(fields: { name: string; organization: string; topics: string[]; message: string; from: string; read: string; now: string }): Promise<string | null> {
   const client = claudeClient();
   if (!client) return null;
-  if (overDailyCap(TRIAGE_DAILY_CAP)) return null;
+  if (overDailyCap(TRIAGE_DAILY_CAP, "contact-triage")) return null;
   try {
     const response = await client.messages.parse(
       {
@@ -98,6 +106,8 @@ async function sendEmail(apiKey: string, payload: Record<string, unknown>): Prom
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const foreign = rejectForeignOrigin(request);
+  if (foreign) return foreign;
   if (!isJsonRequest(request)) return json({ error: "Invalid request." }, 415);
 
   const ip = clientIp(request);
@@ -197,30 +207,21 @@ export async function POST(request: Request): Promise<Response> {
     return json({ error: "Something went wrong sending your message." }, 502);
   }
 
-  // The visitor's confirmation: short, plain, their own words echoed back,
-  // replies land in the studio inbox. Never the triage line.
-  const confirmation = [
-    `Hi ${name.split(" ")[0]},`,
-    "",
-    "Got it. We reply within two business days.",
-    "",
-    "What you sent:",
-    message,
-    "",
-    "If anything changes in the meantime, just reply to this email.",
-    "",
-    "Madrona Product Studio",
-    "PNW, USA",
-    "hello@madronaproduct.com",
-  ].join("\n");
-  const confirm = await sendEmail(apiKey, {
-    from: FROM,
-    to: [email],
-    reply_to: TO,
-    subject: "Got it. We reply within two business days.",
-    text: confirmation,
-  }).catch(() => null);
-  if (!confirm || !confirm.ok) console.error("confirmation email failed", confirm?.status);
+  // The visitor's confirmation: fixed wording only, no name, no message, no
+  // field of theirs, so the form cannot carry a stranger's text to any inbox.
+  // Replies land in the studio inbox. Never the triage line.
+  const sendConfirmation =
+    !rateLimited(`confirm:${email.toLowerCase()}`, 1, CONFIRM_PER_ADDRESS_MS) && !overDailyCap(CONFIRM_DAILY_CAP, "contact-confirm");
+  const confirm = sendConfirmation
+    ? await sendEmail(apiKey, {
+        from: FROM,
+        to: [email],
+        reply_to: TO,
+        subject: CONFIRMATION_SUBJECT,
+        text: buildConfirmationText(),
+      }).catch(() => null)
+    : null;
+  if (sendConfirmation && (!confirm || !confirm.ok)) console.error("confirmation email failed", confirm?.status);
 
   return json({ ok: true });
 }
