@@ -55,16 +55,28 @@ export const notFound = {
     { to: "/", label: "Home" },
     { to: "/services", label: "Services" },
     { to: "/ai-opportunities", label: "Find your AI opportunities" },
-    { to: "/connect", label: "Get in touch" },
+    { to: "/connect", label: "Tell us about your project" },
   ],
 };
 
 export const pages = {
   "/": {
-    title: "Madrona Product Studio · PNW, USA",
-    description: "Madrona is a full-service digital studio in the Pacific Northwest. Great websites, practical AI tools, and new products, designed and built by a small senior team, with examples of each.",
-    h1: "Great digital work, with AI built in.",
-    body: "A Pacific Northwest studio. We design websites and brands, build new products, and put AI to work inside your business, with a person checking what matters. Great websites, practical AI tools, and new products, designed and built by a small senior team that brings in specialists as the work needs them. Most of the work on this page we built for ourselves first, and each example is labeled for what it is: our own products, example builds, working demos, or an illustrative example. We can build it for you. AI and operations: field notes into draft reports, bookkeeping and month-end agents, customer inbox triage, operations dashboards. Brand and website: brand systems, storefronts and online ordering, local guides with live maps. Growth and retention: follow-up, reminders, reviews, and guides grounded in your own content, for customers, members, donors, and volunteers. New products: Helm, Lila Trips, and the San Juan Boating Guide. Every engagement starts with a free first conversation, here in the PNW and beyond.",
+    // Search-led (2026-11-28): the four door names people search for, the
+    // place, and what a stranger needs to know in one line.
+    title: "Madrona Product Studio · AI, websites, stores and apps · PNW",
+    description: "A small senior studio in the PNW. We design and build websites and brands, online stores that bring customers back, new products, and AI tools for small teams.",
+    h1: "So much is possible now with AI. Let’s get your best work moving.",
+    body: "We design and build websites, online stores, new products, and AI tools. For small teams with more to do than people to do it. Based in the beautiful PNW, working with teams across the PNW and beyond. No cost to talk; a person replies within two business days.",
+    // The page's argument as plain text, for crawlers and AI assistants that
+    // read the HTML without running it (rendered by scripts/prerender.mjs).
+    sections: [
+      { h2: "Always a small, senior team", p: "Charlie Koch leads every project as principal: a former product leader at Microsoft, REI, and Healthline who now builds and runs his own apps and products. Trusted senior specialists join when the work needs them: designers, researchers, data and analytics, engineers, marketers, content and brand. We work with owner-run businesses, nonprofits (at reduced rates), and founders." },
+      { h2: "AI & automation: make the team you have get more done", p: "We look at your week with you and pick the few jobs AI should take on, set them up on the tools you already use, and show your team how to run them. A person still approves anything that matters. Example: a landscaping crew whose unpaid-invoice reminders draft themselves from the job log, in the owner's words, for the owner to approve.", to: "/services/ai-operations" },
+      { h2: "Branding & web design: a brand that is yours, and a website built on it", p: "We start with who you are and who you are for, try a few directions, and pick one together: the mark, colors, type, and voice. Then we build the site on it, in weeks. Example: a floating cedar sauna's mark, kit, and booking site.", to: "/services/brand-website" },
+      { h2: "Ecommerce & loyalty: a store that brings people back", p: "A website builder gets you a storefront. What makes it pay is everything around it: products shown and written to sell, checkout and pickup that work the first time, and the follow-up that turns a first order into a regular: welcome, review, reorder, membership, and win-back messages. Example: a u-pick berry farm's store and one customer's year.", to: "/services/ecommerce-loyalty" },
+      { h2: "App & product development: get an idea into people's hands", p: "For founders and anyone with an idea worth building. We find out who it is for and what already exists, build a first version in weeks, put it in front of real people, and improve it from what they do. We build and run our own products too: Lila Trips, Helm, and the San Juan Boating Guide.", to: "/services/new-products" },
+      { h2: "How it starts", p: "Tell us about your project. A person replies within two business days with a clear first move. A written quote is free and yours to keep. Then, only if it makes sense, a scoped first project with its win named up front. Or ask a question first at Ask Madrona.", to: "/connect" },
+    ],
   },
   "/ai-opportunities": {
     title: "AI Opportunity Assessment · a free 2-minute read · Madrona Product Studio",
@@ -75,33 +87,33 @@ export const pages = {
   },
   "/services": {
     title: "Services · Madrona Product Studio",
-    description: "We help you figure out what to build, then build it. Four areas, one senior team: AI and operations, brand and website, ecommerce and loyalty, and new products, from a small senior team in the Pacific Northwest.",
+    description: "We help you figure out what to build, then build it. Four areas, one senior team: AI and automation, branding and web design, ecommerce and loyalty, and app and product development, from a small senior team in the Pacific Northwest.",
     h1: "Four areas. One senior team.",
-    body: "Four areas, one senior team, and every engagement starts with one free conversation. AI & Operations: get hours back every week, with practical AI and tools on your real workflows, with a person checking anything that matters. Brand & Website: brands and websites, designed and built to a high bar. Ecommerce & Loyalty: online stores that make buying easy, and the memberships, rewards, and follow-up that turn first orders into regulars. New Products: from prototype to launched product. How an engagement runs: a free first conversation by note or email, a free written quote with scope and price (for AI work, an optional paid assessment maps your week first), then a small first project with its win named up front, paid only if it makes sense.",
+    body: "Four areas, one senior team, and every engagement starts with one free conversation. AI & automation: get hours back every week, with practical AI and tools on your real workflows, with a person checking anything that matters. Branding & web design: brands and websites, designed and built to a high bar. Ecommerce & loyalty: online stores that make buying easy, and the memberships, rewards, and follow-up that turn first orders into regulars. App & product development: from prototype to launched product. How an engagement runs: a free first conversation by note or email, a free written quote with scope and price (for AI work, an optional paid assessment maps your week first), then a small first project with its win named up front, paid only if it makes sense.",
   },
   "/services/ai-operations": {
-    title: "AI & Operations: assessment, AI setup, and a command center · Madrona Product Studio",
+    title: "AI automation for small businesses · Madrona Product Studio",
     description: "Get your week back. An operations assessment ($300, credited toward setup), an AI setup on the tools you already use with your first jobs running in two weeks (from $1,500), and a custom command center you own. From a small senior studio in the Pacific Northwest.",
     ogImage: "/og-svc-ai-operations.png",
     h1: "The invoices, inbox, and follow-up, handled. You just approve.",
     body: "We find where your hours go, set AI up on the tools you already use, and leave you with one place to see what ran and what needs you. Step one, the Operations Assessment: a working session on how your week actually runs, a map of where your hours go, the three to five best opportunities ranked by time saved and effort, and a written plan you keep; $300, credited in full toward setup. Step two, the AI Setup Sprint: AI set up on your tools, with your first jobs running in two weeks, from $1,500, connected to your email, calendar, documents, and books, with your team trained and a written playbook. Step three, the Command Center: a dashboard built for your business and handed over, connected to your email and tools, showing what ran and what needs your okay; quoted after setup, and yours to keep. Your data stays on business accounts, and anything that sends money or messages waits for your approval.",
   },
   "/services/ecommerce-loyalty": {
-    title: "Ecommerce & Loyalty: a Shopify store from $2,500, plus rewards that bring customers back · Madrona Product Studio",
+    title: "Ecommerce & loyalty for small businesses · Madrona Product Studio",
     description: "A Shopify store set up in about two weeks from $2,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750. From a small senior studio in the Pacific Northwest.",
     ogImage: "/og-svc-ecommerce-loyalty.png",
     h1: "Sell online, and turn first orders into regulars.",
     body: "We set up your Shopify store in about two weeks, from $2,500, then add the rewards and reminders that bring people back. Step one, a store review: free, in the first call. Step two, your online store from $2,500: a proven theme, your products loaded, payments, shipping or pickup, and tax set up, and taught to run it yourself; rewards and reorder reminders from $750. Step three, growth only if you want it: follow-up, reviews, and rewards tuned month by month from $300 a month. Your Shopify plan is billed by Shopify directly.",
   },
   "/services/brand-website": {
-    title: "Brand & Website: a small business website from $2,000, live in two weeks · Madrona Product Studio",
+    title: "Branding & web design for small businesses · Madrona Product Studio",
     description: "A clear, fast website for your small business, designed and built from $2,000 and live in one to two weeks. You can update it yourself, and nothing is monthly unless you want it. From a small senior studio in the Pacific Northwest.",
     ogImage: "/og-svc-brand-website.png",
     h1: "A website you are proud to send people to, live in two weeks.",
     body: "We design and build a clear, fast site for your business, from $2,000. It says what you do, proves it, and you can update it yourself. Step one, a website review: free, in the first call, with an honest read on your current site and a fixed quote. Step two, a new website from $2,000, live in one to two weeks: a few well-built pages that work on every screen and that search engines can read. Bigger sites, or brand and site together, are quoted in writing. Step three, care only if you want it: from $75 a month, or pay as you go.",
   },
   "/services/new-products": {
-    title: "New Products: validate an idea from $3,000, then build the first release · Madrona Product Studio",
+    title: "App & product development for founders · Madrona Product Studio",
     description: "Turn a good idea into a real product without betting the business on it. A validation sprint from $3,000 tests the idea with real people; then one senior team builds the smallest version worth shipping. From a small senior studio in the Pacific Northwest.",
     ogImage: "/og-svc-new-products.png",
     h1: "Turn a good idea into a real product, without betting the business on it.",
@@ -204,11 +216,17 @@ export const pages = {
     h1: "Open.",
     body: "Tools we build and use every day, shared because that is what being part of the community is. The belief behind them: the machine is the artifact. The flagship is operating-system, the plain-text engine we run our own studio on: you own the mind; the app renders it. The craft catalog covers motion options, animation vocabulary and review, Open Graph images, a Playwright screenshotter for visual QA, investor-ready audits, go-to-market sweeps, and pre-share cleanup. Install once with the Claude Code plugin marketplace: /plugin marketplace add Madrona-Product-Studio/madrona-open.",
   },
+  "/ask": {
+    title: "Ask Madrona: questions about AI, websites, stores and new products · Madrona Product Studio",
+    description: "Ask about your business, your idea, or AI, and get a short, honest answer that points to the guide, working demo or service on this site that goes deeper. Free, nothing stored.",
+    h1: "Ask about your business, your idea, or AI.",
+    body: "Ask Madrona answers questions about AI for small businesses, branding and web design, online stores and customer loyalty, and building a new app or product. Each answer is short and links to the guide, working demo or service on this site that goes deeper. Answers are written by AI and can be wrong; a person answers from the contact page.",
+  },
   "/connect": {
-    title: "Let's connect · Madrona Product Studio",
-    description: "Send us a note about your project, or email hello@madronaproduct.com. We reply within two business days, and the first conversation is free.",
-    h1: "Let's connect.",
-    body: "Send a note about your project, or email us directly. Every way in starts the same: a free first conversation, and a reply within two business days. Email hello@madronaproduct.com.",
+    title: "Tell us about your project · Madrona Product Studio",
+    description: "Tell us about your project, or email hello@madronaproduct.com. We reply within two business days, and the first conversation is free.",
+    h1: "Tell us about your project.",
+    body: "Tell us about your project, or email us directly. Every way in starts the same: a free first conversation, and a reply within two business days. Email hello@madronaproduct.com.",
   },
 
   // Tool demos: one page per agent. Each is its own high-intent landing page

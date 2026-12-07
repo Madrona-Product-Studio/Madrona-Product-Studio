@@ -17,13 +17,19 @@ export function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
-      // Wait a frame for the destination page to render the target element.
-      requestAnimationFrame(() => {
+      // The destination may be a lazy page: keep looking for the target for
+      // up to ~1.5s (Ask links deep into articles, 2026-11-28), then give up
+      // and land at the top.
+      let tries = 0;
+      let raf = 0;
+      const seek = () => {
         const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        else jumpTop();
-      });
-      return;
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        if (++tries > 90) { jumpTop(); return; }
+        raf = requestAnimationFrame(seek);
+      };
+      raf = requestAnimationFrame(seek);
+      return () => cancelAnimationFrame(raf);
     }
     jumpTop();
   }, [pathname, hash]);

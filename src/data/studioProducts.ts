@@ -6,7 +6,7 @@ import lilaArtifact from "../../docs/madrona-v2-build-kit/product-proof/lila/lil
 import sjbgArtifact from "../../docs/madrona-v2-build-kit/site-assets/sjbg-composite.webp?w=640;960;1280&format=webp&as=img";
 import lilaYogaArtifact from "../../docs/madrona-v2-build-kit/site-assets/lila-yoga-tile.webp?w=640;960;1280&format=webp&as=img";
 import ariaArtifact from "../../docs/madrona-v2-build-kit/site-assets/aria-health-tile.webp?w=640;960;1280&format=webp&as=img";
-import helmArtifact from "../../docs/madrona-v2-build-kit/site-assets/helm-tile.webp?w=640;960;1280&format=webp&as=img";
+import helmArtifact from "../../docs/madrona-v2-build-kit/product-proof/helm/tile-today.webp?w=260;400&format=webp&as=img";
 import gardenArtifact from "../../docs/madrona-v2-build-kit/site-assets/garden-hq-tile.webp?w=640;960;1280&format=webp&as=img";
 import plainlyArtifact from "../../docs/madrona-v2-build-kit/site-assets/plainly-tile.webp?w=640;960;1280&format=webp&as=img";
 import iconLilaTrips from "../../docs/madrona-v2-build-kit/site-assets/app-icons/lila-trips.svg";
@@ -114,7 +114,7 @@ export const studioProducts: StudioProduct[] = [
     stage: "beta",
     logoSrc: iconHelm,
     shortDescription: "A personal command center for life and work, built on versioned markdown.",
-    artifact: { src: helmArtifact, alt: "Helm shown on a tablet and phone, a personal command center in markdown", type: "screenshot" },
+    artifact: { src: helmArtifact, alt: "Helm’s Today screen in the public demo account: Life and Work, and the day’s list", type: "screenshot" },
     builtFor: "Makers who work alongside AI agents and live in text.",
     helpsThem: "Keep work, projects, and priorities in one place people and agents can both read.",
     rightNow: "Building agent-native features and a clearer daily operating view.",

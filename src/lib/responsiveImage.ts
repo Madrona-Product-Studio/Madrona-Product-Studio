@@ -30,8 +30,9 @@ export const SIZES = {
   half: "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) 720px, 576px",
   // The door page hero figure (min(520px, 92%) of its column).
   doorHero: "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) 720px, 520px",
-  // The Berry Good window (max-width 560px, full width under 900px).
-  berry: "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) 720px, 560px",
+  // The Berry Good window (full width under 900px; measured 655px wide at
+  // 1440 on 2026-11-25, where the old 560px slot stretched a 640px file).
+  berry: "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) 720px, 660px",
   // /apps product row artifact column.
   appTile: "(max-width: 560px) calc(100vw - 44px), (max-width: 1050px) 48vw, 345px",
   // About: the network-diagram portrait, the photo pair, the place figure.

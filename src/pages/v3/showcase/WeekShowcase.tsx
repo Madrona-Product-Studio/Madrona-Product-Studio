@@ -18,7 +18,7 @@ import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { WindowBar } from "../ReadCard";
 import "./week.css";
 
-type Job = { day: string; title: string; detail: string; working: string; done: string; needsYou?: boolean };
+export type Job = { day: string; title: string; detail: string; working: string; done: string; needsYou?: boolean };
 
 // An example week for a small service business. No counts, no time claims:
 // the story is which work runs on its own and which waits for a person.
@@ -33,7 +33,7 @@ function Check() {
   return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8.4 7 10.8l4.6-5.3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-export function WeekShowcase() {
+export function WeekShowcase({ jobs = WEEK }: { jobs?: Job[] } = {}) {
   const ref = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -48,8 +48,8 @@ export function WeekShowcase() {
     return () => io.disconnect();
   }, []);
 
-  const handled = WEEK.filter(j => !j.needsYou).length;
-  const waiting = WEEK.length - handled;
+  const handled = jobs.filter(j => !j.needsYou).length;
+  const waiting = jobs.length - handled;
 
   return <article ref={ref} className="v3-artifact hw-panel" aria-label="An example week: routine jobs handled, one waiting for a person">
     <WindowBar path="ops / this week" note="Illustrative example" />
@@ -61,7 +61,7 @@ export function WeekShowcase() {
       </span>
     </div>
     <ol className="hw-list">
-      {WEEK.map((job, i) => <li key={job.title} className={job.needsYou ? "hw-row is-you" : "hw-row"} style={{ "--i": i } as CSSProperties}>
+      {jobs.map((job, i) => <li key={job.title} className={job.needsYou ? "hw-row is-you" : "hw-row"} style={{ "--i": i } as CSSProperties}>
         <i className="hw-rule" aria-hidden="true" />
         <span className="hw-day">{job.day}</span>
         <span className="hw-mark" aria-hidden="true">
@@ -77,7 +77,7 @@ export function WeekShowcase() {
       </li>)}
     </ol>
     <footer className="hw-foot">
-      <span className="hw-bar" aria-hidden="true">{WEEK.map((job, i) => <i key={job.title} className={job.needsYou ? "is-you" : ""} style={{ "--i": i } as CSSProperties} />)}</span>
+      <span className="hw-bar" aria-hidden="true">{jobs.map((job, i) => <i key={job.title} className={job.needsYou ? "is-you" : ""} style={{ "--i": i } as CSSProperties} />)}</span>
       <p><span>Runs on its own</span><span className="is-you">You decide what matters</span></p>
     </footer>
   </article>;

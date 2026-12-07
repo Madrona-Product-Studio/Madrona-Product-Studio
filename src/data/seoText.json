@@ -1,0 +1,2757 @@
+{
+ "generated": "2026-11-29",
+ "pages": {
+  "/ai-opportunities": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "AI opportunity assessment · Beta · Check all that apply"
+    },
+    {
+     "t": "h1",
+     "x": "Where does your week actually go?"
+    },
+    {
+     "t": "p",
+     "x": "Tap everything that eats real time. We only ask about what you flag, then hand you a read you keep either way."
+    },
+    {
+     "t": "p",
+     "x": "A few minutes. No email required."
+    }
+   ]
+  },
+  "/services": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Services"
+    },
+    {
+     "t": "h1",
+     "x": "Four areas. One senior team."
+    },
+    {
+     "t": "p",
+     "x": "Pick the one that sounds like what you need. Every engagement starts the same way: one free conversation."
+    },
+    {
+     "t": "li",
+     "x": "01AI & automationThe invoices, inbox, and follow-up, handled.Practical AI and tools built on your real workflows, with a person checking anything that matters."
+    },
+    {
+     "t": "li",
+     "x": "02Branding & web designA website you’re proud to send people to.Brands and websites, designed and built to a high bar."
+    },
+    {
+     "t": "li",
+     "x": "03Ecommerce & loyaltySell online, and turn first orders into regulars.Online stores that make buying easy, and the memberships, rewards, and follow-up that turn first orders into regulars."
+    },
+    {
+     "t": "li",
+     "x": "04App & product developmentTurn a good idea into a real product.From prototype to launched product. We build and run our own, so we know what launching takes."
+    },
+    {
+     "t": "p",
+     "x": "Not sure which fits? Take the free two-minute assessment (beta)"
+    },
+    {
+     "t": "p",
+     "x": "How we work"
+    },
+    {
+     "t": "h2",
+     "x": "We figure out what to build. Then we build it."
+    },
+    {
+     "t": "h3",
+     "x": "A clear read on where to start"
+    },
+    {
+     "t": "h3",
+     "x": "Scope and price, yours to keep"
+    },
+    {
+     "t": "h3",
+     "x": "The smallest useful build, live"
+    }
+   ]
+  },
+  "/services/ai-operations": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "AI & automation"
+    },
+    {
+     "t": "h1",
+     "x": "The invoices, inbox, and follow-up, handled. You just approve."
+    },
+    {
+     "t": "p",
+     "x": "We set AI up on the tools you already use, in about two weeks. It does the routine work; anything that matters waits for you."
+    },
+    {
+     "t": "li",
+     "x": "Free to ask"
+    },
+    {
+     "t": "li",
+     "x": "Fixed price, in writing"
+    },
+    {
+     "t": "li",
+     "x": "Yours to keep, no lock-in"
+    },
+    {
+     "t": "li",
+     "x": "Google Workspace"
+    },
+    {
+     "t": "li",
+     "x": "Microsoft 365"
+    },
+    {
+     "t": "li",
+     "x": "Gmail"
+    },
+    {
+     "t": "li",
+     "x": "QuickBooks"
+    },
+    {
+     "t": "li",
+     "x": "Square"
+    },
+    {
+     "t": "li",
+     "x": "Gusto"
+    },
+    {
+     "t": "p",
+     "x": "What changes for you"
+    },
+    {
+     "t": "h2",
+     "x": "Your week, before and after."
+    },
+    {
+     "t": "p",
+     "x": "The command center, up close"
+    },
+    {
+     "t": "h2",
+     "x": "One screen for the whole business."
+    },
+    {
+     "t": "p",
+     "x": "Here is a command center for Berry Good Berry Farm, and below it the job board and estimate for Spring Line Rigging & Canvas. Yours is built around your own work and tools, and it is yours to keep."
+    },
+    {
+     "t": "p",
+     "x": "A second example"
+    },
+    {
+     "t": "h3",
+     "x": "Spring Line Rigging & Canvas"
+    },
+    {
+     "t": "p",
+     "x": "A rigging and canvas shop on the Bellingham waterfront. The site, the job board, the estimate, and the customer texts are built out in full, so you can click through them."
+    },
+    {
+     "t": "p",
+     "x": "The paperwork around every job, from one job list: the board shows what is in the shop, the customer gets a text with a status link, and the written estimate builds itself."
+    },
+    {
+     "t": "li",
+     "x": "Visit the shop’s site ↗︎ (opens in a new tab)"
+    },
+    {
+     "t": "li",
+     "x": "See the working files ↗︎ (opens in a new tab)"
+    },
+    {
+     "t": "p",
+     "x": "How it works"
+    },
+    {
+     "t": "h2",
+     "x": "Start small. Go further only when it pays off."
+    },
+    {
+     "t": "h3",
+     "x": "Operations Assessment"
+    },
+    {
+     "t": "li",
+     "x": "A map of where your hours go"
+    },
+    {
+     "t": "li",
+     "x": "The three to five best opportunities, ranked by time saved and effort"
+    },
+    {
+     "t": "li",
+     "x": "A written plan"
+    },
+    {
+     "t": "h3",
+     "x": "AI Setup Sprint"
+    },
+    {
+     "t": "li",
+     "x": "Connected to what you use"
+    },
+    {
+     "t": "li",
+     "x": "Your top jobs, end to end"
+    },
+    {
+     "t": "li",
+     "x": "Your team can run it"
+    },
+    {
+     "t": "h3",
+     "x": "Command Center"
+    },
+    {
+     "t": "li",
+     "x": "A dashboard built for your business, connected to your email and tools"
+    },
+    {
+     "t": "li",
+     "x": "Everything that ran on its own, and everything that needs your okay"
+    },
+    {
+     "t": "li",
+     "x": "You own the code and the accounts, with hosting billed to you directly"
+    },
+    {
+     "t": "p",
+     "x": "Fair questions"
+    },
+    {
+     "t": "h2",
+     "x": "What owners ask first."
+    },
+    {
+     "t": "h3",
+     "x": "Is my data safe?"
+    },
+    {
+     "t": "p",
+     "x": "We set the AI up on business accounts, review the data settings with you, and connect it only to what the job needs. Anything that sends money or a message to a customer waits for your okay."
+    },
+    {
+     "t": "h3",
+     "x": "Do I need to be technical?"
+    },
+    {
+     "t": "p",
+     "x": "No. If you can use email and a spreadsheet, you can run this. We set it up, teach your team, and leave a short written playbook."
+    },
+    {
+     "t": "h3",
+     "x": "Which AI do you use?"
+    },
+    {
+     "t": "p",
+     "x": "We set it up on Claude by default, or on the AI already built into the tools you use."
+    },
+    {
+     "t": "h3",
+     "x": "What if it doesn't work for us?"
+    },
+    {
+     "t": "p",
+     "x": "The assessment tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
+    },
+    {
+     "t": "h3",
+     "x": "Is the first conversation really free?"
+    },
+    {
+     "t": "p",
+     "x": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too."
+    },
+    {
+     "t": "p",
+     "x": "New to AI? Read the owner’s guide, copy the prompt pack, or try the tool demos."
+    },
+    {
+     "t": "h2",
+     "x": "Get the busywork off your plate."
+    },
+    {
+     "t": "p",
+     "x": "Tell us what eats your week. We reply within two business days with where AI would help most, and where it would not."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Is my data safe?",
+     "a": "We set the AI up on business accounts, review the data settings with you, and connect it only to what the job needs. Anything that sends money or a message to a customer waits for your okay."
+    },
+    {
+     "q": "Do I need to be technical?",
+     "a": "No. If you can use email and a spreadsheet, you can run this. We set it up, teach your team, and leave a short written playbook."
+    },
+    {
+     "q": "Which AI do you use?",
+     "a": "We set it up on Claude by default, or on the AI already built into the tools you use."
+    },
+    {
+     "q": "What if it doesn't work for us?",
+     "a": "The assessment tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
+    },
+    {
+     "q": "Is the first conversation really free?",
+     "a": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too."
+    }
+   ]
+  },
+  "/services/ecommerce-loyalty": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Ecommerce & loyalty"
+    },
+    {
+     "t": "h1",
+     "x": "Sell online, and turn first orders into regulars."
+    },
+    {
+     "t": "p",
+     "x": "We set up your Shopify store in about two weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to."
+    },
+    {
+     "t": "li",
+     "x": "Free to ask"
+    },
+    {
+     "t": "li",
+     "x": "Fixed price, in writing"
+    },
+    {
+     "t": "li",
+     "x": "Yours to keep, no lock-in"
+    },
+    {
+     "t": "li",
+     "x": "Shopify"
+    },
+    {
+     "t": "li",
+     "x": "PayPal"
+    },
+    {
+     "t": "li",
+     "x": "Stripe"
+    },
+    {
+     "t": "li",
+     "x": "QuickBooks"
+    },
+    {
+     "t": "li",
+     "x": "Google Shopping"
+    },
+    {
+     "t": "li",
+     "x": "Gmail"
+    },
+    {
+     "t": "p",
+     "x": "What changes for you"
+    },
+    {
+     "t": "h2",
+     "x": "How you sell, before and after."
+    },
+    {
+     "t": "p",
+     "x": "A store, start to finish"
+    },
+    {
+     "t": "h2",
+     "x": "From the storefront to the second order."
+    },
+    {
+     "t": "p",
+     "x": "Berry Good Berry Farm: what makes the store page sell, and the rewards that bring regulars back. Below it, Spring Line Rigging & Canvas, for a shop that sells work rather than products."
+    },
+    {
+     "t": "p",
+     "x": "A second example"
+    },
+    {
+     "t": "h3",
+     "x": "Spring Line Rigging & Canvas"
+    },
+    {
+     "t": "p",
+     "x": "A rigging and canvas shop on the Bellingham waterfront. The site, the job board, the estimate, and the customer texts are built out in full, so you can click through them."
+    },
+    {
+     "t": "p",
+     "x": "Coming back, for a shop that sells work rather than products: the Spring List brings boats back every season, and the Shop Note keeps the shop in mind between jobs."
+    },
+    {
+     "t": "li",
+     "x": "Visit the shop’s site ↗︎ (opens in a new tab)"
+    },
+    {
+     "t": "li",
+     "x": "See the working files ↗︎ (opens in a new tab)"
+    },
+    {
+     "t": "p",
+     "x": "How it works"
+    },
+    {
+     "t": "h2",
+     "x": "Close to doing it yourself, without the weekends."
+    },
+    {
+     "t": "h3",
+     "x": "Store review"
+    },
+    {
+     "t": "li",
+     "x": "A look at how you sell now"
+    },
+    {
+     "t": "li",
+     "x": "What to set up first for the most sales"
+    },
+    {
+     "t": "li",
+     "x": "A fixed quote for the build"
+    },
+    {
+     "t": "h3",
+     "x": "Your online store"
+    },
+    {
+     "t": "li",
+     "x": "A store on a proven theme, with your products loaded"
+    },
+    {
+     "t": "li",
+     "x": "Payments, shipping or pickup, and tax set up"
+    },
+    {
+     "t": "li",
+     "x": "Taught to run it yourself"
+    },
+    {
+     "t": "h3",
+     "x": "Growth, only if you want it"
+    },
+    {
+     "t": "li",
+     "x": "Win-back and review requests running and improving"
+    },
+    {
+     "t": "li",
+     "x": "A short monthly read on what sold and what to try"
+    },
+    {
+     "t": "li",
+     "x": "Cancel any time"
+    },
+    {
+     "t": "p",
+     "x": "Fair questions"
+    },
+    {
+     "t": "h2",
+     "x": "What owners ask first."
+    },
+    {
+     "t": "h3",
+     "x": "Why Shopify?"
+    },
+    {
+     "t": "p",
+     "x": "It is reliable, easy to run yourself, and has the payments, shipping, and apps a small store needs. If you are on another platform that works for you, we can work with that instead."
+    },
+    {
+     "t": "h3",
+     "x": "What does “from $2,500” include?"
+    },
+    {
+     "t": "p",
+     "x": "A store on a proven theme, your products loaded (you supply photos and descriptions, or we help), payments, shipping or pickup, and tax set up, and an hour teaching you to run it. A large catalog or moving an existing store is quoted in writing."
+    },
+    {
+     "t": "h3",
+     "x": "What will I pay Shopify?"
+    },
+    {
+     "t": "p",
+     "x": "Your Shopify plan is billed by Shopify directly, starting around $39 a month, plus card fees. We will point you to the plan that fits."
+    },
+    {
+     "t": "h3",
+     "x": "What do rewards cost to run?"
+    },
+    {
+     "t": "p",
+     "x": "Setup is from $750. The rewards app is billed by its maker, and many have a free tier for smaller stores."
+    },
+    {
+     "t": "h3",
+     "x": "Do I need the monthly growth plan?"
+    },
+    {
+     "t": "p",
+     "x": "No. It is there if you want the follow-up and reviews tuned for you. Most stores start without it."
+    },
+    {
+     "t": "h2",
+     "x": "Let’s get your store selling."
+    },
+    {
+     "t": "p",
+     "x": "Tell us how you sell today. We reply within two business days with what a store would take."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Why Shopify?",
+     "a": "It is reliable, easy to run yourself, and has the payments, shipping, and apps a small store needs. If you are on another platform that works for you, we can work with that instead."
+    },
+    {
+     "q": "What does “from $2,500” include?",
+     "a": "A store on a proven theme, your products loaded (you supply photos and descriptions, or we help), payments, shipping or pickup, and tax set up, and an hour teaching you to run it. A large catalog or moving an existing store is quoted in writing."
+    },
+    {
+     "q": "What will I pay Shopify?",
+     "a": "Your Shopify plan is billed by Shopify directly, starting around $39 a month, plus card fees. We will point you to the plan that fits."
+    },
+    {
+     "q": "What do rewards cost to run?",
+     "a": "Setup is from $750. The rewards app is billed by its maker, and many have a free tier for smaller stores."
+    },
+    {
+     "q": "Do I need the monthly growth plan?",
+     "a": "No. It is there if you want the follow-up and reviews tuned for you. Most stores start without it."
+    }
+   ]
+  },
+  "/services/brand-website": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Branding & web design"
+    },
+    {
+     "t": "h1",
+     "x": "A website you’re proud to send people to, live in two weeks."
+    },
+    {
+     "t": "p",
+     "x": "We design and build a clear, fast site that says what you do and proves it, and you can update it yourself. Nothing is monthly unless you want it."
+    },
+    {
+     "t": "li",
+     "x": "Free to ask"
+    },
+    {
+     "t": "li",
+     "x": "Fixed price, in writing"
+    },
+    {
+     "t": "li",
+     "x": "Yours to keep, no lock-in"
+    },
+    {
+     "t": "li",
+     "x": "Shopify"
+    },
+    {
+     "t": "li",
+     "x": "Squarespace"
+    },
+    {
+     "t": "li",
+     "x": "Webflow"
+    },
+    {
+     "t": "li",
+     "x": "Google Business Profile"
+    },
+    {
+     "t": "li",
+     "x": "Square"
+    },
+    {
+     "t": "p",
+     "x": "What changes for you"
+    },
+    {
+     "t": "h2",
+     "x": "Your website, before and after."
+    },
+    {
+     "t": "p",
+     "x": "Sites we build"
+    },
+    {
+     "t": "h2",
+     "x": "Built around what you sell."
+    },
+    {
+     "t": "h3",
+     "x": "A store that keeps itself current."
+    },
+    {
+     "t": "p",
+     "x": "For farms, food, and makers selling things people can hold."
+    },
+    {
+     "t": "li",
+     "x": "Stock and prices you update in a minute"
+    },
+    {
+     "t": "li",
+     "x": "Order ahead, pickup, or shipping"
+    },
+    {
+     "t": "li",
+     "x": "Checkout that works on a phone"
+    },
+    {
+     "t": "p",
+     "x": "Berry Good Berry FarmExample build"
+    },
+    {
+     "t": "p",
+     "x": "The businesses shown are made up, so you can see how each kind of site works. Every site comes with the brand behind it: the name, colors, type, and the words."
+    },
+    {
+     "t": "p",
+     "x": "How it works"
+    },
+    {
+     "t": "h2",
+     "x": "A fixed price, and no monthly fee unless you want one."
+    },
+    {
+     "t": "h3",
+     "x": "Website review"
+    },
+    {
+     "t": "li",
+     "x": "An honest read on your current site"
+    },
+    {
+     "t": "li",
+     "x": "What to keep, what to change, and what it would take"
+    },
+    {
+     "t": "li",
+     "x": "A fixed quote if a new site makes sense"
+    },
+    {
+     "t": "h3",
+     "x": "A new website"
+    },
+    {
+     "t": "li",
+     "x": "A few well-built pages that say what you do and prove it"
+    },
+    {
+     "t": "li",
+     "x": "Works on every screen, built so search engines can read it"
+    },
+    {
+     "t": "li",
+     "x": "A site you can update yourself"
+    },
+    {
+     "t": "h3",
+     "x": "Care, only if you want it"
+    },
+    {
+     "t": "li",
+     "x": "Changes handled for you, so the site stays current"
+    },
+    {
+     "t": "li",
+     "x": "No contract"
+    },
+    {
+     "t": "li",
+     "x": "Skip it entirely if you'd rather run it yourself"
+    },
+    {
+     "t": "p",
+     "x": "Fair questions"
+    },
+    {
+     "t": "h2",
+     "x": "What owners ask first."
+    },
+    {
+     "t": "h3",
+     "x": "What does “from $2,000” include?"
+    },
+    {
+     "t": "p",
+     "x": "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts."
+    },
+    {
+     "t": "h3",
+     "x": "Can I update it myself?"
+    },
+    {
+     "t": "p",
+     "x": "Yes. We build on a platform you can edit, show you how, and leave a short guide. Care is there if you would rather hand changes off."
+    },
+    {
+     "t": "h3",
+     "x": "Do I have to pay monthly?"
+    },
+    {
+     "t": "p",
+     "x": "No. Your hosting or platform plan is paid directly to the provider. Our care plan is optional, and you can pay as you go instead."
+    },
+    {
+     "t": "h3",
+     "x": "Do you write the words?"
+    },
+    {
+     "t": "p",
+     "x": "Yes, with you. Most sites need clearer words more than new design, so we start there."
+    },
+    {
+     "t": "h3",
+     "x": "What do I need to have ready?"
+    },
+    {
+     "t": "p",
+     "x": "Your logo if you have one, a few photos, and a short note about what you do. We can help with photos and the rest."
+    },
+    {
+     "t": "h2",
+     "x": "Let’s look at your site together."
+    },
+    {
+     "t": "p",
+     "x": "Send us your site. We reply within two business days with what is working, what to fix first, and what it would cost."
+    }
+   ],
+   "faq": [
+    {
+     "q": "What does “from $2,000” include?",
+     "a": "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts."
+    },
+    {
+     "q": "Can I update it myself?",
+     "a": "Yes. We build on a platform you can edit, show you how, and leave a short guide. Care is there if you would rather hand changes off."
+    },
+    {
+     "q": "Do I have to pay monthly?",
+     "a": "No. Your hosting or platform plan is paid directly to the provider. Our care plan is optional, and you can pay as you go instead."
+    },
+    {
+     "q": "Do you write the words?",
+     "a": "Yes, with you. Most sites need clearer words more than new design, so we start there."
+    },
+    {
+     "q": "What do I need to have ready?",
+     "a": "Your logo if you have one, a few photos, and a short note about what you do. We can help with photos and the rest."
+    }
+   ]
+  },
+  "/services/new-products": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "App & product development"
+    },
+    {
+     "t": "h1",
+     "x": "Turn a good idea into a real product, without betting the business on it."
+    },
+    {
+     "t": "p",
+     "x": "We test the idea with real people first, then build the smallest version worth shipping. One senior team, from the first sketch to launch."
+    },
+    {
+     "t": "li",
+     "x": "Free to ask"
+    },
+    {
+     "t": "li",
+     "x": "Fixed price, in writing"
+    },
+    {
+     "t": "li",
+     "x": "Yours to keep, no lock-in"
+    },
+    {
+     "t": "p",
+     "x": "What changes for you"
+    },
+    {
+     "t": "h2",
+     "x": "Building something new, before and after."
+    },
+    {
+     "t": "p",
+     "x": "Products we build"
+    },
+    {
+     "t": "h2",
+     "x": "Built around the people who use them."
+    },
+    {
+     "t": "h3",
+     "x": "Care that feels like care."
+    },
+    {
+     "t": "p",
+     "x": "For the tender moments: a change in your health, a first therapy session, a new practice."
+    },
+    {
+     "t": "li",
+     "x": "Plain, kind words on hard subjects"
+    },
+    {
+     "t": "li",
+     "x": "Grounded in evidence or the source, and it shows its work"
+    },
+    {
+     "t": "li",
+     "x": "Private by default, and clear about what it is not"
+    },
+    {
+     "t": "p",
+     "x": "Lila YogaBeta"
+    },
+    {
+     "t": "p",
+     "x": "Every product here is ours, built by the studio. Each one shows its real stage, from live to still in development."
+    },
+    {
+     "t": "p",
+     "x": "How it works"
+    },
+    {
+     "t": "h2",
+     "x": "Prove it before you pay to build it."
+    },
+    {
+     "t": "h3",
+     "x": "Validation sprint"
+    },
+    {
+     "t": "li",
+     "x": "A clickable prototype of the core idea"
+    },
+    {
+     "t": "li",
+     "x": "Sessions with the people it is for"
+    },
+    {
+     "t": "li",
+     "x": "A written go, change, or stop, with what the first version should be"
+    },
+    {
+     "t": "h3",
+     "x": "Prototype to first release"
+    },
+    {
+     "t": "li",
+     "x": "Design and engineering from one senior team"
+    },
+    {
+     "t": "li",
+     "x": "AI features where they genuinely help"
+    },
+    {
+     "t": "li",
+     "x": "Launched, with the measures that matter set up from day one"
+    },
+    {
+     "t": "h3",
+     "x": "Product partner"
+    },
+    {
+     "t": "li",
+     "x": "What to build next, decided from real usage"
+    },
+    {
+     "t": "li",
+     "x": "Ongoing design and engineering as needed"
+    },
+    {
+     "t": "li",
+     "x": "Month to month"
+    },
+    {
+     "t": "p",
+     "x": "Fair questions"
+    },
+    {
+     "t": "h2",
+     "x": "What owners ask first."
+    },
+    {
+     "t": "h3",
+     "x": "What is a validation sprint?"
+    },
+    {
+     "t": "p",
+     "x": "A few weeks to make the idea concrete and put it in front of the people it is for: a clickable prototype, real sessions, and a written go, change, or stop. It is the cheapest way to find out before you spend more."
+    },
+    {
+     "t": "h3",
+     "x": "What does the build cost?"
+    },
+    {
+     "t": "p",
+     "x": "It depends on what validation shows the first version needs, so we quote it in writing after the sprint, before anything starts."
+    },
+    {
+     "t": "h3",
+     "x": "Do I own what you build?"
+    },
+    {
+     "t": "p",
+     "x": "Yes. The code, designs, and accounts are yours."
+    },
+    {
+     "t": "h3",
+     "x": "Can you add AI to it?"
+    },
+    {
+     "t": "p",
+     "x": "Where it genuinely helps the people using it, yes. We build with AI every day, and we will tell you when it is not the right tool."
+    },
+    {
+     "t": "h3",
+     "x": "Will you keep my idea confidential?"
+    },
+    {
+     "t": "p",
+     "x": "Yes. What you share stays between us, and we are glad to sign an NDA."
+    },
+    {
+     "t": "h2",
+     "x": "Tell us the idea."
+    },
+    {
+     "t": "p",
+     "x": "Send us the idea. We reply within two business days with how we would test it, and what that would cost."
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is a validation sprint?",
+     "a": "A few weeks to make the idea concrete and put it in front of the people it is for: a clickable prototype, real sessions, and a written go, change, or stop. It is the cheapest way to find out before you spend more."
+    },
+    {
+     "q": "What does the build cost?",
+     "a": "It depends on what validation shows the first version needs, so we quote it in writing after the sprint, before anything starts."
+    },
+    {
+     "q": "Do I own what you build?",
+     "a": "Yes. The code, designs, and accounts are yours."
+    },
+    {
+     "q": "Can you add AI to it?",
+     "a": "Where it genuinely helps the people using it, yes. We build with AI every day, and we will tell you when it is not the right tool."
+    },
+    {
+     "q": "Will you keep my idea confidential?",
+     "a": "Yes. What you share stays between us, and we are glad to sign an NDA."
+    }
+   ]
+  },
+  "/about": {
+   "blocks": [
+    {
+     "t": "h1",
+     "x": "About"
+    },
+    {
+     "t": "p",
+     "x": "A small, senior studio in the Pacific Northwest."
+    },
+    {
+     "t": "p",
+     "x": "We design websites and brands, build new products, and put AI to work inside your business: in your inbox, your paperwork, and your customer follow-up."
+    },
+    {
+     "t": "p",
+     "x": "Every engagement is led by Charlie Koch, with trusted senior designers, engineers, and researchers brought in as the work needs them."
+    },
+    {
+     "t": "li",
+     "x": "Senior team from the startSenior from the first conversation, with the right specialists brought in as the work needs them."
+    },
+    {
+     "t": "li",
+     "x": "Principal-ledDirect partnership from first conversation to delivery."
+    },
+    {
+     "t": "p",
+     "x": "Why us"
+    },
+    {
+     "t": "h2",
+     "x": "Mobile, then membership, then AI. Now Madrona."
+    },
+    {
+     "t": "p",
+     "x": "Charlie’s career covers both halves of what we offer: the brand, web, and product craft, and now the daily practice of putting AI to work. That is how we can tell you what will actually help."
+    },
+    {
+     "t": "p",
+     "x": "From here"
+    },
+    {
+     "t": "h2",
+     "x": "Neighbors first."
+    },
+    {
+     "t": "p",
+     "x": "Whatcom County is not a market we researched. It is home. Bellingham is where we live, where we work, and where a lot of our own products start."
+    },
+    {
+     "t": "p",
+     "x": "We serve the Pacific Northwest and beyond. Being from here just keeps us close to real people and real problems, which is where product judgment actually comes from."
+    },
+    {
+     "t": "p",
+     "x": "Get started"
+    },
+    {
+     "t": "h2",
+     "x": "Tell us what you’re working on."
+    },
+    {
+     "t": "p",
+     "x": "No cost to talk. Tell us about your project and a person replies within two business days."
+    }
+   ]
+  },
+  "/apps": {
+   "blocks": [
+    {
+     "t": "h1",
+     "x": "Our apps"
+    },
+    {
+     "t": "p",
+     "x": "We build our own products because the best way to understand a new way of working is to practice it."
+    },
+    {
+     "t": "p",
+     "x": "Each product begins with a real customer problem and gives us a place to test ideas, improve our methods, and create something useful in its own right."
+    },
+    {
+     "t": "h3",
+     "x": "Helm"
+    },
+    {
+     "t": "p",
+     "x": "A personal command center for life and work, built on versioned markdown."
+    },
+    {
+     "t": "h3",
+     "x": "Lila Trips"
+    },
+    {
+     "t": "p",
+     "x": "Thoughtful travel planning built around place, pace, and what matters to you."
+    },
+    {
+     "t": "h3",
+     "x": "San Juan Boating Guide"
+    },
+    {
+     "t": "p",
+     "x": "Tide, weather, and anchorage context for boaters exploring the San Juan Islands."
+    },
+    {
+     "t": "h3",
+     "x": "Lila Yoga"
+    },
+    {
+     "t": "p",
+     "x": "A source-grounded introduction to yoga with translations, texts, and guided practice."
+    },
+    {
+     "t": "h3",
+     "x": "Garden HQ"
+    },
+    {
+     "t": "p",
+     "x": "A spatially true map for planning and managing a home food garden."
+    },
+    {
+     "t": "h3",
+     "x": "Plainly"
+    },
+    {
+     "t": "p",
+     "x": "A voice-first intake tool that turns a conversation into a therapy-ready profile."
+    },
+    {
+     "t": "h3",
+     "x": "Aria Health"
+    },
+    {
+     "t": "p",
+     "x": "An AI health companion that guides people through menopause with stage-aware support."
+    }
+   ]
+  },
+  "/resources": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Resources"
+    },
+    {
+     "t": "h1",
+     "x": "Resources."
+    },
+    {
+     "t": "p",
+     "x": "Free help for putting AI to work: a way to start, tools you can try, and the thinking behind them."
+    },
+    {
+     "t": "p",
+     "x": "Start here"
+    },
+    {
+     "t": "h2",
+     "x": "Getting started with AI."
+    },
+    {
+     "t": "p",
+     "x": "Not sure where AI fits in your business? Start with a two-minute read on your own week, then the pieces we point people to first."
+    },
+    {
+     "t": "p",
+     "x": "Beta · free · 2 minutes · no email"
+    },
+    {
+     "t": "h3",
+     "x": "Where does your week actually go?"
+    },
+    {
+     "t": "p",
+     "x": "Flag what eats your time and get a short, honest map of where AI can help, and the first move worth making."
+    },
+    {
+     "t": "p",
+     "x": "GuideSep 2026"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "p",
+     "x": "What AI is actually good at today, three safe first projects, what to avoid, what it costs, and how to spend your first week."
+    },
+    {
+     "t": "p",
+     "x": "ArtifactSep 2026"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "p",
+     "x": "Nine copy-and-paste prompts for answering customers, handling paperwork, and keeping track of the week. Works in ChatGPT, Claude, Gemini, or Copilot."
+    },
+    {
+     "t": "p",
+     "x": "ArtifactAug 2026"
+    },
+    {
+     "t": "h3",
+     "x": "The 12 jobs AI tools already do for small businesses"
+    },
+    {
+     "t": "p",
+     "x": "A living inventory of what out-of-the-box AI handles today, indexed by the problem rather than the product: the close, the invoices, the emails, the ads. Each entry with what it needs from you and where it ends."
+    },
+    {
+     "t": "p",
+     "x": "Try the tools"
+    },
+    {
+     "t": "h2",
+     "x": "Try the AI tools we deploy."
+    },
+    {
+     "t": "p",
+     "x": "Interactive demos on Berry Good Berry Farm. Each one stops for a person wherever money, customers, or judgment are involved."
+    },
+    {
+     "t": "p",
+     "x": "Bookkeeping & finance"
+    },
+    {
+     "t": "p",
+     "x": "Customers & loyalty"
+    },
+    {
+     "t": "p",
+     "x": "Sales & market intelligence"
+    },
+    {
+     "t": "p",
+     "x": "Admin & legal"
+    },
+    {
+     "t": "p",
+     "x": "Go deeper"
+    },
+    {
+     "t": "h2",
+     "x": "How we think about building."
+    },
+    {
+     "t": "p",
+     "x": "Essays, guides, and artifacts from inside the studio. They publish when there’s something worth sharing."
+    },
+    {
+     "t": "p",
+     "x": "EssayAug 2026"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    },
+    {
+     "t": "p",
+     "x": "A working theory of how great software gets built in the AI era, and what that changes about product leadership."
+    },
+    {
+     "t": "p",
+     "x": "EssayAug 2026"
+    },
+    {
+     "t": "h3",
+     "x": "The era of agentic operations"
+    },
+    {
+     "t": "p",
+     "x": "A business can now run on one source of truth and agents on a rhythm, with a person firmly in charge. What changes, and how to start small."
+    },
+    {
+     "t": "p",
+     "x": "GuideAug 2026"
+    },
+    {
+     "t": "h3",
+     "x": "A starter guide to building real software with AI"
+    },
+    {
+     "t": "p",
+     "x": "The piece I wish someone had handed me on day one: the tools, the setup, the working prompts, and the habits that take you from zero to shipping."
+    },
+    {
+     "t": "p",
+     "x": "EssayAug 2026"
+    },
+    {
+     "t": "h3",
+     "x": "Solve the system, not the symptom"
+    },
+    {
+     "t": "p",
+     "x": "The higher-leverage fix is rarely the output in front of you. It is the system that produced it. Why AI made fixing the machine the default, the prompts that help you do it, and how to tell which symptoms are worth it."
+    },
+    {
+     "t": "p",
+     "x": "ArtifactAug 2026"
+    },
+    {
+     "t": "h3",
+     "x": "The engine behind everything we ship"
+    },
+    {
+     "t": "p",
+     "x": "Hard-won product judgment, encoded into a platform every project inherits, held to the same gates, and compounding with every launch."
+    }
+   ]
+  },
+  "/open": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Open source"
+    },
+    {
+     "t": "h1",
+     "x": "Open."
+    },
+    {
+     "t": "p",
+     "x": "Tools we build and use every day, shared because that's what being part of the community is. The belief behind them: the machine is the artifact. When you get good at something, the leverage isn't the one output, it's the reusable system that makes good outputs every time. Here are a few of ours."
+    },
+    {
+     "t": "p",
+     "x": "Install"
+    },
+    {
+     "t": "p",
+     "x": "One line to add the collection, one to install a tool."
+    },
+    {
+     "t": "p",
+     "x": "Everything here is a Claude Code plugin. Add the marketplace once, then install any tool. MIT licensed, provided as-is."
+    },
+    {
+     "t": "p",
+     "x": "/plugin marketplace add Madrona-Product-Studio/madrona-open /plugin install operating-system@madrona-open"
+    },
+    {
+     "t": "p",
+     "x": "The flagship"
+    },
+    {
+     "t": "p",
+     "x": "An open operating system you own."
+    },
+    {
+     "t": "p",
+     "x": "Most productivity tools want you to move your life inside them. This is the opposite. The source of truth is plain text you own; agents keep it current on a rhythm; any surface just renders it. You own the mind; the app renders it."
+    },
+    {
+     "t": "p",
+     "x": "It's the engine we run our own studio on, extracted into a starter you can fork, the ground-level version of the era of agentic operations."
+    },
+    {
+     "t": "h3",
+     "x": "operating-system"
+    },
+    {
+     "t": "p",
+     "x": "A forkable substrate, a decision layer plus a live work file with machine-maintained blocks, and the routines that keep it current: capture, prioritize, daily-brief, weekly-sync."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install operating-system@madrona-open"
+    },
+    {
+     "t": "p",
+     "x": "The craft catalog"
+    },
+    {
+     "t": "p",
+     "x": "How we ship polished product."
+    },
+    {
+     "t": "p",
+     "x": "Motion, design, social images, launch, and the visual-QA primitive underneath them. Install only what you want."
+    },
+    {
+     "t": "h3",
+     "x": "animation-vocabulary"
+    },
+    {
+     "t": "p",
+     "x": "Turns a vague description of a motion effect into its exact term, so you can prompt for it."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install animation-vocabulary@madrona-open"
+    },
+    {
+     "t": "h3",
+     "x": "motion-options"
+    },
+    {
+     "t": "p",
+     "x": "Builds 3–4 genuinely distinct motion directions, reviews them live side by side, ships the winner."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install motion-options@madrona-open"
+    },
+    {
+     "t": "h3",
+     "x": "og-image"
+    },
+    {
+     "t": "p",
+     "x": "Designs and wires great social-share images: one idea, brand color, bold mark."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install og-image@madrona-open"
+    },
+    {
+     "t": "h3",
+     "x": "screenshot"
+    },
+    {
+     "t": "p",
+     "x": "A tiny Playwright screenshotter for visual QA, capped to stay under AI image-size limits."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install screenshot@madrona-open"
+    },
+    {
+     "t": "h3",
+     "x": "investor-ready"
+    },
+    {
+     "t": "p",
+     "x": "Makes an app judgeable by a stranger in 60 seconds: first-run, wow-path, credibility polish."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install investor-ready@madrona-open"
+    },
+    {
+     "t": "h3",
+     "x": "gtm-sweep"
+    },
+    {
+     "t": "p",
+     "x": "Takes an app to market as a measured sweep: positioning, launch, and a read/iterate loop."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install gtm-sweep@madrona-open"
+    },
+    {
+     "t": "h3",
+     "x": "presentable-pass"
+    },
+    {
+     "t": "p",
+     "x": "Pre-share cleanup: footer, stale model names, disclaimers, mobile polish, then a PR."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install presentable-pass@madrona-open"
+    },
+    {
+     "t": "h3",
+     "x": "review-animations"
+    },
+    {
+     "t": "p",
+     "x": "Reviews motion code against a high craft bar and returns a Block/Approve verdict."
+    },
+    {
+     "t": "p",
+     "x": "/plugin install review-animations@madrona-open"
+    },
+    {
+     "t": "p",
+     "x": "Why we publish"
+    },
+    {
+     "t": "p",
+     "x": "Builders who teach."
+    },
+    {
+     "t": "p",
+     "x": "We share what the work teaches us. A craft gets better in the open, and a tool you can read and fork is more honest than one you can only admire. Take these, make them yours."
+    }
+   ]
+  },
+  "/ask": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Ask Madrona Beta"
+    },
+    {
+     "t": "h1",
+     "x": "Ask about your business, your idea, or AI."
+    },
+    {
+     "t": "p",
+     "x": "Short, honest answers, and a pointer to the guide, working demo or service on this site that goes deeper."
+    },
+    {
+     "t": "li",
+     "x": "11 working demos and tools"
+    },
+    {
+     "t": "li",
+     "x": "7 guides"
+    },
+    {
+     "t": "li",
+     "x": "5 services"
+    },
+    {
+     "t": "li",
+     "x": "116 sections it can link to directly"
+    },
+    {
+     "t": "p",
+     "x": "Answers are written by AI and can be wrong. Nothing you type is stored. Talk to a person"
+    },
+    {
+     "t": "p",
+     "x": "AI & automation"
+    },
+    {
+     "t": "p",
+     "x": "Branding & web design"
+    },
+    {
+     "t": "p",
+     "x": "Ecommerce & loyalty"
+    },
+    {
+     "t": "p",
+     "x": "App & product development"
+    },
+    {
+     "t": "p",
+     "x": "The library"
+    },
+    {
+     "t": "h2",
+     "x": "Everything Ask can point you to."
+    },
+    {
+     "t": "p",
+     "x": "Working demos and tools"
+    },
+    {
+     "t": "li",
+     "x": "ToolAI Opportunity AssessmentFlag where your week actually goes and we hand you a short, honest map of where AI can help."
+    },
+    {
+     "t": "li",
+     "x": "ToolMonth-end close agent (QuickBooks)Watch an AI month-end close run: it reconciles QuickBooks against Square and PayPal, flags mismatches for your approval, writes a plain-English P&L, and packages an accountant-r…"
+    },
+    {
+     "t": "li",
+     "x": "ToolInvoice-chasing agent (QuickBooks)An AI agent that watches for overdue invoices and drafts a polite reminder for each in your voice, queued for your approval."
+    },
+    {
+     "t": "li",
+     "x": "ToolIndustry-intelligence agentAn AI agent that reads your industry’s reports, prices, and news overnight, compares them to a base file, and briefs you on what actually changed, each signal with a suggested n…"
+    },
+    {
+     "t": "li",
+     "x": "ToolCustomer-email agentAn AI agent that drafts first answers to routine customer questions in your voice (hours, availability, orders) and holds anything sensitive for you."
+    },
+    {
+     "t": "li",
+     "x": "ToolCash-position agent (QuickBooks)An AI agent that pulls every account into one honest cash number, forecasts the next 30 days, and flags shortfalls before they bite."
+    },
+    {
+     "t": "li",
+     "x": "ToolPayroll-planning agentAn AI agent that settles your cash against what is landing, forecasts whether payroll clears, and ranks which invoices to chase so it does."
+    },
+    {
+     "t": "li",
+     "x": "ToolPost-sale follow-up agentAn AI agent that runs the post-sale follow-up you never get to: thank-yous, check-ins, win-backs for lapsing customers, drafted in your voice and queued for your approval."
+    },
+    {
+     "t": "li",
+     "x": "ToolReview-requests agent (Google)An AI agent that asks the right customers for a review at the right moment in your voice, and drafts your replies."
+    },
+    {
+     "t": "li",
+     "x": "ToolBest-customers agentAn AI agent that works your sales history into a straight answer: who your best customers are, by margin not just spend, then hands you what to do about it."
+    },
+    {
+     "t": "li",
+     "x": "ToolContract-review agentAn AI agent that reads a contract before you sign, flags the terms and risks that matter in plain English, and points you to the one clause worth a lawyer."
+    },
+    {
+     "t": "p",
+     "x": "Guides"
+    },
+    {
+     "t": "li",
+     "x": "GuideGetting started with AIWhere to start with AI in a small business: what AI is good at today, three safe first projects, what to avoid, what it really costs, and a day-by-day plan for your first week."
+    },
+    {
+     "t": "li",
+     "x": "GuideAI prompts for small business ownersNine copy-and-paste AI prompts for small business owners: customer replies, review responses, follow-ups, quotes, email summaries, invoice reminders, weekly numbers, checklists,…"
+    },
+    {
+     "t": "li",
+     "x": "GuideThe era of agentic operationsWhat agentic AI means for a real business: AI agents handle the workflow automation on a rhythm, one source of truth holds the state, and a person stays in charge."
+    },
+    {
+     "t": "li",
+     "x": "GuideA starter guide to building real software with AIHow to start building software with AI, in an afternoon: install Claude Code and Codex, set up GitHub and Vercel, the six copy-paste prompts that make AI coding agents actually…"
+    },
+    {
+     "t": "li",
+     "x": "GuideThe engine behind everything we shipInside an AI-assisted software development process that ships real products: the bootstrap template, one monitoring setup across the whole portfolio, installed design skills, an…"
+    },
+    {
+     "t": "li",
+     "x": "GuideSolve the system, not the symptomWhen something is wrong, the instinct is to fix the thing in front of you."
+    },
+    {
+     "t": "li",
+     "x": "GuideAI Tools for Small BusinessA living inventory of what out-of-the-box AI handles for a small business today: month-end close, invoice chasing, customer email, marketing assets, ads, reviews."
+    },
+    {
+     "t": "p",
+     "x": "Services"
+    },
+    {
+     "t": "li",
+     "x": "ServiceServicesWe help you figure out what to build, then build it."
+    },
+    {
+     "t": "li",
+     "x": "ServiceAI & automation for small businessesGet your week back."
+    },
+    {
+     "t": "li",
+     "x": "ServiceEcommerce & loyaltyA Shopify store set up in about two weeks from $2,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750."
+    },
+    {
+     "t": "li",
+     "x": "ServiceBranding & web designA clear, fast website for your small business, designed and built from $2,000 and live in one to two weeks."
+    },
+    {
+     "t": "li",
+     "x": "ServiceApp & product developmentTurn a good idea into a real product without betting the business on it."
+    },
+    {
+     "t": "p",
+     "x": "About the studio"
+    },
+    {
+     "t": "li",
+     "x": "PageThe Madrona Product ThesisAI is not eliminating Product, Design, or Engineering."
+    },
+    {
+     "t": "li",
+     "x": "PageAboutBuilding changed what Charlie Koch believes product leadership is for."
+    },
+    {
+     "t": "li",
+     "x": "PageAppsApps Madrona builds to solve real customer problems, create useful software, and practice better ways of building."
+    },
+    {
+     "t": "li",
+     "x": "PageResourcesTools and articles from Madrona Product Studio: interactive demos of the AI agents we deploy on real business workflows, and essays, guides, and artifacts on building software i…"
+    },
+    {
+     "t": "li",
+     "x": "PageOpen: our tools, free to useOpen-source Claude Code plugins from Madrona Product Studio: a forkable plain-text operating system kept current by agents, plus the craft catalog we ship polished product with:…"
+    },
+    {
+     "t": "li",
+     "x": "PageAsk Madrona: questions about AI, websites, stores and new productsAsk about your business, your idea, or AI, and get a short, honest answer that points to the guide, working demo or service on this site that goes deeper."
+    }
+   ]
+  },
+  "/connect": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Contact"
+    },
+    {
+     "t": "h1",
+     "x": "Tell us about your project."
+    },
+    {
+     "t": "p",
+     "x": "An important problem, an early idea, or something already in motion. A sentence or two is plenty."
+    },
+    {
+     "t": "p",
+     "x": "Rather email? hello@madronaproduct.com"
+    }
+   ]
+  },
+  "/tools/month-end-close": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. Nothing connects to a real ledger. It’s the shape of the real thing, on made-up numbers."
+    },
+    {
+     "t": "p",
+     "x": "The kind of command surface it reports into: the Helm demo ↗︎"
+    },
+    {
+     "t": "h2",
+     "x": "Four beats, one of them yours."
+    },
+    {
+     "t": "p",
+     "x": "No black box. The agent runs the same four steps every close, and it hands control back at the one that matters."
+    },
+    {
+     "t": "p",
+     "x": "Connect"
+    },
+    {
+     "t": "p",
+     "x": "Pulls August from QuickBooks, Square, and PayPal."
+    },
+    {
+     "t": "p",
+     "x": "Reconcile"
+    },
+    {
+     "t": "p",
+     "x": "Matches every transaction against the settlements."
+    },
+    {
+     "t": "p",
+     "x": "You approve"
+    },
+    {
+     "t": "p",
+     "x": "Stops on anything unmatched. Nothing moves without your call."
+    },
+    {
+     "t": "p",
+     "x": "Write & package"
+    },
+    {
+     "t": "p",
+     "x": "Writes the P&L and builds the accountant-ready close."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "A clean demo hides the parts that decide whether this actually works on your operation. Two of them are worth saying plainly."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "Books that are roughly current, and QuickBooks connected once. The agent reconciles what’s there. If three months are uncategorized, the first run hands you a cleanup list, not a close, which is genuinely useful to know."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "The mismatches it flags still need your call, and a messy chart of accounts confuses every tool in this category. This shortens the close. It doesn’t replace the person who owns the numbers."
+    },
+    {
+     "t": "h2",
+     "x": "Deploy it on your books."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
+    },
+    {
+     "t": "p",
+     "x": "When it’s a fit, we install it on your real systems, encode your accounts and thresholds, set the approval gates, and teach you to run it. It’s yours to keep, no lock-in. We build it and leave you capable."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/invoice-chasing": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. The invoices and customers are made up; the workflow is the real one."
+    },
+    {
+     "t": "p",
+     "x": "The kind of command surface it reports into: the Helm demo ↗︎"
+    },
+    {
+     "t": "h2",
+     "x": "It drafts. You decide."
+    },
+    {
+     "t": "p",
+     "x": "The agent does the watching and the writing, the parts that never get done because they’re nobody’s job. The one thing it won’t do is hit send."
+    },
+    {
+     "t": "p",
+     "x": "Watch"
+    },
+    {
+     "t": "p",
+     "x": "Scans receivables for anything overdue."
+    },
+    {
+     "t": "p",
+     "x": "Draft"
+    },
+    {
+     "t": "p",
+     "x": "Writes a reminder for each, in your voice."
+    },
+    {
+     "t": "p",
+     "x": "You approve"
+    },
+    {
+     "t": "p",
+     "x": "Nothing sends until you okay it. You decide who gets grace."
+    },
+    {
+     "t": "p",
+     "x": "Send & track"
+    },
+    {
+     "t": "p",
+     "x": "Queues the approved ones and follows up."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "This is close to the fastest payback on the shelf, but two things decide whether it works for you."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "Invoices actually issued from the system, so there’s something to chase, and a few lines about your voice so the reminders sound like you and not a collections agency."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "The good customer who’s late is a relationship decision, not a workflow. The agent drafts and queues; who gets a nudge and who gets grace stays yours."
+    },
+    {
+     "t": "h2",
+     "x": "Deploy it on your receivables."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your books, and where it wouldn’t."
+    },
+    {
+     "t": "p",
+     "x": "When it’s a fit, we wire it to your invoicing, teach it your voice and your grace rules, set the approval gate, and hand it to you. Yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/industry-brief": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. The sources and signals are made up; the sweep-and-brief pattern is the real one."
+    },
+    {
+     "t": "p",
+     "x": "The kind of command surface it reports into: the Helm demo ↗︎"
+    },
+    {
+     "t": "h2",
+     "x": "Reads the night, briefs the morning."
+    },
+    {
+     "t": "p",
+     "x": "The value isn’t more information: it’s less. The agent reads far more than you could and hands back only what changed against what you already know."
+    },
+    {
+     "t": "p",
+     "x": "Read"
+    },
+    {
+     "t": "p",
+     "x": "Reads your industry’s sources overnight."
+    },
+    {
+     "t": "p",
+     "x": "Compare"
+    },
+    {
+     "t": "p",
+     "x": "Weighs each against your base file."
+    },
+    {
+     "t": "p",
+     "x": "What changed"
+    },
+    {
+     "t": "p",
+     "x": "Surfaces only what actually moved."
+    },
+    {
+     "t": "p",
+     "x": "You route"
+    },
+    {
+     "t": "p",
+     "x": "You pick what’s worth acting on."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "The magic is in the base file. Two things decide whether the brief is signal or noise."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "A base file worth comparing against: the players, the pressures, the calendar, the questions that matter in your trade. We write the first one with you; it’s what turns a feed into a brief."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "It surfaces what moved and suggests a move; it doesn’t make the call. Whether a competitor’s opening or a price swing is worth acting on is judgment, and that stays yours."
+    },
+    {
+     "t": "h2",
+     "x": "Point it at your industry."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether an industry agent would earn its keep in your trade, and what its base file should watch."
+    },
+    {
+     "t": "p",
+     "x": "When it’s a fit, we write the base file with you, wire the sources, set the nightly rhythm, and teach you to run it. Yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/customer-inbox": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. The messages are made up; the draft-and-hold behavior is the real one."
+    },
+    {
+     "t": "p",
+     "x": "The storefront this agent would sit behind: the live Berry Good storefront ↗︎"
+    },
+    {
+     "t": "p",
+     "x": "Live · your text"
+    },
+    {
+     "t": "h2",
+     "x": "Try it on your own text"
+    },
+    {
+     "t": "p",
+     "x": "Paste a message a customer actually sent you. The agent drafts the reply, and tells you if this one needs a person."
+    },
+    {
+     "t": "p",
+     "x": "A demo, not advice. Nothing you paste is stored."
+    },
+    {
+     "t": "h2",
+     "x": "Answers the easy ones. Knows the hard ones."
+    },
+    {
+     "t": "p",
+     "x": "Most customer email is the same six questions. The agent handles those in your voice and, crucially, recognizes the message that isn’t routine and steps back."
+    },
+    {
+     "t": "p",
+     "x": "Read"
+    },
+    {
+     "t": "p",
+     "x": "Reads new customer messages as they arrive."
+    },
+    {
+     "t": "p",
+     "x": "Draft"
+    },
+    {
+     "t": "p",
+     "x": "Answers the routine ones from your FAQ, in your voice."
+    },
+    {
+     "t": "p",
+     "x": "You approve"
+    },
+    {
+     "t": "p",
+     "x": "Every reply waits for you. Sensitive ones it won’t touch."
+    },
+    {
+     "t": "p",
+     "x": "Send"
+    },
+    {
+     "t": "p",
+     "x": "Sends what you approve; logs the rest."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "The drafting is easy. Two things decide whether it’s trustworthy."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "Written answers to draw from: your hours, your policies, your shipping and return rules. If it isn’t written down, the AI guesses, confidently. An afternoon writing your ten most common answers is the highest-leverage hour here."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "The upset customer. The agent drafts the routine ones and holds the rest for you. Draft with AI, but the message that needs a human, you send yourself."
+    },
+    {
+     "t": "h2",
+     "x": "Put it on your inbox."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your inbox, and where it wouldn’t."
+    },
+    {
+     "t": "p",
+     "x": "When it’s a fit, we write your FAQ into it, teach it your voice and what to never touch, set the approval gate, and hand it over. Yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/cash-position": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. The accounts and numbers are made up; the workflow is the real one."
+    },
+    {
+     "t": "p",
+     "x": "The kind of command surface it reports into: the Helm demo ↗︎"
+    },
+    {
+     "t": "h2",
+     "x": "Reads everything. Moves nothing."
+    },
+    {
+     "t": "p",
+     "x": "No black box. The agent runs the same four beats every morning, and it hands control back at the one that’s yours to make."
+    },
+    {
+     "t": "p",
+     "x": "Gather"
+    },
+    {
+     "t": "p",
+     "x": "Pulls balances from every connected account."
+    },
+    {
+     "t": "p",
+     "x": "Project"
+    },
+    {
+     "t": "p",
+     "x": "Forecasts the next 30 days of in and out."
+    },
+    {
+     "t": "p",
+     "x": "You review"
+    },
+    {
+     "t": "p",
+     "x": "Flags shortfalls; you decide what to do."
+    },
+    {
+     "t": "p",
+     "x": "Brief"
+    },
+    {
+     "t": "p",
+     "x": "Puts it on one page each morning."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "A clean demo hides the parts that decide whether this actually works on your operation. Two of them are worth saying plainly."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "Every account connected: bank, cards, processors. The pulse is only as honest as what it can see; if half your money moves through a system it can’t reach, you get a confident number that’s wrong."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "It reads and forecasts; it never moves money. Which invoice to chase, and whether to dip into savings, stays your call."
+    },
+    {
+     "t": "h2",
+     "x": "Put it on your accounts."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your books, and where it wouldn’t."
+    },
+    {
+     "t": "p",
+     "x": "When it’s a fit, we connect your accounts, set the morning rhythm, and teach you to run it. Yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/payroll-planning": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. Nothing connects to a real ledger. It’s the shape of the real thing, on made-up numbers."
+    },
+    {
+     "t": "p",
+     "x": "The kind of command surface it reports into: the Helm demo ↗︎"
+    },
+    {
+     "t": "h2",
+     "x": "Settles the cash, forecasts the run."
+    },
+    {
+     "t": "p",
+     "x": "No black box. The agent runs the same four steps before every payroll, and it hands control back at the one that matters."
+    },
+    {
+     "t": "p",
+     "x": "Settle"
+    },
+    {
+     "t": "p",
+     "x": "Settles cash against PayPal and QuickBooks."
+    },
+    {
+     "t": "p",
+     "x": "Forecast"
+    },
+    {
+     "t": "p",
+     "x": "Projects 30 days to the next run."
+    },
+    {
+     "t": "p",
+     "x": "You approve"
+    },
+    {
+     "t": "p",
+     "x": "Ranks invoices to chase; you pick."
+    },
+    {
+     "t": "p",
+     "x": "Plan"
+    },
+    {
+     "t": "p",
+     "x": "Hands you a clear-payroll plan."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "A clean demo hides the parts that decide whether this actually works on your operation. Two of them are worth saying plainly."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "Your QuickBooks and processor accounts connected, and a payroll date to plan toward."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "This is payroll planning. Running payroll, taxes, benefits, and compliance stay with your payroll provider. The agent just makes sure the cash is ready."
+    },
+    {
+     "t": "h2",
+     "x": "Plan your next run."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
+    },
+    {
+     "t": "p",
+     "x": "When it’s a fit, we connect the accounts, set it to run before each payroll, and teach you to run it. It’s yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/post-sale-followup": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. The customers and messages are made up; the draft-and-hold behavior is the real one."
+    },
+    {
+     "t": "p",
+     "x": "The storefront this agent would sit behind: the live Berry Good storefront ↗︎"
+    },
+    {
+     "t": "h2",
+     "x": "The follow-up you never get to."
+    },
+    {
+     "t": "p",
+     "x": "Every sale is a chance to say thanks, and every quiet regular is a chance to win them back, but nobody has the time, so it never happens. The agent runs the rhythm and holds the moment that needs a person."
+    },
+    {
+     "t": "p",
+     "x": "Watch"
+    },
+    {
+     "t": "p",
+     "x": "Watches for sales, and for regulars going quiet."
+    },
+    {
+     "t": "p",
+     "x": "Draft"
+    },
+    {
+     "t": "p",
+     "x": "Writes the right note for each moment."
+    },
+    {
+     "t": "p",
+     "x": "You approve"
+    },
+    {
+     "t": "p",
+     "x": "Nothing sends until you okay it."
+    },
+    {
+     "t": "p",
+     "x": "Send"
+    },
+    {
+     "t": "p",
+     "x": "Sends and schedules the follow-ups."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "Sending the notes is easy. Two things decide whether it earns its place."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "A follow-up rhythm: who hears from you, how soon after a sale, saying what. An hour deciding that once; then the agent runs it forever."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "The tools execute cadence; they don’t know your regulars. And a service issue wearing a review’s clothes still needs you."
+    },
+    {
+     "t": "h2",
+     "x": "Put it on your customers."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help with your customers, and where it wouldn’t."
+    },
+    {
+     "t": "p",
+     "x": "When it fits, we wire your store and inbox, set the rhythm you decide, teach you how it runs, and hand it over. Yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/review-requests": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. The customers are made up; the ask-and-hold behavior is the real one."
+    },
+    {
+     "t": "p",
+     "x": "The storefront this agent would sit behind: the live Berry Good storefront ↗︎"
+    },
+    {
+     "t": "h2",
+     "x": "Asks the right people. Answers with care."
+    },
+    {
+     "t": "p",
+     "x": "Every happy customer is a review you never asked for. The agent spots the ones worth asking, drafts the ask in your voice, and drafts the replies to the reviews that come back: the warm ones for a tap, the hard one for you."
+    },
+    {
+     "t": "p",
+     "x": "Spot"
+    },
+    {
+     "t": "p",
+     "x": "Finds the customers worth asking."
+    },
+    {
+     "t": "p",
+     "x": "Draft"
+    },
+    {
+     "t": "p",
+     "x": "Writes the ask and reply drafts in your voice."
+    },
+    {
+     "t": "p",
+     "x": "You approve"
+    },
+    {
+     "t": "p",
+     "x": "Every ask and reply waits for you."
+    },
+    {
+     "t": "p",
+     "x": "Send"
+    },
+    {
+     "t": "p",
+     "x": "Sends the asks and posts your replies."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "The drafting is easy. Two things decide whether it’s trustworthy."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "Your Google Business Profile connected, and sales history so it asks the right people at the right time."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "Automate the ask, never the review itself, and the unhappy customer’s reply is always yours to write."
+    },
+    {
+     "t": "h2",
+     "x": "Put it on your reviews."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your reviews, and where it wouldn’t."
+    },
+    {
+     "t": "p",
+     "x": "When it fits, we connect your Business Profile and point of sale, set the ask rules, teach it your voice, and hand it over. Yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/best-customers": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. The orders and findings are made up; the analyze-and-decide pattern is the real one."
+    },
+    {
+     "t": "p",
+     "x": "The kind of command surface it reports into: the Helm demo ↗︎"
+    },
+    {
+     "t": "h2",
+     "x": "Answers the query, poses the question."
+    },
+    {
+     "t": "p",
+     "x": "Ranking your customers is arithmetic; the agent does it in seconds. The value is what it does next: it points you at the few moves the numbers actually justify, and leaves the deciding to you."
+    },
+    {
+     "t": "p",
+     "x": "Pull"
+    },
+    {
+     "t": "p",
+     "x": "Pulls your full sales history."
+    },
+    {
+     "t": "p",
+     "x": "Analyze"
+    },
+    {
+     "t": "p",
+     "x": "Ranks customers by margin, not just spend."
+    },
+    {
+     "t": "p",
+     "x": "You decide"
+    },
+    {
+     "t": "p",
+     "x": "You pick what’s worth acting on."
+    },
+    {
+     "t": "p",
+     "x": "Report"
+    },
+    {
+     "t": "p",
+     "x": "Hands you the answer, and the question."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "The demo runs on made-up orders. Two things decide whether the real answer is worth acting on."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "Your sales history living somewhere it can read: Square, QuickBooks, Shopify, wherever the orders actually are."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "The analysis is instant; the decision isn’t. The answer usually hands you a harder question, and that one’s yours."
+    },
+    {
+     "t": "h2",
+     "x": "Point it at your sales."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether a best-customers agent would earn its keep on your operation, and what it should watch for."
+    },
+    {
+     "t": "p",
+     "x": "When it fits, we connect your sales history, set it to run on demand, teach you to run it, and it’s yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  },
+  "/tools/contract-review": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A scripted run on Berry Good Berry Farm. The contract and flags are made up; the read-and-flag pattern is the real one."
+    },
+    {
+     "t": "p",
+     "x": "The kind of command surface it reports into: the Helm demo ↗︎"
+    },
+    {
+     "t": "p",
+     "x": "Live · your text"
+    },
+    {
+     "t": "h2",
+     "x": "Try it on your own text"
+    },
+    {
+     "t": "p",
+     "x": "Paste a clause or two from a real contract (strip names if you like). The agent gives you the same first read, on your words."
+    },
+    {
+     "t": "p",
+     "x": "A demo, not advice. Nothing you paste is stored."
+    },
+    {
+     "t": "h2",
+     "x": "Reads it all. Flags what matters."
+    },
+    {
+     "t": "p",
+     "x": "The value isn’t a legal opinion: it’s a clear-eyed first read. The agent works through the whole document and hands back the handful of terms that deserve your attention, in plain English."
+    },
+    {
+     "t": "p",
+     "x": "Read"
+    },
+    {
+     "t": "p",
+     "x": "Reads the contract end to end."
+    },
+    {
+     "t": "p",
+     "x": "Flag"
+    },
+    {
+     "t": "p",
+     "x": "Surfaces the terms and risks that matter."
+    },
+    {
+     "t": "p",
+     "x": "You review"
+    },
+    {
+     "t": "p",
+     "x": "You decide what needs a real lawyer."
+    },
+    {
+     "t": "p",
+     "x": "Answer"
+    },
+    {
+     "t": "p",
+     "x": "Answers your questions in plain English."
+    },
+    {
+     "t": "h2",
+     "x": "What the demo skips, and we don't."
+    },
+    {
+     "t": "p",
+     "x": "The read is only as good as what it can see, and it stops well short of legal advice."
+    },
+    {
+     "t": "p",
+     "x": "What it needs from you"
+    },
+    {
+     "t": "p",
+     "x": "The contract as a file it can read, and your questions about it."
+    },
+    {
+     "t": "p",
+     "x": "Where it ends"
+    },
+    {
+     "t": "p",
+     "x": "It flags, it doesn’t decide, and it is not your lawyer. The lease, the partnership, the personal guarantee: the review sharpens your conversation with counsel; it doesn’t replace it."
+    },
+    {
+     "t": "h2",
+     "x": "Put it on your next contract."
+    },
+    {
+     "t": "p",
+     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether a contract agent would earn its keep in your operation, and what it should watch for."
+    },
+    {
+     "t": "p",
+     "x": "When it fits, we set it up on your documents, tune it to the terms you care about, and teach you to run it. Yours to keep, no lock-in."
+    },
+    {
+     "t": "p",
+     "x": "Keep reading"
+    },
+    {
+     "t": "h3",
+     "x": "Getting started with AI: a plain-language guide for owners"
+    },
+    {
+     "t": "h3",
+     "x": "An AI prompt starter pack for small business owners"
+    },
+    {
+     "t": "h3",
+     "x": "The Madrona Product Thesis"
+    }
+   ]
+  }
+ }
+}

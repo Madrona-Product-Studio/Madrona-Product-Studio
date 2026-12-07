@@ -11,7 +11,7 @@ import LandingPage, { type LandingConfig } from "./LandingPage";
 const CONFIG: LandingConfig = {
   slug: "brand-website",
   title: "Brand & Website · Madrona Product Studio",
-  kicker: "Brand & Website",
+  kicker: "Branding & web design",
   headline: <>A website you’re proud to send people to, <span>live in two weeks.</span></>,
   lede: "We design and build a clear, fast site that says what you do and proves it, and you can update it yourself. Nothing is monthly unless you want it.",
   worksWith: ["Shopify", "Squarespace", "Webflow", "Google Business Profile", "Square"],

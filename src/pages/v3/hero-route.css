@@ -8,6 +8,13 @@
    axes, stretched), so its line runs from this waypoint to the next one at
    any stop height. */
 .hw-copy .v3-kicker{margin-bottom:22px}
+/* The door (2026-11-25): what the studio is, as the lede's first sentence,
+   and what a note costs, under the button. */
+.v3 .hw-copy .v3-lede{text-wrap:pretty}
+.v3 .hw-copy .hw-defined{color:var(--v3-ink);font-weight:600}
+.v3 .hw-copy .hw-terms{margin:18px 0 0;color:var(--v3-clay);font-size:13.5px;line-height:1.5}
+.v3 .hw-copy .hw-terms a{color:var(--v3-ink70);text-decoration:underline;text-decoration-color:var(--v3-line);text-underline-offset:4px;white-space:nowrap}
+.v3 .hw-copy .hw-terms a:hover{color:var(--v3-bark-dark);text-decoration-color:currentColor}
 .v3-hero-route-wrap{position:relative;z-index:4}
 /* A paper knockout on the labels, the way a printed chart clears the
    contours around its lettering (a backstop to the chart's own clearing). */
@@ -77,5 +84,17 @@
   .hrt-dot i{inset:3px}
   .v3 .hrt a{padding-left:calc(var(--tw) + var(--d) + 14px)}
   .hrt-lead{width:calc((1 - var(--x)) * var(--tw) + 5px)}
+}
+/* Phones (2026-11-28 cold read): the drawn route depends on the chart
+   animation and could rest with a stop missing. On a phone the four doors are
+   a plain hairline list instead, always complete. */
+@media (max-width:600px){
+  .hrt .hrt-leg,.hrt .hrt-mark,.hrt .hrt-dot,.hrt .hrt-lead{display:none!important}
+  .hrt,.hrt *{animation:none!important;transition:none!important}
+  .hrt .hrt-stop,.hrt .hrt-label,.hrt .hrt-label *{opacity:1!important;transform:none!important;clip-path:none!important;visibility:visible!important}
+  .hrt ol{display:grid!important;gap:0!important;height:auto!important}
+  .hrt .hrt-stop{position:static!important;height:auto!important;margin:0!important;border-top:1px solid var(--v3-line)}
+  .hrt .hrt-stop:last-child{border-bottom:1px solid var(--v3-line)}
+  .v3 .hrt a{display:block;padding:12px 0!important}
 }
 @media (prefers-reduced-motion:reduce){.hrt-mark{display:none}.hrt *{animation:none!important;transition:none!important}}

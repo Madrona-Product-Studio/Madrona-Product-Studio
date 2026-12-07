@@ -35,7 +35,7 @@ export default function ServicesV3() {
           <span className="sv-go" aria-hidden="true">→</span>
         </Link>
       </li>)}</ol>
-      <p className="sv-assess">Not sure which fits? <Link to="/ai-opportunities" onClick={ctaClick("Find your AI opportunities", "/ai-opportunities", "services-index")}>Take the free two-minute assessment <span aria-hidden="true">→</span></Link></p>
+      <p className="sv-assess">Not sure which fits? <Link to="/ai-opportunities" onClick={ctaClick("Find your AI opportunities", "/ai-opportunities", "services-index")}>Take the free two-minute assessment (beta) <span aria-hidden="true">→</span></Link></p>
     </Reveal>
 
     <PracticeSection />

@@ -1,0 +1,51 @@
+/* /ask: Ask Madrona as a page. Rail left, the conversation right (a light
+   card, like the panel), then the library as hairline rows. */
+.askp-top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:64px;align-items:start;padding-block:96px 80px}
+.askp-rail{position:sticky;top:110px}
+.askp-beta{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid currentColor;border-radius:999px;font-size:9.5px;letter-spacing:.1em;vertical-align:1px}
+.askp h1{font-size:clamp(2.2rem,3.6vw,3.4rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
+.askp-lede{margin:0 0 26px;max-width:38ch;font-size:17px;line-height:1.55;color:var(--v3-ink70)}
+.askp-knows{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:0;border-top:1px solid var(--v3-line);max-width:340px}
+.askp-knows li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--v3-line);font-size:14px;color:var(--v3-ink70)}
+.askp-knows b{min-width:2.2ch;font-size:18px;color:var(--v3-ink)}
+.askp-fine{margin:0;max-width:40ch;font-size:13px;color:var(--v3-muted)}
+.askp-fine a{color:var(--v3-bark-dark);font-weight:600}
+
+/* The conversation card: the panel's light island, full size */
+.askp-chat{--ask-ink:#1a1714;--ask-ink70:#403a33;--ask-clay:#6f6657;--ask-muted:#766d62;--ask-paper:#fdfcfa;--ask-card:#ffffff;--ask-line:rgba(26,23,20,.14);--ask-soft:rgba(26,23,20,.08);--ask-orange:#E55728;--ask-orange-text:#BC431D;--ask-charcoal:#2F3135;--ask-cream:#F7EDE4;--ask-out:cubic-bezier(.23,1,.32,1);
+  display:flex;flex-direction:column;min-height:560px;max-height:min(78vh,820px);border:1px solid var(--ask-line);border-radius:14px;background:var(--ask-paper);color:var(--ask-ink);box-shadow:0 18px 55px rgba(26,23,20,.14);overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.askp-log{flex:1;overflow-y:auto;padding:22px 24px;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.askp-log .ask-msg{max-width:none}
+.askp-starters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.askp-group{display:grid;gap:6px;align-content:start}
+.askp-group-door{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ask-orange-text,#BC431D)}
+.askp-group button{font:500 14px/1.3 Inter,sans-serif;text-align:left;padding:10px 12px;border:1px solid var(--ask-line);border-radius:10px;background:#fff;color:var(--ask-ink);cursor:pointer;transition:border-color 140ms ease}
+.askp-group button:hover{border-color:var(--ask-orange)}
+.askp-group button:focus-visible{outline:2px solid var(--ask-orange);outline-offset:2px}
+.askp-form{border-top:1px solid var(--ask-line);padding:14px 18px 16px;background:var(--ask-card)}
+
+/* The library */
+.askp-lib{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:64px;padding-block:80px 110px}
+.askp-lib-rail h2{font-size:clamp(1.8rem,2.8vw,2.6rem);line-height:1.05;margin:0}
+.askp-lib-groups{display:grid;gap:40px}
+.askp-lib-group ul{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--v3-line)}
+.askp-lib-group li a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 16px;padding:13px 0;border-bottom:1px solid var(--v3-line);color:var(--v3-ink);text-decoration:none}
+.askp-lib-group li a:hover .askp-lib-title{color:var(--v3-bark-dark)}
+.askp-lib-kind{grid-row:1/3;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--v3-muted);padding-top:3px}
+.askp-lib-title{font-size:15.5px;font-weight:600}
+.askp-lib-line{font-size:13.5px;line-height:1.45;color:var(--v3-ink70)}
+.askp-lib .askp-group-door{color:var(--v3-bark-dark)}
+
+@media (max-width:900px){
+  .askp-top,.askp-lib{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:56px}
+  .askp-rail{position:static}
+  .askp-knows{display:none}
+  .askp-chat{min-height:520px;max-height:none}
+  .askp-starters{grid-template-columns:minmax(0,1fr)}
+  .askp-log{max-height:70vh}
+}
+@media (max-width:600px){
+  .askp-log{padding:16px}
+  .askp-lib-group li a{grid-template-columns:minmax(0,1fr)}
+  .askp-lib-kind{grid-row:auto}
+}
