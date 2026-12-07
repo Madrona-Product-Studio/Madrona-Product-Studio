@@ -45,3 +45,6 @@
   .askp-lib-kind{grid-row:auto}
   .askp-dock{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 }
+/* .v3 sets overflow:hidden, which turns off position:sticky for the rail and
+   the docked field; clip keeps the same visual edge without that side effect. */
+.v3.askp{overflow:visible;overflow-x:clip}

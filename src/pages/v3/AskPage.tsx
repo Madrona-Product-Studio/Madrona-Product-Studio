@@ -7,7 +7,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import LabMeta from "../lab/LabMeta";
 import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
-import { AskStatus, AskThread, Composer, Starters, type Go } from "../../components/AskThread";
+import { AskStatus, AskThread, Composer, MoreBelow, Starters, type Go } from "../../components/AskThread";
 import { ENTRIES, KIND, STARTER_GROUPS, handOff, scrollToLatestQuestion, useAskChat } from "../../lib/askChat";
 import { ASK_DISCLOSURE, ASK_PROMPT, warmAskFont } from "../../lib/ask";
 import { track } from "../../lib/analytics";
@@ -30,13 +30,20 @@ export default function AskPage() {
 
   useEffect(() => { warmAskFont(); }, []);
   const go = useCallback<Go>((href) => { track("ask_link", { to: href, page: pathname }); navigate(href); }, [navigate, pathname]);
-  const send = useCallback((q: string) => { if (!q.trim()) return; setDraft(""); ask(q); }, [ask]);
+  const refocus = useRef(false);
+  const send = useCallback((q: string) => { if (!q.trim()) return; refocus.current = document.activeElement?.tagName === "TEXTAREA"; setDraft(""); ask(q); }, [ask]);
+  const pageArea = useCallback(() => document.scrollingElement as HTMLElement | null, []);
+  const dockEl = useCallback(() => document.querySelector<HTMLElement>(".askp-dock"), []);
   const person = useCallback(() => { handOff(turns); track("cta_click", { label: "Talk to a person", to: "/connect", source: "ask-page" }); navigate("/connect?from=ask"); }, [turns, navigate]);
 
   // A new question moves to the top of the window once (below the nav); the
   // answer fills in below it.
   const questions = turns.filter(t => t.role === "user").length;
-  useEffect(() => { if (questions) scrollToLatestQuestion(log.current, 96); }, [questions]);
+  useEffect(() => {
+    if (!questions) return;
+    scrollToLatestQuestion(log.current, 96);
+    if (refocus.current) { refocus.current = false; document.querySelector<HTMLTextAreaElement>(".askp-dock textarea")?.focus({ preventScroll: true }); }
+  }, [questions]);
   // openAsk() from anywhere on this page asks here.
   useEffect(() => {
     const onAsk = (event: Event) => { const q = (event as CustomEvent<{ q?: string }>).detail?.q; if (q) send(q); else input.current?.querySelector("textarea")?.focus(); };
@@ -75,6 +82,7 @@ export default function AskPage() {
             </div>}
             <AskThread turns={turns} busy={busy} ask={send} retry={retry} person={person} go={go} pathname={pathname} />
           </div>
+          {!fresh && <MoreBelow area={pageArea} dock={dockEl} />}
           {!fresh && <form className="askp-dock" onSubmit={submit}>
             <div ref={input}><Composer id="askp-input" label="Ask a follow-up" value={draft} onChange={setDraft} onSend={() => send(draft)} onUp={() => setDraft(lastQuestion())} busy={busy} onStop={stop} placeholder={turns[turns.length - 1]?.error ? "Ask again" : "Ask a follow-up"} /></div>
             <p className="ask-small ask-dock-row"><button type="button" className="ask-textbtn" onClick={person}>Talk to a person</button><button type="button" className="ask-textbtn" onClick={clear} disabled={busy}>Start over</button></p>

@@ -193,3 +193,15 @@
 /* disabled text buttons keep their contrast */
 .ask-textbtn:disabled{opacity:1;color:var(--ask-muted);text-decoration:none}
 @media (prefers-reduced-motion:reduce){:is(.ask-starters,.ask-next ul) button::after{transition:none}}
+
+/* ---------- reading a long answer (2026-12-06): one scroll area, the field
+   pinned, nothing moves by itself; "More below" when the answer runs on. */
+.ask-more{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1px solid var(--ask-line);border-radius:999px;background:var(--ask-paper);color:var(--ask-ink70);font:500 14px/1 var(--ask-ff);cursor:pointer;box-shadow:0 4px 14px rgba(26,23,20,.08);animation:ask-fade 200ms ease both}
+.ask-more:hover{color:var(--ask-ink);border-color:color-mix(in srgb,var(--ask-ink) 30%,transparent)}
+.ask-dock{position:relative}
+.ask-panel .ask-more{position:relative;left:auto;bottom:auto;transform:none;align-self:center;margin:-46px 0 10px;z-index:1}
+.askp-ask .ask-more{position:sticky;bottom:120px;align-self:center;margin:-46px 0 10px;z-index:2}
+@media (max-width:600px){
+  .ask-panel{bottom:var(--ask-kb,0px)}
+}
+@media (prefers-reduced-motion:reduce){.ask-more{animation:none}}

@@ -6,7 +6,7 @@
 // line of the site pages it pointed to, and the suggested next questions as
 // plain lines. While the answer is written, the line between question and
 // answer is a single contour that draws itself; at rest it is a hairline.
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { placesIn, splitFollowUps, type Turn } from "../lib/askChat";
 import { track } from "../lib/analytics";
 
@@ -134,7 +134,7 @@ export function Composer({ id, value, onChange, onSend, onUp, busy, onStop, plac
       if (!value) el.value = placeholder;
       const h = el.scrollHeight;
       if (!value) el.value = "";
-      el.style.height = `${Math.min(176, h)}px`;
+      el.style.height = `${Math.min(124, h)}px`;
     };
     fit();
     // Again once the Ask face has loaded (it sets wider than the fallback),
@@ -172,6 +172,45 @@ export function Starters({ questions, onPick, label = "Questions other owners as
 // conversation itself is not a live region, so the stream is never read out.
 export function AskStatus({ turns, busy }: { turns: Turn[]; busy: boolean }) {
   const last = turns[turns.length - 1];
-  const msg = busy ? "Writing an answer" : !last || last.role !== "assistant" ? "" : last.error ? "The answer did not come through" : last.stopped ? "Answer stopped" : "Answer ready";
-  return <p className="ask-sr" role="status">{msg}</p>;
+  // The finished answer is read once, as plain words; never the stream.
+  const plain = (t: string) => splitFollowUps(t).body.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").replace(/^\s*(-|\*|\d+\.)\s+/gm, "").replace(/\s+/g, " ").trim();
+  const msg = busy ? "Writing an answer" : !last || last.role !== "assistant" ? "" : last.error ? `The answer did not come through. ${last.content}` : last.stopped ? "Answer stopped" : `Answer: ${plain(last.content)}`;
+  return <p className="ask-sr" role="status" aria-atomic="true">{msg}</p>;
+}
+
+// "More below": when the answer runs past the bottom of the view, one quiet
+// control that moves down a screen. It never moves anything by itself.
+export function MoreBelow({ area, dock }: { area: () => HTMLElement | null; dock?: () => HTMLElement | null }) {
+  const [below, setBelow] = useState(false);
+  useEffect(() => {
+    const el = area();
+    if (!el) return;
+    const win = el === document.scrollingElement;
+    let raf = 0;
+    const check = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const answer = el.querySelector<HTMLElement>(".ask-turn:last-of-type .ask-a");
+        const end = answer?.lastElementChild as HTMLElement | null;
+        if (!end) { setBelow(false); return; }
+        const bottom = win ? window.innerHeight - (dock?.()?.offsetHeight ?? 0) : el.getBoundingClientRect().bottom;
+        setBelow(end.getBoundingClientRect().bottom - bottom > 24);
+      });
+    };
+    const target: HTMLElement | Window = win ? window : el;
+    target.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    const mo = new MutationObserver(check);
+    mo.observe(el, { subtree: true, childList: true, characterData: true });
+    check();
+    return () => { cancelAnimationFrame(raf); target.removeEventListener("scroll", check); window.removeEventListener("resize", check); mo.disconnect(); };
+  }, [area, dock]);
+  if (!below) return null;
+  const go = () => {
+    const el = area(); if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = (el === document.scrollingElement ? window.innerHeight : el.clientHeight) * 0.7;
+    (el === document.scrollingElement ? window : el).scrollBy({ top: step, behavior: still ? "auto" : "smooth" });
+  };
+  return <button type="button" className="ask-more" onClick={go}>More below <span aria-hidden="true">↓</span></button>;
 }

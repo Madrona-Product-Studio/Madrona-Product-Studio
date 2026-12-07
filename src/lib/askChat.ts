@@ -175,6 +175,13 @@ export function scrollToLatestQuestion(log: HTMLElement | null, windowOffset?: n
   if (!last) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (windowOffset !== undefined) {
+    // The page: reserve room under the newest question so it can reach the
+    // top of the window before its answer has filled in, then scroll once.
+    log.querySelectorAll<HTMLElement>(".ask-a").forEach(m => { m.style.minHeight = ""; });
+    const answer = last.querySelector<HTMLElement>(".ask-a");
+    const head = answer ? answer.getBoundingClientRect().top - last.getBoundingClientRect().top : 0;
+    const dock = document.querySelector<HTMLElement>(".askp-dock")?.offsetHeight ?? 120;
+    if (answer) answer.style.minHeight = `${Math.max(0, window.innerHeight - windowOffset - head - dock - 24)}px`;
     window.scrollTo({ top: Math.max(0, last.getBoundingClientRect().top + window.scrollY - windowOffset), behavior: still ? "auto" : "smooth" });
     return;
   }

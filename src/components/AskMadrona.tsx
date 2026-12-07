@@ -15,7 +15,7 @@ import { STARTERS, handOff, scrollToLatestQuestion, useAskChat } from "../lib/as
 import { track } from "../lib/analytics";
 import { useFocusTrap } from "../pages/lab/useFocusTrap";
 import { ASK_DISCLOSURE, ASK_INTRO, ASK_PROMPT, warmAskFont } from "../lib/ask";
-import { AskStatus, AskThread, Composer, Starters, type Go } from "./AskThread";
+import { AskStatus, AskThread, Composer, MoreBelow, Starters, type Go } from "./AskThread";
 import "./ask-madrona.css";
 
 const phone = () => window.matchMedia("(max-width: 600px)").matches;
@@ -46,12 +46,31 @@ export default function AskMadrona() {
     navigate(href);
   }, [navigate, pathname]);
 
-  const send = useCallback((q: string) => { if (!q.trim()) return; setDraft(""); ask(q); }, [ask]);
+  // After sending, the field keeps the focus (the first field gives way to
+  // the docked one, so focus moves across to it).
+  const refocus = useRef(false);
+  const send = useCallback((q: string) => { if (!q.trim()) return; refocus.current = document.activeElement?.tagName === "TEXTAREA"; setDraft(""); ask(q); }, [ask]);
   const person = useCallback(() => { handOff(turns); track("cta_click", { label: "Talk to a person", to: "/connect", source: "ask-panel" }); setOpen(false); navigate("/connect?from=ask"); }, [turns, navigate]);
 
   // A new question moves to the top once; the answer then fills in below it.
   const questions = turns.filter(t => t.role === "user").length;
-  useEffect(() => { if (open) scrollToLatestQuestion(log.current); }, [questions, open]);
+  useEffect(() => {
+    if (!open) return;
+    scrollToLatestQuestion(log.current);
+    if (refocus.current) { refocus.current = false; panel.current?.querySelector<HTMLTextAreaElement>(".ask-dock textarea")?.focus({ preventScroll: true }); }
+  }, [questions, open]);
+  // Phones: keep the sheet above the on-screen keyboard (the visual viewport
+  // shrinks; the layout viewport does not).
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const el = panel.current;
+    if (!open || !modal || !vv || !el) return;
+    const fit = () => el.style.setProperty("--ask-kb", `${Math.max(0, window.innerHeight - vv.height - vv.offsetTop)}px`);
+    fit();
+    vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit);
+    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); el.style.removeProperty("--ask-kb"); };
+  }, [open, modal]);
+  const logArea = useCallback(() => log.current, []);
   // Desktop: the field is ready to type in. Phone: focus lands on the title
   // (useFocusTrap), so the keyboard does not cover the sheet on opening.
   useEffect(() => { if (open && !modal) panel.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true }); }, [open, modal]);
@@ -119,6 +138,7 @@ export default function AskMadrona() {
         </div>}
         <AskThread turns={turns} busy={busy} ask={send} retry={retry} person={person} go={go} pathname={pathname} />
       </div>
+      {!fresh && open && <MoreBelow area={logArea} />}
       {!fresh && <form className="ask-dock" onSubmit={submit}>
         <Composer id="ask-input" label="Ask a follow-up" value={draft} onChange={setDraft} onSend={() => send(draft)} onUp={() => setDraft(lastQuestion())} busy={busy} onStop={stop} placeholder={turns[turns.length - 1]?.error ? "Ask again" : "Ask a follow-up"} />
         <p className="ask-small ask-dock-row"><button type="button" className="ask-textbtn" onClick={person}>Talk to a person</button><button type="button" className="ask-textbtn" onClick={clear} disabled={busy}>Start over</button></p>
