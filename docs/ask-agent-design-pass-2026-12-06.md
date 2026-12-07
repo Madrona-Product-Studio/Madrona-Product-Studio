@@ -6,6 +6,80 @@ Research, an audit of the current panel and `/ask` page, four options on a tempo
 - Astra's full answer, verbatim: `docs/ask-agent-astra-2026-12-06.md`.
 - Screenshots: current states and every option in every state at 1440 and 390 were taken locally (not committed). The draft PR lists the ones worth looking at.
 
+## Take two (later on 2026-12-06): option A, three ways, in four type systems
+
+Charlie on round one: "I don't really love any of these... looks AI generated and not great font and size and text usage and spacing." Then, on A: "A is good but don't love the spacing and content. I want it to feel simple and but super powerful... more interesting and engaging and delightful." And on type: "I honestly dont love how the fonts look on the site also so lets try some different things in the chat interface and maybe apply some of those things we like elsewhere."
+
+So round two keeps A's structure (panel, box first, the answer, then where it comes from, a follow-up field, a phone sheet) and changes the craft, the content and the type. Everything is in the same lab, `/lab/ask-options`; round one sits behind "Earlier options A to D".
+
+### The site's type today (measured)
+
+Measured with Playwright on the live home page, `/services/ai-operations` and `/thinking/getting-started-with-ai`, at 1440 and 390, weighted by the amount of text set in each style:
+
+- **Families:** Inter for almost everything (body, buttons, labels, h2 on landing pages), Hanken Grotesk 540 for article and page titles, Figtree for the nav.
+- **Body:** Inter 16px with 24px leading on landing pages (1.5), 16.32px with 27.4px on articles (1.68); ledes 18.4 to 19.2px at 1.55. Measure 430 to 680px.
+- **Small:** 11, 11.2, 12, 12.5, 12.8, 13, 13.5, 13.76, 14, 14.4, 14.72, 15 and 15.5px all appear on these three pages.
+- **Labels:** Inter 11 to 11.2px, weight 650 to 750, tracking 0.12 to 0.14em, uppercase, in orange, on most sections.
+- **Links:** two treatments: body colour underlined at 4px offset (weight 400), or orange at weight 600 to 650 with no underline.
+- **Buttons:** 48px pill, Inter 15px weight 600, 24px side padding. Hairlines: ink at 14% (day), cream at 14 to 18% (night).
+
+**What is weak about it:** too many sizes (105 distinct font sizes across the site's CSS, 113 hard-coded `font:` shorthands naming Inter or Hanken in 23 files); weights at odd steps (540, 550, 650, 750) that read as tuning, not a system; body leading of 1.5 at 16px is tight for reading; the small uppercase orange label on nearly every block is the loudest repeated element on the site; and Inter for body, UI and h2 is the generic look Charlie is reacting to.
+
+### Four type systems (all free, self-hosted, SIL Open Font License 1.1)
+
+Each is a complete small system with its own rhythm, padding and panel width. Inside the panel: two sizes and one label style.
+
+| | Families | Panel sizes | Point of view |
+|---|---|---|---|
+| **T0** the site, set well | Hanken Grotesk 540 titles, Inter body and UI | 16/1.65 and 14/1.5; label 14 semibold | The control: same families, fewer sizes, more air, no uppercase |
+| **T1** editorial | Newsreader (Production Type) for reading, Instrument Sans for the interface | 18/1.55 serif and 14/1.45 sans; label 14 semibold sans | Answers read like a short piece of writing. The visitor's words in italic, the studio's in roman; old-style figures in prose, lining in tables |
+| **T2** plain and legible | Atkinson Hyperlegible Next (Braille Institute), one family | 17/1.6 and 14/1.5; label 14 semibold | Character from clear letterforms and discipline. The best fit for a multilingual food bank screen |
+| **T3** warm with figures | Literata (TypeTogether, for Google) for reading, IBM Plex Mono for labels and figures | 16.5/1.62 serif and 12.5/1.55 mono; label 12.5 mono caps | Prices, dates and labels read as facts; the body stays warm |
+
+Fonts are self-hosted from `public/fonts/lab/` (latin subset, woff2, `font-display: block` so screenshots never flash), declared in `src/pages/lab/ask-lab-fonts.css`. The Madrona wordmark is untouched. Specimens of each are on the lab page and in `docs/ask-pass-2026-12-06/spec-*.png`.
+
+### Three concepts on A
+
+Content rewritten in the studio's voice (plain, short, a point of view, "we"); the disclosure is one line ("Written by AI, so check anything important. Talk to a person"); "Beta" moved to the full page's label in words; the empty state is one line, the field and three starters as plain lines. No chips, numbered circles, pill badges or cards with arrows anywhere.
+
+- **A1, the answer does something.** A verdict and three sentences, then the demo it names opens inline: three overdue invoices from a sample job log, a drafted reminder, "Approve and send". Approving moves to the next invoice ("Sent to Dana. Two to go."). One source line: "From our invoice-chasing demo. Open the full demo". Mocked faithfully; nothing is sent.
+- **A2, it works with you.** After the answer, "Fit it to you": For a nonprofit · What would it cost? · Shorter. Each rewrites the answer in place, with "Adjusted for what it would cost. Undo". A vague first question ("Can AI help my business?") gets one question back ("What do you run, and what takes most of your week?") with three plain answers. "Send this to Charlie" turns the conversation into a short, editable brief with an email field and a send button (mocked).
+- **A3, the one-page plan.** The answer resolves into a plan set as a labeled spread at panel width: Hand over first, Stays with you, What it would take, Depends on. Prices only from `src/data/offer.ts` ($300 assessment credited toward setup; setup from $1,500) and "about two weeks" from the AI page; where there is no honest number it says what it depends on. "Email me this plan" opens one email field, the same promise as the assessment's "Email me this read" (one email, nothing else).
+
+Motion, all with a reason and all off under `prefers-reduced-motion`: the panel rises 10px and fades in 220ms; the field grows as you type; before the first words a status line ("Reading the AI and automation guides") breathes for about 0.6 seconds; text arrives at reading pace (about 60 characters a second) with each paragraph settling 4px into place; the demo or plan unfolds from the sentence that names it (grid rows 0 to 1, 320ms); the phone sheet rises on an iOS drawer curve. Keyboard: Enter sends, Shift+Enter is a new line, the up arrow in an empty field brings back the last question, Esc closes and returns focus to the launcher. Frame sequences, left to right: `docs/ask-pass-2026-12-06/filmstrip-a1.png`, `filmstrip-a2.png`, `filmstrip-a3.png`. The same screen in T0 to T3: `sheet-a1-answered-390.png`, `sheet-a3-answered-390.png`.
+
+Before and after, same state (A3 in T1 against the live panel): `docs/ask-pass-2026-12-06/before-after-answered-1440.png`, `before-after-answered-390.png`, `before-after-empty-1440.png` (the live shot was taken under the night sky, which the live panel follows; the lab pins day).
+
+### Cold read, round two (fresh subagent with the Madrona critic rubric, screenshots only)
+
+**Type, ranked: T1, T0, T2, T3.** Phone readability: T2, T0, T1, T3. Character: T1, T3, T2, T0. Brand fit: T1, T2, T0, T3. Reads as made by a person: T1, T0, T2, T3.
+- T1: "The answer reads like a note from a senior person. Visitor in italic and studio in roman is a real idea that does real work." Its caveat: it parts from the host page's Hanken and Inter, so either the site adopts it or the panel keeps one Hanken touch.
+- T0: safe and legible; nothing tells the visitor's words from the studio's except a hairline.
+- T2: best at 390 and an honest mission story, but Atkinson's slashed zeros in prices ("$300") read as a rendering bug.
+- T3: warm body, but serif plus tracked mono caps is "the 2025 dev-tool editorial default". (After the read, mono was cut back to labels and figures only.)
+
+**Concepts, ranked: A3, A1, A2,** all above the live panel. A3 "works for any question, the labeled rows are the Madrona spread in miniature, it shows where the prices come from, and the full page is the strongest screen in the set." A1 is "the most alive" but only works where a demo exists. A2's hand-off brief is "excellent; take it", but "Fit it to you" is "chatbot chips under another name".
+
+**Verdict on A3 in T1: Ship.** Hierarchy, structure, restraint and credibility Strong; colour and type Adequate. Reads as AI: no ("written by someone who knows small service businesses"). Residual tells: rule-of-three stamping and the italic prompt list.
+
+Fixed after the read: the payoff (demo, plan, email form) now scrolls into view once when it unfolds, so it is not hidden behind the field on a phone; the panel stops below the site header at 1288x696; the field's focus ring; the "Sent to Dana" line under the wrong draft; A2's cost refinement now keeps the same answer and adds the cost ("Add the cost"); "About" back in the page nav; four invoices instead of three; email placeholders; specimen gutters; T3's interface text back to Literata.
+
+Still open, as the critic said them: T1 means the panel and the site no longer share a typeface (a brand decision); a bold verdict line on every answer becomes a cadence; italic placeholder and prompts dilute "italic means the visitor"; A1's demo would be better as one row inside A3 ("See it on four invoices"); A2's refine row should go; check A3 under the night sky before shipping; Atkinson's slashed zero.
+
+### Recommendation, round two
+
+**A3 in T1, with A1's demo as one row of the plan and A2's hand-off brief.** The plan is the answer shape that works for every question and reads as the studio thinking; the demo makes it alive where one exists; the brief makes "talk to a person" carry the work. Drop A2's refine row. Keep T2 in mind for the food bank, where legibility outranks character.
+
+### If we like this type elsewhere
+
+For T1 (the critic's first choice) and T2 (the food bank's best fit):
+
+- **What it touches.** The tokens in `src/index.css` (`--font-sans`, `--font-serif`, the `@font-face` blocks and the matching `<link rel="preload">` lines in `index.html`), then the 113 hard-coded `font:` shorthands naming Inter or Hanken across 23 stylesheets (`v3.css`, `madrona-v2.css`, `article-template.css`, `cta.css`, `ask-madrona.css` and the rest), the article body (`article-template.css`), headings, the button system in `src/styles/cta.css`, and the share cards (`scripts/make-og.mjs`, `scripts/make-agent-og.mjs` set type in their own SVG templates). `src/data/seoText.json` does not change.
+- **Size.** T1 on articles and the Ask panel only (reading surfaces): about a day, low risk. T1 site-wide with Instrument Sans for UI: two to four days, because the 105 distinct sizes should collapse to a scale at the same time, or the new faces inherit the old mess. T2 site-wide is similar in size and simpler (one family).
+- **What could go wrong.** Layout shifts: Newsreader at 18px sets wider than Inter at 16, so every measured layout (hero line breaks, card heights, the typed hero) needs a pass at 390 and 1440. The logotype pairing: the wordmark is Figtree caps and stays; a serif body beside it is a classic pairing, a second geometric sans would not be. Dark grounds: Newsreader's thin strokes and Instrument Sans at 14px lose weight on charcoal and plum, so night and dusk need a heavier weight or a larger small size. Performance: two more families is about 160 KB of woff2 (latin); preload only the reading weight. `font-display: optional` on the site means a missing preload ships the fallback, as CLAUDE.md warns.
+
+---
+
 ## 1. What good looks like (research)
 
 Each practice is written so it can be checked. Sources were opened and read unless marked (snippet).

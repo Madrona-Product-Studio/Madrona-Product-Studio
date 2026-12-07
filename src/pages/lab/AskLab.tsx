@@ -18,6 +18,8 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type Keyboard
 import { Link, useSearchParams } from "react-router-dom";
 import LabMeta from "./LabMeta";
 import "./ask-lab.css";
+import { Specimen, StageX } from "./AskLabE";
+import { PHASES_X, PHASE_X_LABEL, TYPE_INFO, type Concept, type PhaseX, type TypeSys } from "./askLabData";
 
 type Phase = "empty" | "typing" | "streaming" | "answered" | "error" | "handoff";
 type Dir = "a" | "b" | "c" | "d";
@@ -439,22 +441,75 @@ function Option({ dir, idea, bets, risk, transfer }: { dir: Dir; idea: string; b
   </section>;
 }
 
+const CONCEPT_INFO: Record<Concept, { name: string; line: string }> = {
+  a1: { name: "A1 · The answer does something", line: "A short answer, then the demo it names opens right there: three overdue invoices, a drafted reminder, approve." },
+  a2: { name: "A2 · It works with you", line: "Fit the answer to you in place (a nonprofit, what it would cost, shorter), get asked back when the question is vague, and carry it to Charlie as a brief." },
+  a3: { name: "A3 · The one-page plan", line: "A real question resolves into a tiny plan set as type: what to hand over, what stays with you, what it would take. Email it to yourself." },
+};
+
+function Seg<T extends string>({ label, value, options, onChange, names }: { label: string; value: T; options: T[]; onChange: (v: T) => void; names?: Record<string, string> }) {
+  return <div className="al-seg" role="group" aria-label={label}>{options.map(o => <button key={o} type="button" aria-pressed={value === o} onClick={() => onChange(o)}>{names?.[o] ?? o.toUpperCase()}</button>)}</div>;
+}
+
+// The live panel as it ships today, in a frame, opened on load.
+function LivePanel() {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const onLoad = () => { const w = ref.current?.contentWindow; if (w) window.setTimeout(() => w.dispatchEvent(new CustomEvent("madrona:ask", { detail: {} })), 400); };
+  return <iframe ref={ref} className="al-live" title="The Ask panel as it ships today" src="/services/ai-operations" onLoad={onLoad} />;
+}
+
 export default function AskLab() {
   const [params] = useSearchParams();
+  const [concept, setConcept] = useState<Concept>("a1");
+  const [type, setType] = useState<TypeSys>("t1");
+  const [phaseX, setPhaseX] = useState<PhaseX>("answered");
+  const [surface, setSurface] = useState<View>("panel");
+  const [run, setRun] = useState(0);
+  if (params.get("solo") && params.get("c")) {
+    return <div className="al-root al-solo"><LabMeta title="Ask options (temp lab)" noindex />
+      <StageX c={params.get("c") as Concept} t={(params.get("t") ?? "t0") as TypeSys} view={(params.get("v") ?? "panel") as View} phase={(params.get("s") ?? "empty") as PhaseX} solo /></div>;
+  }
+  if (params.get("spec")) return <div className="al-root al-solo al-specs"><LabMeta title="Ask options (temp lab)" noindex /><Specimen t={params.get("spec") as TypeSys} /></div>;
   const dir = (params.get("d") ?? "a") as Dir;
   const view = (params.get("v") ?? "panel") as View;
   const phase = (params.get("s") ?? "empty") as Phase;
   if (params.get("solo")) return <div className="al-root al-solo"><LabMeta title="Ask options (temp lab)" noindex /><Stage dir={dir} view={view} phase={phase} solo /></div>;
+  const pick = <T,>(set: (v: T) => void) => (v: T) => { set(v); setRun(r => r + 1); };
   return <div className="al-root">
     <LabMeta title="Ask options (temp lab)" noindex />
-    <p className="al-temp" role="note">Temporary lab, not linked, not indexed. Every answer here is mocked. Remove before merging.</p>
+    <p className="al-temp" role="note">Temporary lab, not linked, not indexed. Every answer here is mocked and nothing is sent. Remove before merging.</p>
     <header className="al-intro">
-      <div><p className="al-kicker">Ask Madrona · design pass · 2026-12-06</p><h1>Four ways the assistant could look and feel.</h1></div>
-      <p>Each option runs on a mocked stream. Pick a state, switch between the corner panel and the full page, or type a question and press Enter to watch it stream. Findings and the audit are in docs/ask-agent-design-pass-2026-12-06.md.</p>
+      <div><p className="al-kicker">Ask Madrona · take two · 2026-12-06</p><h1>Option A, three ways, in four type systems.</h1></div>
+      <p>Pick a concept, a type system and a state. Type a question and press Enter to watch it answer at reading pace; the up arrow brings back your last question and Esc closes the panel. The live panel as it ships today is first, for comparison.</p>
     </header>
-    <Option dir="a" idea="Keep the corner panel. Fix the order: the box to type in comes first, examples sit under it as chips, and an answer ends with numbered sources, one next step and a way to a person." bets="People arrive with a question already and want to ask it fast." risk="Still reads as a chat panel. The least change, so the least lift." transfer="Transfers well. The chips become tasks (Find food, Hours, What to bring) and the sources become the pantry pages." />
-    <Option dir="b" idea="Open with two taps: what you run, and what is on your mind. The answer comes back as a short numbered plan with the one demo that fits." bets="Most visitors do not know what to ask a product studio. Choosing is easier than writing." risk="Two steps before value. A visitor with a sharp question has to skip past them." transfer="The strongest fit. Taps work in any language and on a shared screen: Shopper or Staff, then the task. Short plans read well translated." />
-    <Option dir="c" idea="Treat an answer as a short brief, not a chat. A labeled rail carries the shape: what I understood, what I'd do, see it working, probably skip, talk to a person." bets="The answer is the product. Structure makes it feel senior and makes it easy to send on." risk="Heavier for a quick question. Needs the model to return the shape every time." transfer="Partly. The labeled rail suits staff answers (policy, steps, who to ask). Too much reading for shoppers on a phone." />
-    <Option dir="d" idea="Astra's spec, built as written: a 460px panel and a full-screen phone dialog, three starters, a labeled You and Madrona AI turn, at most two related pages and one follow-up, Stop and retry, and an editable hand-off to the contact form." bets="Dependability and restraint over features." risk="Overlaps a lot with A. The quietest option, close to the current panel at a glance." transfer="Transfers well. Astra's own note: language choice before typing, right-to-left support, no saved chat on shared devices." />
+    <section className="al-row" aria-labelledby="al-live-h">
+      <div className="al-row-rail"><p className="al-kicker">Today</p><h2 id="al-live-h">The live panel</h2><p>The panel as it ships, running in a frame on the AI and automation page.</p></div>
+      <LivePanel />
+    </section>
+    <section className="al-row" aria-labelledby="al-x-h">
+      <div className="al-row-rail"><p className="al-kicker">Take two</p><h2 id="al-x-h">{CONCEPT_INFO[concept].name}</h2><p>{CONCEPT_INFO[concept].line}</p>
+        <p className="al-type-note"><b>{TYPE_INFO[type].name}.</b> {TYPE_INFO[type].families}. {TYPE_INFO[type].why}</p>
+        <p className="al-open"><a href={`?solo=1&c=${concept}&t=${type}&v=${surface}&s=${phaseX}`}>Open full screen</a></p></div>
+      <div>
+        <div className="al-controls">
+          <Seg label="Concept" value={concept} options={["a1", "a2", "a3"] as Concept[]} onChange={pick(setConcept)} />
+          <Seg label="Type" value={type} options={["t0", "t1", "t2", "t3"] as TypeSys[]} onChange={pick(setType)} />
+          <Seg label="Surface" value={surface} options={["panel", "page"] as View[]} onChange={pick(setSurface)} names={{ panel: "Panel", page: "Full page" }} />
+        </div>
+        <div className="al-controls"><Seg label="State" value={phaseX} options={PHASES_X} onChange={pick(setPhaseX)} names={PHASE_X_LABEL} /></div>
+        <StageX key={`${concept}-${type}-${surface}-${phaseX}-${run}`} c={concept} t={type} view={surface} phase={phaseX} />
+      </div>
+    </section>
+    <section className="al-specimens" aria-label="Type specimens">
+      <div className="al-row-rail"><p className="al-kicker">Type</p><h2>Four type systems, at the sizes used.</h2></div>
+      {(["t0", "t1", "t2", "t3"] as TypeSys[]).map(t => <Specimen key={t} t={t} />)}
+    </section>
+    <details className="al-earlier">
+      <summary>Earlier options A to D (first round)</summary>
+      <Option dir="a" idea="Keep the corner panel. Fix the order: the box to type in comes first, examples sit under it as chips, and an answer ends with numbered sources, one next step and a way to a person." bets="People arrive with a question already and want to ask it fast." risk="Still reads as a chat panel. The least change, so the least lift." transfer="Transfers well. The chips become tasks (Find food, Hours, What to bring) and the sources become the pantry pages." />
+      <Option dir="b" idea="Open with two taps: what you run, and what is on your mind. The answer comes back as a short numbered plan with the one demo that fits." bets="Most visitors do not know what to ask a product studio. Choosing is easier than writing." risk="Two steps before value. A visitor with a sharp question has to skip past them." transfer="The strongest fit. Taps work in any language and on a shared screen: Shopper or Staff, then the task. Short plans read well translated." />
+      <Option dir="c" idea="Treat an answer as a short brief, not a chat. A labeled rail carries the shape: what I understood, what I'd do, see it working, probably skip, talk to a person." bets="The answer is the product. Structure makes it feel senior and makes it easy to send on." risk="Heavier for a quick question. Needs the model to return the shape every time." transfer="Partly. The labeled rail suits staff answers (policy, steps, who to ask). Too much reading for shoppers on a phone." />
+      <Option dir="d" idea="Astra's spec, built as written: a 460px panel and a full-screen phone dialog, three starters, a labeled You and Madrona AI turn, at most two related pages and one follow-up, Stop and retry, and an editable hand-off to the contact form." bets="Dependability and restraint over features." risk="Overlaps a lot with A. The quietest option, close to the current panel at a glance." transfer="Transfers well. Astra's own note: language choice before typing, right-to-left support, no saved chat on shared devices." />
+    </details>
   </div>;
 }
