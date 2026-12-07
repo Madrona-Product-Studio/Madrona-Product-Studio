@@ -11,3 +11,15 @@ export const TYPE_INFO: Record<TypeSys, { name: string; families: string; licenc
   t2: { name: "T2 · Plain and legible", families: "Atkinson Hyperlegible Next, one family", licence: "SIL OFL 1.1 (Braille Institute, via Google Fonts)", why: "Built for low vision and clear letterforms. Character from discipline, and the strongest fit for the food bank." },
   t3: { name: "T3 · Warm with figures", families: "Literata for reading, IBM Plex Mono for labels and figures", licence: "Both SIL OFL 1.1 (Google Fonts)", why: "A warm screen text face, with a mono accent that makes prices, dates and labels read as facts." },
 };
+
+// Round three: refinements of one panel in T2.
+export type Refinement = "r1" | "r2" | "r3";
+export type RPhase = "empty" | "focus" | "streaming" | "answered" | "demo" | "handoff" | "error";
+export type Sky = "day" | "dusk" | "night";
+export const R_PHASES: RPhase[] = ["empty", "focus", "streaming", "answered", "demo", "handoff", "error"];
+export const R_PHASE_LABEL: Record<RPhase, string> = { empty: "Empty", focus: "Focused, typing", streaming: "Answer arriving", answered: "Answered", demo: "Demo open", handoff: "Hand-off", error: "Error" };
+export const R_INFO: Record<Refinement, { name: string; line: string }> = {
+  r1: { name: "R1 · Typographic", line: "Elegance from type and spacing alone: a light title, a ruled field, no header rule, no added mark." },
+  r2: { name: "R2 · The mark", line: "The frond in the header, and one contour line that draws while the answer is written and stays as its divider." },
+  r3: { name: "R3 · The object", line: "A warmer paper with a precise edge and almost no shadow; the field is the one crafted element." },
+};

@@ -19,7 +19,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import LabMeta from "./LabMeta";
 import "./ask-lab.css";
 import { Specimen, StageX } from "./AskLabE";
-import { PHASES_X, PHASE_X_LABEL, TYPE_INFO, type Concept, type PhaseX, type TypeSys } from "./askLabData";
+import { StageR } from "./AskLabR";
+import { PHASES_X, PHASE_X_LABEL, R_INFO, R_PHASES, R_PHASE_LABEL, TYPE_INFO, type Concept, type PhaseX, type Refinement, type RPhase, type Sky, type TypeSys } from "./askLabData";
 
 type Phase = "empty" | "typing" | "streaming" | "answered" | "error" | "handoff";
 type Dir = "a" | "b" | "c" | "d";
@@ -458,6 +459,58 @@ function LivePanel() {
   return <iframe ref={ref} className="al-live" title="The Ask panel as it ships today" src="/services/ai-operations" onLoad={onLoad} />;
 }
 
+// A real page of the site in a frame, optionally re-set in T2 by injecting
+// public/lab/site-t2.css. The live pages themselves never change.
+function SiteFrame({ path, t2, className }: { path: string; t2: boolean; className?: string }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const onLoad = () => {
+    const doc = ref.current?.contentDocument; if (!doc) return;
+    if (t2 && !doc.getElementById("lab-t2")) { const l = doc.createElement("link"); l.id = "lab-t2"; l.rel = "stylesheet"; l.href = "/lab/site-t2.css"; doc.head.appendChild(l); }
+  };
+  return <iframe ref={ref} className={className ?? "al-site"} title={`${path}${t2 ? " in T2" : " as it is today"}`} src={`${path}?theme=day`} onLoad={onLoad} />;
+}
+
+function RoundThree() {
+  const [r, setR] = useState<Refinement | "base">("r1");
+  const [phase, setPhase] = useState<RPhase>("empty");
+  const [surface, setSurface] = useState<View>("panel");
+  const [sky, setSky] = useState<Sky>("day");
+  const [run, setRun] = useState(0);
+  const pick = <T,>(set: (v: T) => void) => (v: T) => { set(v); setRun(x => x + 1); };
+  const basePhase: PhaseX = phase === "focus" ? "empty" : phase === "demo" ? "answered" : phase as PhaseX;
+  return <section className="al-row" aria-labelledby="al-r-h">
+    <div className="al-row-rail"><p className="al-kicker">Round three · T2</p>
+      <h2 id="al-r-h">{r === "base" ? "Baseline: the round-two panel in T2" : R_INFO[r].name}</h2>
+      <p>{r === "base" ? "The A3 panel in T2 as it looked at the end of round two, for comparison." : R_INFO[r].line}</p>
+      <p className="al-open"><a href={r === "base" ? `?solo=1&c=a3&t=t2&v=${surface}&s=${basePhase}` : `?solo=1&r=${r}&v=${surface}&s=${phase}&sky=${sky}`}>Open full screen</a></p></div>
+    <div>
+      <div className="al-controls">
+        <Seg label="Refinement" value={r} options={["base", "r1", "r2", "r3"] as (Refinement | "base")[]} onChange={pick(setR)} names={{ base: "Baseline", r1: "R1 Type", r2: "R2 Mark", r3: "R3 Object" }} />
+        <Seg label="Surface" value={surface} options={["panel", "page"] as View[]} onChange={pick(setSurface)} names={{ panel: "Panel", page: "Full page" }} />
+        <Seg label="Sky" value={sky} options={["day", "dusk", "night"] as Sky[]} onChange={pick(setSky)} names={{ day: "Day", dusk: "Dusk", night: "Night" }} />
+      </div>
+      <div className="al-controls"><Seg label="State" value={phase} options={R_PHASES} onChange={pick(setPhase)} names={R_PHASE_LABEL} /></div>
+      {r === "base" ? <StageX key={`b-${surface}-${basePhase}-${run}`} c="a3" t="t2" view={surface} phase={basePhase} />
+        : <StageR key={`${r}-${surface}-${phase}-${sky}-${run}`} r={r} view={surface} phase={phase} sky={sky} />}
+    </div>
+  </section>;
+}
+
+function SiteInT2() {
+  const [page, setPage] = useState<"home" | "article">("home");
+  const path = page === "home" ? "/" : "/thinking/getting-started-with-ai";
+  return <section className="al-row al-row-site" aria-labelledby="al-site-h">
+    <div className="al-row-rail"><p className="al-kicker">Beyond the chat</p><h2 id="al-site-h">A real page in T2, beside today.</h2>
+      <p>The live page in a frame, left as it is and right with only its type re-set in Atkinson Hyperlegible Next and the refined scale. The real pages do not change.</p>
+      <div className="al-controls"><Seg label="Page" value={page} options={["home", "article"] as ("home" | "article")[]} onChange={setPage} names={{ home: "Home", article: "Article" }} /></div>
+      <p className="al-open"><a href={`?site=${page}&set=today`}>Today, full screen</a> · <a href={`?site=${page}&set=t2`}>T2, full screen</a></p></div>
+    <div className="al-site-pair">
+      <figure><figcaption>Today</figcaption><SiteFrame key={`${page}-a`} path={path} t2={false} /></figure>
+      <figure><figcaption>In T2</figcaption><SiteFrame key={`${page}-b`} path={path} t2 /></figure>
+    </div>
+  </section>;
+}
+
 export default function AskLab() {
   const [params] = useSearchParams();
   const [concept, setConcept] = useState<Concept>("a1");
@@ -469,6 +522,11 @@ export default function AskLab() {
     return <div className="al-root al-solo"><LabMeta title="Ask options (temp lab)" noindex />
       <StageX c={params.get("c") as Concept} t={(params.get("t") ?? "t0") as TypeSys} view={(params.get("v") ?? "panel") as View} phase={(params.get("s") ?? "empty") as PhaseX} solo /></div>;
   }
+  if (params.get("solo") && params.get("r")) {
+    return <div className="al-root al-solo"><LabMeta title="Ask options (temp lab)" noindex />
+      <StageR r={params.get("r") as Refinement} view={(params.get("v") ?? "panel") as View} phase={(params.get("s") ?? "empty") as RPhase} sky={(params.get("sky") ?? "day") as Sky} solo /></div>;
+  }
+  if (params.get("site")) return <div className="al-root al-solo"><LabMeta title="Ask options (temp lab)" noindex /><SiteFrame className="al-site-full" path={params.get("site") === "article" ? "/thinking/getting-started-with-ai" : "/"} t2={params.get("set") === "t2"} /></div>;
   if (params.get("spec")) return <div className="al-root al-solo al-specs"><LabMeta title="Ask options (temp lab)" noindex /><Specimen t={params.get("spec") as TypeSys} /></div>;
   const dir = (params.get("d") ?? "a") as Dir;
   const view = (params.get("v") ?? "panel") as View;
@@ -479,9 +537,11 @@ export default function AskLab() {
     <LabMeta title="Ask options (temp lab)" noindex />
     <p className="al-temp" role="note">Temporary lab, not linked, not indexed. Every answer here is mocked and nothing is sent. Remove before merging.</p>
     <header className="al-intro">
-      <div><p className="al-kicker">Ask Madrona · take two · 2026-12-06</p><h1>Option A, three ways, in four type systems.</h1></div>
-      <p>Pick a concept, a type system and a state. Type a question and press Enter to watch it answer at reading pace; the up arrow brings back your last question and Esc closes the panel. The live panel as it ships today is first, for comparison.</p>
+      <div><p className="al-kicker">Ask Madrona · round three · 2026-12-06</p><h1>One panel, three refinements, in T2.</h1></div>
+      <p>The type is chosen (T2, Atkinson Hyperlegible Next). Each refinement finds elegance in a different place: type, the mark, or the object. Switch the sky to check dusk and night. Type a question and press Enter; the up arrow brings back your last question and Esc closes the panel. Round two and the live panel are further down.</p>
     </header>
+    <RoundThree />
+    <SiteInT2 />
     <section className="al-row" aria-labelledby="al-live-h">
       <div className="al-row-rail"><p className="al-kicker">Today</p><h2 id="al-live-h">The live panel</h2><p>The panel as it ships, running in a frame on the AI and automation page.</p></div>
       <LivePanel />

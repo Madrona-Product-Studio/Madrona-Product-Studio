@@ -1,0 +1,15 @@
+/* TEMP LAB (2026-12-06): the real pages re-set in T2 (Atkinson Hyperlegible
+   Next), injected into a frame on /lab/ask-options. Nothing on the live pages
+   changes. Remove with the lab. */
+@font-face{font-family:"Atkinson Hyperlegible Next Lab";font-style:normal;font-weight:200 800;font-display:block;src:url(/fonts/lab/AtkinsonHyperlegibleNext-normal-400-700.woff2) format("woff2")}
+html body,html body *:not(svg):not(svg *):not(code):not(pre){font-family:"Atkinson Hyperlegible Next Lab",ui-sans-serif,system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+/* the refined scale: lighter display, calmer labels, more leading */
+html body h1{font-weight:500!important;letter-spacing:-.03em!important;text-wrap:balance}
+html body h2{font-weight:500!important;letter-spacing:-.022em!important;text-wrap:balance}
+html body h3,html body h4{font-weight:500!important;letter-spacing:-.005em!important}
+html body main p{line-height:1.62!important;text-wrap:pretty;letter-spacing:.002em}
+html body .v3-kicker,html body .art-sec-eyebrow,html body .dw-kicker,html body [class*="kicker"],html body [class*="eyebrow"]{text-transform:none!important;letter-spacing:.005em!important;font-weight:600!important;font-size:14px!important}
+html body strong,html body b{font-weight:600!important}
+html body .v3-btn,html body .m2-nav-cta,html body button{font-weight:500!important;letter-spacing:.01em!important}
+html body *{text-transform:none!important}
+html body [class*="label"],html body [class*="tag"],html body [class*="role"],html body [class*="meta"],html body [class*="caption"],html body [class*="note"]{letter-spacing:.005em!important}

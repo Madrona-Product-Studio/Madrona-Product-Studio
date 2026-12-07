@@ -6,6 +6,70 @@ Research, an audit of the current panel and `/ask` page, four options on a tempo
 - Astra's full answer, verbatim: `docs/ask-agent-astra-2026-12-06.md`.
 - Screenshots: current states and every option in every state at 1440 and 390 were taken locally (not committed). The draft PR lists the ones worth looking at.
 
+## Round three: one panel, three refinements, in T2
+
+Charlie chose **T2, Atkinson Hyperlegible Next**. Looking at the T2 panel: "this looks good. I just wish it was a little more sophisticated and elegant looking. more personality maybe. more simplicity and elegance." Structure and content are fixed: box first, plain starters, the A3 plan as the answer with A1's demo as one row of it, and A2's "Send this to Charlie" brief as the hand-off. Following the round-two critic: no refine row, no bold first line, no italics for the visitor.
+
+Lab: `/lab/ask-options` (top section). Direct routes: `?solo=1&r=r1&v=panel&s=answered&sky=day` (`r` r1, r2, r3; `s` empty, focus, streaming, answered, demo, handoff, error; `v` panel or page; `sky` day, dusk, night). The round-two T2 panel is "Baseline" in the same switcher.
+
+### The scale inside the panel (all three)
+
+Atkinson Hyperlegible Next is variable from 200 to 800, so weight does the work bold used to: title 17 to 21px at 350 to 500, body 17/1.62 at 400, small 14/1.5, labels 14 at 500. Body uses `text-wrap: pretty`, headings and starters `balance`, `hanging-punctuation: first` where supported, and tabular figures for prices. The family has no small caps and no alternate zero (its OpenType features are `ccmp`, `frac`, `locl`, `pnum`, `tnum`), so labels stay sentence case and prices keep the slashed zero, which is part of its legibility design.
+
+### The three refinements
+
+- **R1 · Typographic.** No added mark. A light 21px title (weight 350), no rule under the header, the field as a single ruled line with a 19px light prompt and a typographic "Ask →", the plan's lead sentence at 19px light instead of bold. Panel: fine hairline, a soft low shadow.
+- **R2 · The mark.** One signature: **a single contour line** from the site's topographic motif. It draws in the brand orange while the answer is being written (in place of a status line or dots) and then stays, in hairline ink, as the line between the question and the answer. Supporting detail: the frond mark beside the title. Chosen because the contour carries meaning (the answer being mapped out), appears once, and replaces something rather than adding to it.
+- **R3 · The object.** Material and proportion: a warmer paper (#faf7f1), a precise 1px edge, a 6px radius, almost no shadow, wider margins (32px). The field is the one crafted element: a white inset well, an orange underline only on focus (the one accent), and a square-shouldered "Ask" button.
+
+Motion, all slow, small and off under `prefers-reduced-motion`: the panel opens over 300 to 340ms (R3 with a 1% scale from its corner), the plan's rows settle 3px in sequence 40ms apart, the phone sheet rises on an iOS drawer curve over 360ms, and R2's contour draws over 2.6s while the answer is written.
+
+### Copy alternatives
+
+| | Set A (R1, R3) | Set B (R2) |
+|---|---|---|
+| Intro | Tell us what you run and what's in the way. You'll get a straight answer and a short plan. | A second opinion from a small studio that builds this for a living. Ask about AI, your website or your store. |
+| Field prompt | What do you run, and what's slowing you down? | Describe your week in a sentence or two |
+| Starters | I spend Friday nights chasing invoices. Can AI do that? · Our website is five years old. Is it worth redoing? · I have an app idea and no developer. Where do I start? | Could AI answer the customer emails I write every day? · What does a simple online store cost to set up? · How do I know if my idea is worth building? |
+
+### Screenshots
+
+In `docs/ask-pass-2026-12-06/`, prefixed `r3-`: `cmp-base-answered-1440` (baseline, R1, R2, R3), `cmp-empty-1440`, `cmp-answered-390`, `cmp-streaming-390`, `cmp-demo-1440`, `cmp-dusk-page-1440`, `cmp-night-panel-1440`, `r2-answered-panel-day-1288x696`, `filmstrip-r2` (the panel opening, the contour drawing, the plan settling), and the site in T2: `cmp-site-home-1440`, `cmp-site-article-1440` (today left, T2 right).
+
+### Skies
+
+The panel stays a light island under dusk and night (CLAUDE.md); the page around it and the full page take the sky. Checked at 1440 and 390 for each refinement.
+
+### The site in T2
+
+The lab's "Beyond the chat" section shows the real home page and the top of "Getting started with AI" in frames, left as they are and right with only their type re-set by `public/lab/site-t2.css` (Atkinson everywhere, display at 400 with tighter tracking, sentence-case labels at 14px, body leading 1.62). Full screen: `?site=home&set=t2` and `?site=article&set=t2` (`set=today` for the current version). Nothing on the real pages changes.
+
+### Cold read, round three (fresh subagent, Madrona critic rubric, screenshots only)
+
+Brief given: "more sophisticated, more elegant, more personality, simpler than the baseline: which succeeds, and what still feels stock?"
+
+**Ranking: R1, R2, R3.**
+- R1: "succeeds on simplicity and editorial calm: the composer is an underline with no box, the header hairline is gone, and the labeled rows carry the page." Stock: the grey "Ask →", and a lead sentence the same size as the question, "so the answer has no voice".
+- R2: "the only real personality: the frond mark, and an orange wave that draws itself while the answer is thinking." Stock: the pill composer with a round dark send button ("the ChatGPT input"); the wave left behind as a grey squiggle "that means nothing".
+- R3: "reads as a form": square corners against the site's pill buttons, a boxed input, a grey chip button. "Drop R3."
+- Its honest overall: "the three rounds are about 90% the same panel and differ mainly in the composer. Only R2 moved on more personality."
+
+**Verdict on R1:** hierarchy Weak (the lead only one notch up), structure Strong, restraint Strong, colour Strong, type and rhythm Adequate, credibility Strong. Reads as AI: "mostly no"; the waiting line and the empty composer are the most generic moments. "Ship once the overflow fix and the lead-size fix land." Its recommendation: R1 plus R2's thinking wave, wave while waiting and a hairline at rest, with the mark only if it holds on every sky.
+
+**Skies:** nothing broken in layout; the panel stays a lit cream card over dusk and night. Weak spots: R2's mark changed character per sky, R1's ruled field and grey "Ask" nearly vanished on the dusk full page, and the pale salmon kicker on dusk is near the edge for small text.
+
+**The site re-set in T2:** "About the same overall, a little better in body copy... Worse in the display lines: the lighter headline weight and the sentence-case kickers lose punch."
+
+**Fixed after the read:** the answer's lead is now a clear step up (21px against a light 17px question), which clears the Weak hierarchy score; the log fades into the field so no line sits half-cut at rest; R2 now uses R1's ruled field, its wave draws only while thinking and settles into a straight hairline, and its mark is larger, with the cream chip on dark page grounds; the send control reads ready as soon as there is text; starters wrap naturally; the panel grows with the answer while it arrives; a short error hugs its content; the disclosure shows once on the first screen and then lives in the answer's source line; the drafted invoice row says "drafted"; a wider full-page column; the ruled field stays visible on dark full pages; the site re-set uses weight 500 for display and 600 for labels.
+
+**Still open, as the critic said them or close to it:** the slashed zero in prices reads as code (Atkinson has no alternate zero, so the fix is a different face for figures or living with it); the panel does not respond to the sky; "more personality" is still mostly the frond and the wave, and there is no moment that is unmistakably Madrona; the waiting line is generic in R1 and R3; the dusk kicker contrast.
+
+### Recommendation, round three
+
+**R1 with R2's two details: the ruled field and light title of R1, the frond beside the title, and the contour line that draws while the answer is being written and then becomes a plain hairline.** That is now exactly what R2 is after the fixes, so: ship R2 as revised. Drop R3, but keep its one good idea, the brand orange appearing only on the focused field. On the site, take T2 for body copy and the Ask panel first; hold the display type at 500 and keep the uppercase kickers until a type pass on headings is done on purpose.
+
+---
+
 ## Take two (later on 2026-12-06): option A, three ways, in four type systems
 
 Charlie on round one: "I don't really love any of these... looks AI generated and not great font and size and text usage and spacing." Then, on A: "A is good but don't love the spacing and content. I want it to feel simple and but super powerful... more interesting and engaging and delightful." And on type: "I honestly dont love how the fonts look on the site also so lets try some different things in the chat interface and maybe apply some of those things we like elsewhere."
