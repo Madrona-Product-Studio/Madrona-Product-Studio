@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import askIndex from "../data/askIndex.json";
 import { track } from "./analytics";
+import { classifyAnswer, linkCount } from "./askSignals";
 
 export type Turn = { role: "user" | "assistant"; content: string; error?: boolean };
 
@@ -96,7 +97,10 @@ export function useAskChat(pathname: string) {
         }
       }
       if (!text) throw new Error("No answer came back. Try again, or start a conversation with a person.");
+      // What the answer did, as a label only: no question or answer text.
+      track("ask_answer", { page: pathname, outcome: classifyAnswer(text), links: linkCount(text) });
     } catch (error) {
+      track("ask_answer", { page: pathname, outcome: "error", links: 0 });
       const message = error instanceof Error && error.message ? error.message : "Something went wrong. Try again, or start a conversation with a person.";
       setReply(text ? `${text}\n\n${message}` : message, true);
     } finally {

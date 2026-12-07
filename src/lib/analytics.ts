@@ -40,6 +40,18 @@
 //   wts_copy_link     { read }                — share link copied
 //   wts_email_read    { read }                — the read emailed to the visitor
 //   wts_ai_assist     { read }                — AI assist used on the report
+//   ask_open          { page }                — the Ask panel opened
+//   ask_starter       { page }                — a starter question tapped
+//   ask_question      { page }                — a question sent (never its text)
+//   ask_answer        { page, outcome, links } — an answer finished; outcome is
+//                                               answered | clarified | handoff |
+//                                               declined | error (lib/askSignals.ts),
+//                                               links the count shown. No text.
+//   ask_link          { to, page }            — a site link in an answer followed
+//   ask_followup      { page }                — a suggested next question tapped
+//   ask_feedback      { value, outcome, page } — "Useful?" yes/no (up | down)
+//   ask_full_page     { page }                — "Open the full page" from the panel
+//   contact_submit also carries after_ask: yes | no (Ask used earlier in the tab)
 //   assessment_*                              — the retired /checkup funnel
 //                                               (see assessment/analytics.ts)
 import { track as vercelTrack } from "@vercel/analytics";

@@ -367,3 +367,7 @@ sensibility over depiction, as always.
 - Titles: about 60 characters, the searchable name first ("AI automation for
   small businesses · Madrona Product Studio").
 
+
+## Ask Madrona: the eval gate
+
+Any change to the Ask prompt or request settings (`api/_lib/askCore.ts`), its knowledge (`src/data/offer.ts`, `areas.ts`, `askIndex.json`), or its model runs `npm run eval:ask` before it ships (about $1 to $2, needs ANTHROPIC_API_KEY). `npm run eval:ask:check` is the free, no-model version. The panel's promise is "Nothing you type is stored": analytics events from Ask carry labels and counts only, never question or answer text. See `evals/README.md`.
