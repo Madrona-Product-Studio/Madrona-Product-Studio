@@ -52,8 +52,10 @@ function TeamNetworkDiagram() {
       <figure className="m2-ab-net-portrait">
         <img {...imgProps(intro.portraitSrc, SIZES.aboutPortrait)} alt={intro.portraitAlt} decoding="async" />
         <figcaption className="m2-ab-net-pill">
-          <strong>{charlie.name}</strong>
-          <span>{charlie.role}</span>
+          <Link className="m2-ab-net-pill-link" to="/charlie" aria-label="More about Charlie Koch">
+            <strong>{charlie.name}</strong>
+            <span>{charlie.role}</span>
+          </Link>
         </figcaption>
       </figure>
 
