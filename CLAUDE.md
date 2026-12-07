@@ -135,6 +135,12 @@ the sky picks the ground.**
 - **Sans (everything else):** Inter — `h2`–`h4` (weight 600, tight tracking),
   body copy, buttons, UI labels, meta text. **Nav:** Figtree.
 
+**Ask Madrona (the panel and /ask) is set in Atkinson Hyperlegible Next**
+(Charlie's pick, 2026-12-06): self-hosted in `public/fonts/ask/`, declared in
+`src/components/ask-madrona.css`, used on the Ask surfaces only. Scale there:
+the answer's opening line 21px, reading text 17px, small 14px; weights 350,
+400, 500, 600. The rest of the site keeps the families below.
+
 This is a hybrid: the `h1` carries the Hanken display voice while `h2`–`h4`
 stay tight, near-solid-leading Inter (the swiss move). Don't swap in
 alternative fonts for variety — stick to these families, vary weight and size.

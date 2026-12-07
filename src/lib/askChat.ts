@@ -2,22 +2,33 @@
 // and the full page (/ask, pages/v3/AskPage.tsx), 2026-11-28. One
 // conversation per tab, kept in sessionStorage, so starting in the panel and
 // opening /ask carries on where you were.
+//
+// 2026-12-06 (R2): Stop and Try again; a stream counts as finished only when
+// the server sends "done"; plain error wording; and the short brief that
+// "Talk to a person" carries to /connect.
 import { useCallback, useEffect, useRef, useState } from "react";
 import askIndex from "../data/askIndex.json";
 import { track } from "./analytics";
 
-export type Turn = { role: "user" | "assistant"; content: string; error?: boolean };
+// `stopped`: the visitor pressed Stop, or the stream ended early; the text so
+// far is kept and marked incomplete. `error`: nothing usable came back.
+export type Turn = { role: "user" | "assistant"; content: string; error?: boolean; stopped?: boolean };
 
 const KEY = "ask-madrona";
+export const BRIEF_KEY = "ask-brief";
 
-// Starters for the four doors, plus a couple that show what Ask can point to.
-export const STARTER_GROUPS: { door: string; questions: string[] }[] = [
-  { door: "AI & automation", questions: ["Can AI chase my overdue invoices?", "Show me an AI agent that actually works", "What should I not use AI for?"] },
-  { door: "Branding & web design", questions: ["What does a new website cost, and how long does it take?", "Do I need a new brand or just a new site?"] },
-  { door: "Ecommerce & loyalty", questions: ["Why not just use a website builder for my store?", "How do I get customers to come back?"] },
-  { door: "App & product development", questions: ["I have an idea for an app. Where do I start?", "How do I test an idea before building it?"] },
+// Owners' own words (2026-12-06). The panel shows three; /ask shows two per door.
+export const STARTERS = [
+  "I spend Friday nights chasing invoices. Can AI do that?",
+  "Our website is five years old. Is it worth redoing?",
+  "I have an app idea and no developer. Where do I start?",
 ];
-export const STARTERS = ["Can AI chase my overdue invoices?", "Show me an AI agent that actually works", "What does a new website cost, and how long does it take?", "I have an idea for an app. Where do I start?", "What should I not use AI for?"];
+export const STARTER_GROUPS: { door: string; questions: string[] }[] = [
+  { door: "AI & automation", questions: ["I spend Friday nights chasing invoices. Can AI do that?", "What should I not use AI for?"] },
+  { door: "Branding & web design", questions: ["Our website is five years old. Is it worth redoing?", "Do I need a new brand or just a new site?"] },
+  { door: "Ecommerce & loyalty", questions: ["Why not just use a website builder for my store?", "How do I get customers to come back?"] },
+  { door: "App & product development", questions: ["I have an app idea and no developer. Where do I start?", "How do I test an idea before building it?"] },
+];
 
 // The places an answer may link to (scripts/build-ask-index.mjs). A link the
 // model writes is shown only if it is here; anything else renders as text.
@@ -33,7 +44,9 @@ for (const e of ENTRIES) {
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 export function placesIn(text: string): Place[] {
   const out: Place[] = [];
-  for (const m of text.matchAll(LINK)) { const p = PLACES.get(m[2]); if (p && !out.some(o => o.href === p.href)) out.push(p); }
+  // Each page once: a section and its page (or two sections of one page) count as one.
+  const pageOf = (href: string) => href.split("#")[0];
+  for (const m of text.matchAll(LINK)) { const p = PLACES.get(m[2]); if (p && !out.some(o => pageOf(o.href) === pageOf(p.href))) out.push(p); }
   return out.slice(0, 3);
 }
 
@@ -46,10 +59,19 @@ export function splitFollowUps(text: string): { body: string; next: string[] } {
   return { body: partial ? text.slice(0, partial.index).trimEnd() : text, next: [] };
 }
 
+// Plain wording for every failure; never setup or provider language.
+const ERR = {
+  offline: "Ask isn't answering right now. Your question is still here, so try again in a moment, or send it to a person.",
+  network: "That one didn't come through. Your question is still here, so nothing is lost.",
+  empty: "No answer came back. Your question is still here, so you can try again.",
+};
+
 function load(): Turn[] {
   try {
     const saved = JSON.parse(sessionStorage.getItem(KEY) || "[]");
-    return Array.isArray(saved) ? saved.filter(t => t && typeof t.content === "string" && (t.role === "user" || t.role === "assistant")) : [];
+    return Array.isArray(saved)
+      ? saved.filter(t => t && typeof t.content === "string" && (t.role === "user" || t.role === "assistant")).map(t => ({ role: t.role, content: t.content, stopped: Boolean(t.stopped) }))
+      : [];
   } catch { return []; }
 }
 
@@ -57,33 +79,41 @@ export function useAskChat(pathname: string) {
   const [turns, setTurns] = useState<Turn[]>(load);
   const [busy, setBusy] = useState(false);
   const turnsRef = useRef(turns);
+  const abort = useRef<AbortController | null>(null);
   useEffect(() => { turnsRef.current = turns; }, [turns]);
 
   useEffect(() => {
     try { sessionStorage.setItem(KEY, JSON.stringify(turns.filter(t => !t.error).slice(-12))); } catch { /* private mode */ }
   }, [turns]);
 
-  const ask = useCallback(async (raw: string) => {
+  // Ask a question. With `retry`, the last question and its failed or stopped
+  // answer are replaced rather than repeated.
+  const run = useCallback(async (raw: string, retry = false) => {
     const question = raw.trim();
-    if (!question || busy) return;
-    const history = turnsRef.current.filter(t => !t.error).slice(-8).map(({ role, content }) => ({ role, content }));
+    if (!question || abort.current) return;
+    const base = retry ? turnsRef.current.slice(0, -2) : turnsRef.current;
+    const history = base.filter(t => !t.error && !t.stopped).slice(-8).map(({ role, content }) => ({ role, content }));
+    const controller = new AbortController();
+    abort.current = controller;
     setBusy(true);
-    setTurns(t => [...t, { role: "user", content: question }, { role: "assistant", content: "" }]);
+    setTurns([...base, { role: "user", content: question }, { role: "assistant", content: "" }]);
     track("ask_question", { page: pathname });
-    const setReply = (content: string, error = false) => setTurns(t => [...t.slice(0, -1), { role: "assistant", content, error }]);
+    const setReply = (content: string, flags: { error?: boolean; stopped?: boolean } = {}) => setTurns(t => [...t.slice(0, -1), { role: "assistant", content, ...flags }]);
     let text = "";
+    let done = false;
     try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, history, page: pathname }) });
+      const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, history, page: pathname }), signal: controller.signal });
       if (!res.ok || !res.body || !(res.headers.get("content-type") ?? "").includes("text/event-stream")) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(typeof body.error === "string" ? body.error : "The assistant isn't available right now. Tell us about your project and a person will answer.");
+        // The route's own words for limits and too-long questions are plain; anything else gets ours.
+        throw new Error((res.status === 429 || res.status === 400) && typeof body.error === "string" ? body.error : ERR.offline);
       }
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
       for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
+        const { value, done: end } = await reader.read();
+        if (end) break;
         buffer += decoder.decode(value, { stream: true });
         let cut: number;
         while ((cut = buffer.indexOf("\n\n")) >= 0) {
@@ -92,37 +122,68 @@ export function useAskChat(pathname: string) {
           if (!line.startsWith("data: ")) continue;
           const event = JSON.parse(line.slice(6));
           if (event.type === "text") { text += event.text; setReply(text); }
-          else if (event.type === "error") throw new Error(event.message);
+          else if (event.type === "done") done = true;
+          else if (event.type === "error") throw new Error(ERR.network);
         }
       }
-      if (!text) throw new Error("No answer came back. Try again, or start a conversation with a person.");
+      if (!text) throw new Error(ERR.empty);
+      // A stream that ends without "done" was cut off: keep the text, mark it.
+      if (!done) setReply(text, { stopped: true });
     } catch (error) {
-      const message = error instanceof Error && error.message ? error.message : "Something went wrong. Try again, or start a conversation with a person.";
-      setReply(text ? `${text}\n\n${message}` : message, true);
+      if (text) setReply(text, { stopped: true });
+      else if (controller.signal.aborted) setTurns(t => t.slice(0, -1).concat({ role: "assistant", content: "", stopped: true }));
+      else setReply(error instanceof Error && error.message ? error.message : ERR.network, { error: true });
     } finally {
+      abort.current = null;
       setBusy(false);
     }
-  }, [busy, pathname]);
+  }, [pathname]);
 
+  const ask = useCallback((q: string) => { void run(q); }, [run]);
+  const stop = useCallback(() => { abort.current?.abort(); }, []);
+  const retry = useCallback(() => {
+    const last = [...turnsRef.current].reverse().find(t => t.role === "user");
+    if (last) void run(last.content, true);
+  }, [run]);
   const clear = useCallback(() => setTurns([]), []);
-  return { turns, busy, ask, clear };
+  const lastQuestion = useCallback(() => [...turnsRef.current].reverse().find(t => t.role === "user")?.content ?? "", []);
+  return { turns, busy, ask, stop, retry, clear, lastQuestion };
+}
+
+// "Talk to a person": the conversation as a short brief the visitor reads and
+// can edit on /connect before anything is sent. Kept in this tab only
+// (sessionStorage), so none of it travels in a URL.
+export function handOff(turns: Turn[]) {
+  const questions = turns.filter(t => t.role === "user").map(t => t.content.trim()).slice(-4);
+  const lastAnswer = [...turns].reverse().find(t => t.role === "assistant" && !t.error && t.content)?.content ?? "";
+  const gist = splitFollowUps(lastAnswer).body.replace(LINK, "$1").replace(/\*\*/g, "").split(/\n+/).map(s => s.replace(/^\s*(-|\*|\d+\.)\s+/, "").trim()).find(Boolean) ?? "";
+  const brief = [
+    questions.length ? `From my Ask Madrona conversation:\n${questions.map(q => `- ${q}`).join("\n")}` : "",
+    gist ? `The answer began: "${gist.length > 280 ? `${gist.slice(0, 280).trimEnd()}…` : gist}"` : "",
+  ].filter(Boolean).join("\n\n").slice(0, 1500);
+  try { if (brief) sessionStorage.setItem(BRIEF_KEY, brief); else sessionStorage.removeItem(BRIEF_KEY); } catch { /* private mode */ }
 }
 
 // When a question is asked, bring it to the top of the conversation once and
 // leave it there while the answer streams in below, so the answer is read from
 // its first line (Charlie, 2026-11-28: following the text down was confusing).
-export function scrollToLatestQuestion(log: HTMLElement | null) {
+// `log` is the panel's scrolling list; the /ask page scrolls the window.
+export function scrollToLatestQuestion(log: HTMLElement | null, windowOffset?: number) {
   if (!log) return;
-  const questions = log.querySelectorAll<HTMLElement>(".ask-msg-user");
+  const questions = log.querySelectorAll<HTMLElement>(".ask-turn");
   const last = questions[questions.length - 1];
   if (!last) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (windowOffset !== undefined) {
+    window.scrollTo({ top: Math.max(0, last.getBoundingClientRect().top + window.scrollY - windowOffset), behavior: still ? "auto" : "smooth" });
+    return;
+  }
   // Room under the newest question, so it can reach the top even before its
   // answer has filled in (earlier answers give theirs back).
-  log.querySelectorAll<HTMLElement>(".ask-msg-assistant").forEach(m => { m.style.minHeight = ""; });
-  const answer = last.nextElementSibling as HTMLElement | null;
-  if (answer) answer.style.minHeight = `${Math.max(0, log.clientHeight - last.offsetHeight - 48)}px`;
-  const top = last.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 12;
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  log.querySelectorAll<HTMLElement>(".ask-a").forEach(m => { m.style.minHeight = ""; });
+  const answer = last.querySelector<HTMLElement>(".ask-a");
+  const head = answer ? answer.getBoundingClientRect().top - last.getBoundingClientRect().top : 0;
+  if (answer) answer.style.minHeight = `${Math.max(0, log.clientHeight - head - 64)}px`;
+  const top = last.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 4;
   log.scrollTo({ top: Math.max(0, top), behavior: still ? "auto" : "smooth" });
 }
-
