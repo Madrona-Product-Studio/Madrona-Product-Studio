@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { thinkingEntries } from "../../data/thinking";
-import { BcThumb } from "./BcArt";
+import PovThumb from "./PovThumb";
 import { useBcCover } from "./bcCover";
 import "./article-template.css";
 
@@ -247,7 +247,7 @@ export function RelatedReading({ currentHref, limit = 3 }: { currentHref: string
       <div className="art-related-grid">
         {items.map((e) => (
           <Link key={e.href} to={e.href} className="art-related-card">
-            <div className="m2-pov-plate bc-plate"><BcThumb entry={e} /></div>
+            <div className="m2-pov-plate"><PovThumb motif={e.motif} /></div>
             <div className="art-related-body">
               <span className="art-related-type">{e.type}</span>
               <h3>{e.title}</h3>
