@@ -4,6 +4,7 @@ import LabMeta from "./LabMeta";
 import M2Nav from "./M2Nav";
 import SiteFooter from "./SiteFooter";
 import { useReveal } from "./useReveal";
+import { askedThisVisit } from "../../lib/askSignals";
 import { track } from "../../lib/analytics";
 import "./madrona-v2.css";
 import "./connect.css";
@@ -159,7 +160,7 @@ export default function MadronaV2Connect() {
         track("contact_error", { reason: `api_${res.status}` });
         setError(data.error || "Something went wrong."); setStatus("error"); return;
       }
-      track("contact_submit", { topics: topics.join(",") || "none", from: handoff.from || "direct" });
+      track("contact_submit", { topics: topics.join(",") || "none", from: handoff.from || "direct", after_ask: askedThisVisit() ? "yes" : "no" });
       setStatus("success");
     } catch {
       track("contact_error", { reason: "network" });

@@ -111,3 +111,12 @@
 .ask-next button{font:500 13px/1.25 Inter,sans-serif;text-align:left;padding:8px 12px;border-radius:999px;border:1px solid rgba(26,23,20,.16);background:transparent;color:inherit;cursor:pointer;transition:border-color 140ms ease,background-color 140ms ease}
 .ask-next button:hover{border-color:var(--ask-orange);background:#fff}
 .ask-next button:focus-visible{outline:2px solid var(--ask-orange);outline-offset:2px}
+
+/* Was this useful? (2026-12-06): one quiet line under the latest answer,
+   text buttons so it never competes with the Ask next pills. currentColor,
+   so it reads on the panel and on the /ask page alike. */
+.ask-feedback{display:flex;align-items:center;gap:2px;min-height:24px;margin:8px 0 0;font:500 12px/1 Inter,sans-serif;color:inherit;opacity:.68}
+.ask-feedback span{margin-right:4px}
+.ask-feedback button{min-height:24px;padding:0 6px;border:0;border-radius:4px;background:none;color:inherit;font:600 12px/1 Inter,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.ask-feedback button:hover{opacity:1;text-decoration-color:var(--ask-orange,#E55728)}
+.ask-feedback button:focus-visible{outline:2px solid var(--ask-orange,#E55728);outline-offset:2px}

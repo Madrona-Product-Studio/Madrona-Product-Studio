@@ -1,9 +1,10 @@
 // The Ask conversation as elements: answers with checked site links, the
 // Read-more cards, and the suggested next questions. Shared by the corner
 // panel and the /ask page (2026-11-28). Never renders HTML from the model.
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { KIND, PLACES, placesIn, splitFollowUps, type Turn } from "../lib/askChat";
 import { track } from "../lib/analytics";
+import { classifyAnswer } from "../lib/askSignals";
 
 export type Go = (href: string) => void;
 
@@ -45,6 +46,18 @@ function Cards({ text, go }: { text: string; go: Go }) {
   </div>;
 }
 
+// Was this answer useful? One tap, sent as an anonymous label with the
+// answer's outcome (lib/askSignals.ts); no text leaves the page.
+function Feedback({ text, pathname }: { text: string; pathname: string }) {
+  const [sent, setSent] = useState<"up" | "down" | null>(null);
+  const send = (value: "up" | "down") => { setSent(value); track("ask_feedback", { value, outcome: classifyAnswer(text), page: pathname }); };
+  if (sent) return <div className="ask-feedback" role="status">Thanks. That helps us make Ask better.</div>;
+  return <div className="ask-feedback"><span>Useful?</span>
+    <button type="button" onClick={() => send("up")} aria-label="Yes, this answer was useful">Yes</button>
+    <button type="button" onClick={() => send("down")} aria-label="No, this answer was not useful">No</button>
+  </div>;
+}
+
 export function AskThread({ turns, busy, ask, go, pathname }: { turns: Turn[]; busy: boolean; ask: (q: string) => void; go: Go; pathname: string }) {
   return <>{turns.map((turn, i) => <div key={i} className={`ask-msg ask-msg-${turn.role} ${turn.error ? "is-error" : ""}`}>
     {turn.role === "user" ? turn.content : !turn.content ? <span className="ask-thinking" aria-label="Thinking"><i /><i /><i /></span> : (() => {
@@ -54,6 +67,7 @@ export function AskThread({ turns, busy, ask, go, pathname }: { turns: Turn[]; b
       return <>
         <Rendered text={body} go={go} />
         {settled && <Cards text={body} go={go} />}
+        {settled && last && <Feedback key={turn.content.length} text={turn.content} pathname={pathname} />}
         {settled && last && next.length > 0 && <div className="ask-next"><p className="ask-cards-label">Ask next</p>
           {next.map(q => <button type="button" key={q} onClick={() => { track("ask_followup", { page: pathname }); ask(q); }}>{q}</button>)}</div>}
       </>;
