@@ -12,6 +12,8 @@
  * underscore-prefixed paths); they are bundled into whatever imports them.
  */
 
+import { isAllowedOrigin } from "./origin.js";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function json(body: unknown, status = 200): Response {
@@ -31,6 +33,14 @@ export function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
   return request.headers.get("x-real-ip") ?? "unknown";
+}
+
+// Refuse a POST that did not come from one of the site's own pages: no
+// Origin header, or one that is not exactly on the allow-list (see origin.ts).
+// Returns the 403 to send, or null when the request may proceed.
+export function rejectForeignOrigin(request: Request): Response | null {
+  if (isAllowedOrigin(request.headers.get("origin"), process.env)) return null;
+  return json({ error: "Invalid request." }, 403);
 }
 
 export function isJsonRequest(request: Request): boolean {
@@ -61,19 +71,22 @@ export function rateLimited(key: string, limit: number, windowMs: number): boole
 }
 
 // Per-instance daily counter, used as a best-effort spend guard on the
-// model-backed routes. Resets when the UTC date changes, and independently on
-// every cold start, so it bounds one instance's day rather than the account.
+// model-backed and mail-sending routes. Resets when the UTC date changes, and
+// independently on every cold start, so it bounds one instance's day rather
+// than the account; the account-level bound is the provider's spend limit.
+// Keyed per route so two routes bundled together never share one budget.
 let dayKey = "";
-let dayCount = 0;
+const dayCounts = new Map<string, number>();
 
-export function overDailyCap(cap: number): boolean {
+export function overDailyCap(cap: number, key = "default"): boolean {
   const today = new Date().toISOString().slice(0, 10);
   if (today !== dayKey) {
     dayKey = today;
-    dayCount = 0;
+    dayCounts.clear();
   }
-  if (dayCount >= cap) return true;
-  dayCount += 1;
+  const count = dayCounts.get(key) ?? 0;
+  if (count >= cap) return true;
+  dayCounts.set(key, count + 1);
   return false;
 }
 

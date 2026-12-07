@@ -19,6 +19,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { report } from "./_lib/report.js";
+import { clientIp, isJsonRequest, json, overDailyCap, rateLimited, rejectForeignOrigin } from "./_lib/guard.js";
 import { jsonSchemaOutputFormat } from "@anthropic-ai/sdk/helpers/json-schema";
 import { createHash } from "node:crypto";
 import {
@@ -32,31 +33,18 @@ import {
 } from "../src/assessment-ai/prompts.js";
 
 const TIMEOUT_MS = 3500;
+// Per-IP: one assessment makes about two calls (chips at start, bridge at
+// the end), so 10 in ten minutes is several full runs. Daily cap: the same
+// pattern as /api/ask and /api/agent-demo; over it the client quietly falls
+// back to the rule-only flow (204, as when no key is set).
+const RATE_LIMIT = 10;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_MAX = 30;
+const DAILY_CAP = 600;
 const CACHE_MAX = 500;
 
 // Best effort: the function instance may be recycled at any time and several
 // may run at once. Enough to blunt a loop; a WAF rule is the real limit.
-const hits = new Map<string, number[]>();
 const cache = new Map<string, { status: number; body: string | null }>();
-
-function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
-}
-
-function clientIp(request: Request): string {
-  return request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
-}
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter(t => now - t < RATE_WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > RATE_MAX;
-}
 
 function remember(key: string, status: number, body: string | null): Response {
   if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value!);
@@ -65,6 +53,9 @@ function remember(key: string, status: number, body: string | null): Response {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const foreign = rejectForeignOrigin(request);
+  if (foreign) return foreign;
+  if (!isJsonRequest(request)) return json({ error: "Invalid request." }, 415);
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) return new Response(null, { status: 204 });
 
@@ -78,7 +69,7 @@ export async function POST(request: Request): Promise<Response> {
   const mode = data.mode === "chips" || data.mode === "bridge" ? data.mode : null;
   if (!mode) return json({ error: "Invalid request." }, 400);
 
-  if (rateLimited(clientIp(request))) return new Response(null, { status: 429 });
+  if (rateLimited(`assist:${clientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) return new Response(null, { status: 429 });
 
   const client = new Anthropic({ apiKey, maxRetries: 0, timeout: TIMEOUT_MS });
   const controller = new AbortController();
@@ -94,6 +85,7 @@ export async function POST(request: Request): Promise<Response> {
       const key = createHash("sha256").update(`chips|${text}|${[...chips].sort().join(",")}`).digest("hex");
       const hit = cache.get(key);
       if (hit) return new Response(hit.body, { status: hit.status, headers: hit.body ? { "content-type": "application/json" } : undefined });
+      if (overDailyCap(DAILY_CAP, "read-assist")) return new Response(null, { status: 204 });
 
       const response = await client.messages.parse(
         {
@@ -125,6 +117,7 @@ export async function POST(request: Request): Promise<Response> {
     const key = createHash("sha256").update(`bridge|${title}|${heard.join("|")}|${summary}`).digest("hex");
     const hit = cache.get(key);
     if (hit) return new Response(hit.body, { status: hit.status, headers: hit.body ? { "content-type": "application/json" } : undefined });
+    if (overDailyCap(DAILY_CAP, "read-assist")) return new Response(null, { status: 204 });
 
     const response = await client.messages.parse(
       {
