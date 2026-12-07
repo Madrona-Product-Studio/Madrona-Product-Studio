@@ -1,17 +1,19 @@
-// /ask: Ask Madrona as a page you can send people to (Charlie, 2026-11-28).
-// The same assistant and the same conversation as the corner panel
-// (lib/askChat.ts, components/AskThread.tsx), full size, with starters for
-// the four doors and the whole library it can point to underneath.
-import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+// /ask: Ask Madrona as a page you can send people to (Charlie, 2026-11-28;
+// R2 design 2026-12-06). The same assistant and the same conversation as the
+// corner panel (lib/askChat.ts, components/AskThread.tsx), as a labeled
+// spread on the page's own sky, with the library it can point to underneath.
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import LabMeta from "../lab/LabMeta";
 import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
-import { AskThread, type Go } from "../../components/AskThread";
-import { ENTRIES, KIND, STARTER_GROUPS, scrollToLatestQuestion, useAskChat } from "../../lib/askChat";
+import { AskStatus, AskThread, Composer, MoreBelow, Starters, type Go } from "../../components/AskThread";
+import { ENTRIES, KIND, STARTER_GROUPS, handOff, scrollToLatestQuestion, useAskChat } from "../../lib/askChat";
+import { ASK_DISCLOSURE, ASK_PROMPT, warmAskFont } from "../../lib/ask";
 import { track } from "../../lib/analytics";
 import "../lab/madrona-v2.css";
 import "./v3.css";
+import "../../components/ask-madrona.css";
 import "./ask-page.css";
 
 const ORDER = ["tool", "guide", "service", "page"] as const;
@@ -21,31 +23,37 @@ const SKIP_IN_LIBRARY = new Set(["/", "/connect"]);
 export default function AskPage() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { turns, busy, ask, clear } = useAskChat(pathname);
+  const { turns, busy, ask, stop, retry, clear, lastQuestion } = useAskChat(pathname);
   const [draft, setDraft] = useState("");
   const log = useRef<HTMLDivElement>(null);
-  const input = useRef<HTMLTextAreaElement>(null);
+  const input = useRef<HTMLDivElement>(null);
 
+  useEffect(() => { warmAskFont(); }, []);
   const go = useCallback<Go>((href) => { track("ask_link", { to: href, page: pathname }); navigate(href); }, [navigate, pathname]);
-  const send = useCallback((q: string) => { setDraft(""); void ask(q); }, [ask]);
+  const refocus = useRef(false);
+  const send = useCallback((q: string) => { if (!q.trim()) return; refocus.current = document.activeElement?.tagName === "TEXTAREA"; setDraft(""); ask(q); }, [ask]);
+  const pageArea = useCallback(() => document.scrollingElement as HTMLElement | null, []);
+  const dockEl = useCallback(() => document.querySelector<HTMLElement>(".askp-dock"), []);
+  const person = useCallback(() => { handOff(turns); track("cta_click", { label: "Talk to a person", to: "/connect", source: "ask-page" }); navigate("/connect?from=ask"); }, [turns, navigate]);
 
-  // A new question moves to the top once; the answer fills in below it.
+  // A new question moves to the top of the window once (below the nav); the
+  // answer fills in below it.
   const questions = turns.filter(t => t.role === "user").length;
-  useEffect(() => { if (questions) scrollToLatestQuestion(log.current); }, [questions]);
-  useEffect(() => { if (!busy) input.current?.focus({ preventScroll: true }); }, [busy]);
+  useEffect(() => {
+    if (!questions) return;
+    scrollToLatestQuestion(log.current, 96);
+    if (refocus.current) { refocus.current = false; document.querySelector<HTMLTextAreaElement>(".askp-dock textarea")?.focus({ preventScroll: true }); }
+  }, [questions]);
   // openAsk() from anywhere on this page asks here.
   useEffect(() => {
-    const onAsk = (event: Event) => { const q = (event as CustomEvent<{ q?: string }>).detail?.q; if (q) send(q); else input.current?.focus(); };
+    const onAsk = (event: Event) => { const q = (event as CustomEvent<{ q?: string }>).detail?.q; if (q) send(q); else input.current?.querySelector("textarea")?.focus(); };
     window.addEventListener("madrona:ask", onAsk);
     return () => window.removeEventListener("madrona:ask", onAsk);
   }, [send]);
 
+  const fresh = turns.length === 0;
   const submit = (event: FormEvent) => { event.preventDefault(); send(draft); };
-  const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); send(draft); } };
-
   const groups = ORDER.map(kind => ({ kind, items: ENTRIES.filter(e => e.kind === kind && !SKIP_IN_LIBRARY.has(e.path)) })).filter(g => g.items.length);
-  const count = (kind: string) => ENTRIES.filter(e => e.kind === kind).length;
-  const sections = ENTRIES.reduce((n, e) => n + e.sections.length, 0);
 
   return <div className="m2 v3 askp">
     <LabMeta title="Ask Madrona · Madrona Product Studio" />
@@ -53,37 +61,32 @@ export default function AskPage() {
     <main id="main">
       <section className="v3-section v3-shell askp-top" aria-labelledby="askp-h">
         <div className="askp-rail">
-          <p className="v3-kicker">Ask Madrona <span className="askp-beta">Beta</span></p>
+          <img className="askp-frond" src="/brand/madrona-frond-mark.svg" alt="" width={40} height={40} />
+          <p className="askp-kicker">Ask Madrona, in beta</p>
           <h1 id="askp-h">Ask about your business, your idea, or AI.</h1>
-          <p className="askp-lede">Short, honest answers, and a pointer to the guide, working demo or service on this site that goes deeper.</p>
-          <ul className="askp-knows" aria-label="What Ask can point you to">
-            <li><b>{count("tool")}</b> working demos and tools</li>
-            <li><b>{count("guide")}</b> guides</li>
-            <li><b>{count("service")}</b> services</li>
-            <li><b>{sections}</b> sections it can link to directly</li>
-          </ul>
-          <p className="askp-fine">Answers are written by AI and can be wrong. Nothing you type is stored. <Link to="/connect" onClick={() => track("cta_click", { label: "Talk to a person", to: "/connect", source: "ask-page" })}>Talk to a person</Link></p>
+          <p className="askp-lede">A straight answer from a small studio that builds this for a living, and the guide or working demo on this site that goes deeper.</p>
+          <p className="askp-fine">{ASK_DISCLOSURE} This tab keeps the conversation until you close it or start over. <button type="button" className="ask-textbtn" onClick={person}>Talk to a person</button></p>
         </div>
 
-        <div className="askp-chat" aria-label="Ask Madrona">
-          <div className="askp-log" ref={log} aria-live="polite">
-            {turns.length === 0 && <div className="askp-starters">
+        <div className="askp-ask" aria-label="Ask Madrona">
+          <AskStatus turns={turns} busy={busy} />
+          <div className="askp-log" ref={log} aria-label="Conversation">
+            {fresh && <form className="askp-start" onSubmit={submit}>
+              <div ref={input}><Composer id="askp-input" label="Your question" value={draft} onChange={setDraft} onSend={() => send(draft)} onUp={() => setDraft(lastQuestion())} busy={busy} onStop={stop} placeholder={ASK_PROMPT} /></div>
+            </form>}
+            {fresh && <div className="askp-starters">
               {STARTER_GROUPS.map(g => <div key={g.door} className="askp-group">
-                <p className="askp-group-door">{g.door}</p>
-                {g.questions.map(q => <button type="button" key={q} onClick={() => { track("ask_starter", { door: g.door, page: pathname }); send(q); }}>{q}</button>)}
+                <p className="ask-small">{g.door}</p>
+                <Starters questions={g.questions} label={`${g.door} questions`} onPick={q => { track("ask_starter", { door: g.door, page: pathname }); send(q); }} />
               </div>)}
             </div>}
-            <AskThread turns={turns} busy={busy} ask={send} go={go} pathname={pathname} />
+            <AskThread turns={turns} busy={busy} ask={send} retry={retry} person={person} go={go} pathname={pathname} />
           </div>
-          <form className="ask-form askp-form" onSubmit={submit}>
-            <label className="ask-sr" htmlFor="askp-input">Your question</label>
-            <textarea id="askp-input" ref={input} rows={2} maxLength={1000} placeholder="I run a… and I'm wondering…" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={onKeyDown} />
-            <div className="ask-actions">
-              <p>Enter to ask, Shift+Enter for a new line.</p>
-              {turns.length > 0 && <button type="button" className="ask-clear" onClick={clear} disabled={busy}>Start over</button>}
-              <button type="submit" className="ask-send" disabled={busy || !draft.trim()}>Ask</button>
-            </div>
-          </form>
+          {!fresh && <MoreBelow area={pageArea} dock={dockEl} />}
+          {!fresh && <form className="askp-dock" onSubmit={submit}>
+            <div ref={input}><Composer id="askp-input" label="Ask a follow-up" value={draft} onChange={setDraft} onSend={() => send(draft)} onUp={() => setDraft(lastQuestion())} busy={busy} onStop={stop} placeholder={turns[turns.length - 1]?.error ? "Ask again" : "Ask a follow-up"} /></div>
+            <p className="ask-small ask-dock-row"><button type="button" className="ask-textbtn" onClick={person}>Talk to a person</button><button type="button" className="ask-textbtn" onClick={clear} disabled={busy}>Start over</button></p>
+          </form>}
         </div>
       </section>
 
