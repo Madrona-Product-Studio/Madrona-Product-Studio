@@ -73,7 +73,8 @@
   .bc-cover-copy { padding: 0 20px; position: static; }
   .bc-rail { margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
   .bc-rail-top { min-height: 0; padding-bottom: 14px; padding-top: 16px; }
-  .bc-rail-bot { min-height: 0; padding-bottom: 0; padding-top: 14px; }
+  /* the date drops under the byline when the two do not fit side by side */
+  .bc-rail-bot { flex-wrap: wrap; min-height: 0; padding-bottom: 0; padding-top: 14px; row-gap: 4px; }
   .art .bc-cover .art-title { font-size: clamp(2rem, 8.4vw, 2.5rem); margin: 28px 0 28px; max-width: none; }
   .bc-rail-bot .art-metaline .dot { margin: 0 6px; }
 }

@@ -88,7 +88,8 @@ export function ArticleHeader({
             <h1 className="art-title">{title}</h1>
             <div className="bc-rail bc-rail-bot">
               <p className="art-metaline">
-                by <Link to={authorHref}>{author}</Link>
+                {/* one span so "by" never breaks away from the name on a narrow rail */}
+                <span>by <Link to={authorHref}>{author}</Link></span>
                 {rest.map((m) => (
                   <span key={m}>
                     <span className="dot">·</span>
