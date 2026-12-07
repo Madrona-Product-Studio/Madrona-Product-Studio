@@ -8,7 +8,7 @@ import LandingPage, { type LandingConfig } from "./LandingPage";
 const CONFIG: LandingConfig = {
   slug: "new-products",
   title: "New Products · Madrona Product Studio",
-  kicker: "New Products",
+  kicker: "App & product development",
   headline: <>Turn a good idea into a real product, <span>without betting the business on it.</span></>,
   lede: "We test the idea with real people first, then build the smallest version worth shipping. One senior team, from the first sketch to launch.",
   heroVisual: <ProductsHero />,

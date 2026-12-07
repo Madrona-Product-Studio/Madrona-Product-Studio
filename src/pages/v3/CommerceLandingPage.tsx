@@ -13,7 +13,7 @@ import LandingPage, { type LandingConfig } from "./LandingPage";
 const CONFIG: LandingConfig = {
   slug: "ecommerce-loyalty",
   title: "Ecommerce & Loyalty · Madrona Product Studio",
-  kicker: "Ecommerce & Loyalty",
+  kicker: "Ecommerce & loyalty",
   headline: <>Sell online, and turn first orders <span>into regulars.</span></>,
   lede: "We set up your Shopify store in about two weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to.",
   worksWith: ["Shopify", "PayPal", "Stripe", "QuickBooks", "Google Shopping", "Gmail"],

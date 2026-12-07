@@ -26,10 +26,12 @@ const P = {
 // line and its terms. 2026-10-06 (Charlie): the first call is free, a written
 // quote is free, and a recommendations assessment (AI) is paid. 2026-10-12:
 // booking removed; the note is the main button, email right beside it.
+// 2026-11-28 (Charlie): cleaned up; the terms sit under each name, not as
+// pills of three different widths.
 const STEPS = [
-  { n: "01", name: "Send a note", line: "Tell us what you need. We reply within two business days with a clear first move.", terms: "Free" },
-  { n: "02", name: "Get a quote in writing", line: "Scope and price, in writing. For AI work, an optional paid assessment maps your week first.", terms: "Free · yours to keep" },
-  { n: "03", name: "Start small", line: "A scoped first project with its win named up front, like a two-week AI setup.", terms: "Paid · only if it makes sense" },
+  { n: "01", name: "Tell us about it", terms: "Free", line: "A short note on what you need. A person replies within two business days with a clear first move." },
+  { n: "02", name: "Get a written quote", terms: "Free, and yours to keep", line: "Scope and price in writing. For AI work, an optional paid assessment can map your week first." },
+  { n: "03", name: "Start small", terms: "Paid, only if it makes sense", line: "One scoped first project with its win named up front, like a two-week AI setup." },
 ];
 
 export default function SiteFooter({ cta = true }: { cta?: boolean }) {
@@ -41,14 +43,14 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
             <div className="m2-fc-solo-inner fc-close">
               <div>
                 <p className="fc-kicker">Get started</p>
-                <h2>It starts with <span>a short note.</span></h2>
-                <p>Tell us where the friction is, or what you’d like to exist next. We reply within two business days.</p>
+                <h2>Tell us what you’re <span>working on.</span></h2>
+                <p>Where the friction is, or what you’d like to exist next. A person reads every note and replies within two business days.</p>
                 <div className="fc-actions">
-                  <Link className="m2-fc-btn" to={CONTACT} onClick={ctaClick("Send us a note", CONTACT, "footer")}>Send us a note <I d={P.arrow} /></Link>
+                  <Link className="m2-fc-btn" to={CONTACT} onClick={ctaClick("Tell us about your project", CONTACT, "footer")}>Tell us about your project <I d={P.arrow} /></Link>
                   <a className="fc-alt" href={`mailto:${EMAIL}`} onClick={() => track("email_click", { source: "footer-box" })}>or email {EMAIL}</a>
                 </div>
               </div>
-              <ol className="fc-steps">{STEPS.map(s => <li key={s.n}><span>{s.n}</span><div><strong>{s.name}</strong><p>{s.line}</p></div><em>{s.terms}</em></li>)}</ol>
+              <ol className="fc-steps" aria-label="How it starts">{STEPS.map(s => <li key={s.n}><span>{s.n}</span><div><strong>{s.name}</strong><em>{s.terms}</em><p>{s.line}</p></div></li>)}</ol>
             </div>
           </div>
         </div>
@@ -63,16 +65,15 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
             <Link to="/apps">Apps</Link>
             <Link to="/resources">Resources</Link>
             <Link to="/about">About</Link>
-            <Link to="/ai-opportunities">AI opportunity assessment</Link>
+            <Link to="/ai-opportunities">AI assessment</Link>
             <Link to="/connect">Contact</Link>
           </nav>
           <div className="m2-fc-contact">
-            <p>PNW, USA</p>
             <a href={`mailto:${EMAIL}`} onClick={() => track("email_click", { source: "footer" })}>{EMAIL}</a>
           </div>
         </div>
         <div className="m2-fc-foot-legal">
-          <span>© 2026 Madrona Product Studio</span>
+          <span>© 2026 Madrona Product Studio</span><span>Based in the beautiful PNW</span>
         </div>
       </div>
     </footer>

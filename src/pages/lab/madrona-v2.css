@@ -2289,3 +2289,20 @@ html[data-theme="night"] .fc-alt, html[data-theme="dusk"] .fc-alt { color: #403a
 @media (max-width: 640px) { .fc-close .m2-fc-btn { font-size: .74rem; letter-spacing: .05em; padding: 15px 18px; white-space: nowrap; } }
 .m2-navmenu-email { color: var(--ink-soft, #3a3c39); display: inline-block; font-size: .92rem; font-weight: 600; margin-top: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .m2-cx-book > h3 { margin-bottom: 18px; }
+.m2-navmenu-ask{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+
+/* Contact close, cleaned up (Charlie, 2026-11-28): sentence-case button like
+   the rest of the site, the steps aligned to the heading, terms as a quiet
+   line under each name, the legal row as one left-to-right line. */
+.fc-close .m2-fc-btn{font-size:.95rem;letter-spacing:0;text-transform:none;padding:14px 22px}
+.fc-close .fc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.fc-steps{margin:0}
+.fc-steps li{grid-template-columns:30px minmax(0,1fr);gap:14px;padding:18px 0}
+.fc-steps li > span{font-size:12px}
+.fc-steps strong{display:inline;font-size:1.05rem}
+.fc-steps em{display:inline;margin-left:10px;font-style:normal;font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--bark-dark,#BC431D)}
+.fc-steps li p{margin-top:6px;max-width:46ch}
+.m2-fc-foot-legal{justify-content:space-between}
+@media (max-width:600px){.fc-steps em{display:block;margin:4px 0 0}.m2-fc-foot-legal{flex-direction:column;align-items:flex-start;gap:4px}}
+.fc-steps em{background:none;padding:0;border-radius:0;color:#F0A98F}
+html[data-theme="night"] .fc-steps em,html[data-theme="dusk"] .fc-steps em{background:none;padding:0;color:#BC431D}

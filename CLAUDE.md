@@ -197,9 +197,17 @@ Every page should be able to route here. Three steps, published on
 `/how-it-works`:
 
 1. **A free first conversation, by note or email** — reply within two
-   business days. The nav says "Get in touch"; page CTAs say "Send us a
-   note" → `/connect`, with the email address beside them. (No booking
-   since 2026-10-12.)
+   business days. Every button and link that opens the note form, nav
+   included, says "Tell us about your project" → `/connect` (Charlie,
+   2026-11-28: it replaced "Start a conversation", which read too close to
+   the Ask chat; before that "Get in touch" and "Send us a note"). The second action, where
+   there is one, is "Ask a question" (the Ask panel). Under the buttons: "No
+   cost to talk. We reply within two business days." with the email beside
+   it. (No booking since 2026-10-12.)
+   The four areas are named, everywhere: AI & automation · Branding & web
+   design · Ecommerce & loyalty · App & product development (Charlie,
+   2026-11-28, chosen to match what people search for). Page URLs did not
+   change.
 2. **A written quote, free** — scope and price in writing. For AI work, an
    optional paid Operations Assessment ($300, credited toward setup) maps
    the week first (rule, Charlie 2026-10-06: first conversation free, quote
@@ -208,6 +216,13 @@ Every page should be able to route here. Three steps, published on
    Prices ARE published on the area landing pages (from $1,500 AI setup,
    $2,000 site, $2,500 store, $3,000 validation; `src/data/offer.ts`), never
    in heroes.
+
+   **How actions look (Charlie, 2026-11-28):** one filled pill per section for
+   the main action; an outlined pill of the same size beside it for the other
+   way in; text links only inside sentences, underlined. Sentence case, 48px
+   tall (44px in the nav), → for "go on", ↗ for "opens elsewhere". On phones a
+   pair stacks full width. The system lives in `src/styles/cta.css`; don't add
+   uppercase or text-link CTAs at the end of a section.
 
 Booking was **removed** (Charlie, 2026-10-12: less time for calls). People
 reach the studio only by **a note** (the `/connect` form → `/api/contact`,
@@ -334,3 +349,21 @@ bold-stroke frond on the charcoal disc (regular weight washes out below
 The topo/contour motif (the hero's "chart of the bay" and the static
 field on OG cards) is the sanctioned madrona-adjacent visual element —
 sensibility over depiction, as always.
+
+## Findability: search and AI assistants (2026-11-28)
+
+- Crawlers and AI assistants that do not run JavaScript read each page's
+  `<noscript>` text. It comes from `src/data/seoText.json` (captured by
+  `scripts/build-seo-text.mjs` from the rendered pages), from article content,
+  or from a page's curated `sections` in `siteMeta.mjs` (the home page). After
+  changing a page's copy, re-run the capture with the dev server up:
+  `PLAYWRIGHT_PATH=~/.claude-tools/screenshot/node_modules/playwright/index.mjs node scripts/build-seo-text.mjs http://localhost:5185`
+- Structured data: LocalBusiness on every page (`index.html`), Service on each
+  `/services/*` page, Person on `/about` and `/charlie`, FAQPage wherever a page
+  shows a FAQ, Article on articles (all in `scripts/prerender.mjs`).
+- `llms.txt` and `sitemap.xml` are generated at build from the same routes.
+- After a production deploy, `node scripts/indexnow.mjs` tells Bing (and so
+  ChatGPT search) what changed.
+- Titles: about 60 characters, the searchable name first ("AI automation for
+  small businesses · Madrona Product Studio").
+

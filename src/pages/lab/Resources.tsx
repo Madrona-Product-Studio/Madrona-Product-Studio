@@ -54,7 +54,7 @@ export default function Resources() {
         </div>
         <div>
           <Link to="/ai-opportunities" className="rs-lead" onClick={ctaClick("Take the assessment", "/ai-opportunities", "resources-start")}>
-            <p className="rs-meta"><span className="rs-pill">Free · 2 minutes · no email</span></p>
+            <p className="rs-meta"><span className="rs-pill">Beta · free · 2 minutes · no email</span></p>
             <h3>Where does your week actually go?</h3>
             <p>Flag what eats your time and get a short, honest map of where AI can help, and the first move worth making.</p>
             <span className="rs-go">Take the AI opportunity assessment <span aria-hidden="true">→</span></span>

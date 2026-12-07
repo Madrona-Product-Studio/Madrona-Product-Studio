@@ -123,8 +123,8 @@ export function SitesWeBuild() {
           {k.href && <a className="v3-btn v3-btn-primary" href={k.href} target="_blank" rel="noreferrer" onClick={outboundClick(k.href, `sites-${k.id}`)}>
             Click through the full demo <span aria-hidden="true">↗︎</span><span className="swb-sr"> (opens in a new tab)</span>
           </a>}
-          <Link className="swb-more" to={NOTE_TO} onClick={ctaClick("Send us a note about yours", NOTE_TO, `sites-${k.id}`)}>
-            Send us a note about yours <span aria-hidden="true">→</span>
+          <Link className="swb-more" to={NOTE_TO} onClick={ctaClick("Tell us about yours", NOTE_TO, `sites-${k.id}`)}>
+            Tell us about yours <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

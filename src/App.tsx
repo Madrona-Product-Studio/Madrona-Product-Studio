@@ -11,6 +11,7 @@ import HomeV3 from "./pages/v3/HomeV3";
 import MadronaV2Apps from "./pages/lab/MadronaV2Apps";
 import MadronaV2Connect from "./pages/lab/MadronaV2Connect";
 import RouteGround from "./components/RouteGround";
+import AskMadrona from "./components/AskMadrona";
 const MadronaV2About = lazy(() => import("./pages/lab/MadronaV2About"));
 // Resources: Tools + Articles in one place (2026-09-30). /tools and
 // /thinking 301 here in vercel.json; their detail pages keep their URLs.
@@ -31,6 +32,7 @@ const MadronaV2SystemNote = lazy(() => import("./pages/lab/MadronaV2SystemNote")
 const MadronaV2InventoryNote = lazy(() => import("./pages/lab/MadronaV2InventoryNote"));
 const MadronaV2Open = lazy(() => import("./pages/lab/MadronaV2Open"));
 const MadronaSystem = lazy(() => import("./pages/lab/MadronaSystem"));
+const AskPage = lazy(() => import("./pages/v3/AskPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const WhereToStart = lazy(() => import("./pages/v3/WhereToStart"));
 const PitchKit = lazy(() => import("./pages/lab/PitchKit"));
@@ -60,6 +62,7 @@ export default function App() {
         <Route path="services" element={<ServicesV3 />} />
         <Route path="apps" element={<MadronaV2Apps />} />
         <Route path="connect" element={<MadronaV2Connect />} />
+        <Route path="ask" element={<AskPage />} />
         <Route path="about" element={<MadronaV2About />} />
         {/* Thinking — the studio feed (renamed from Our POV 2026-08-07). */}
         <Route path="resources" element={<Resources />} />
@@ -94,6 +97,7 @@ export default function App() {
       </Routes>
       </Suspense>
       </PageFade>
+      <AskMadrona />
     </BrowserRouter>
   );
 }

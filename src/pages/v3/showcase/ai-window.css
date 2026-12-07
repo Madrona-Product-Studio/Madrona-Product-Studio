@@ -1,0 +1,76 @@
+/* Door 01 · Fern & Field, an example landscaping crew, and the AI work in their
+   office. Their colours are the client's, shown as the work, so they live here
+   as values. Sibling of tidewater.css. */
+.v3 .v3-artifact.ff,.v3-artifact.ff{--dw-ink:#1f2a1f;--dw-muted:#6d776a;--dw-accent:#3f5f3a;--dw-done:#3f5f3a;--dw-paper:#fbfaf5;--dw-line:rgba(31,42,31,.12);--dw-wordmark:Figtree,Inter,sans-serif;--ff-ink:#1f2a1f;--ff-moss:#3f5f3a;--ff-moss-deep:#2f4a2c;--ff-clay:#b4643f;--ff-cream:#f3f0e6;--ff-paper:#fbfaf5;--ff-line:rgba(31,42,31,.12);--ff-soft:rgba(31,42,31,.07);--hue-mint-deep:var(--ff-moss);--ch-mint:var(--ff-moss);--ch-out:cubic-bezier(.23,1,.32,1);background:var(--ff-cream);color:var(--ff-ink);overflow:hidden}
+.ff *{letter-spacing:normal}
+
+
+.ff-photo{aspect-ratio:16/2.8}
+.ff-photo img{object-position:60% 30%}
+
+
+/* the three panes share one cell; the cell takes the tallest */
+/* the sort, in their colours */
+.ff .ch-head{padding-top:12px}
+.ff .ch-sorted .ch-keep li{padding:7px 18px 7px 16px}
+/* the crossed-off nine stay on the AI page; here the window has to fit one screen */
+.ff .ch-cut-wrap{display:none}
+.ff .ch-sorted .ch-map{padding-bottom:16px}
+.ff .ch-zone{background:color-mix(in srgb,var(--ff-moss) 9%,transparent)}
+/* the sort resolves: the three are numbered on the map and in the list, then
+   the first is marked as the one being built, which is the next beat */
+.ff .ch-keep li:first-child .ch-body strong::after{content:"Building first";display:inline-block;margin-left:10px;padding:3px 8px;border-radius:999px;vertical-align:2px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ff-moss)}
+.ff .ch-anim .ch-keep li:first-child .ch-body strong::after{animation:aw-pop .4s cubic-bezier(.23,1,.32,1) 4.4s both}
+.ff .ch-anim .ch-keep li:first-child{animation:ch-rise 460ms var(--ch-out) 3350ms both,aw-glow 1.2s ease 4.4s both}
+@keyframes aw-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes aw-glow{from{background:transparent}to{background:color-mix(in srgb,var(--ff-moss) 7%,transparent)}}
+
+
+/* Build */
+.aw-setup-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.aw-setup-list li{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px;border:1px solid var(--ff-line);border-radius:10px;background:#fff}
+.aw-setup-list b{font-size:11px;font-weight:700;letter-spacing:.08em!important;text-transform:uppercase;color:var(--ff-moss)}
+.aw-setup-list li:last-child b{color:var(--ff-clay)}
+.aw-setup-list span{font-size:14px;color:var(--ff-ink)}
+.aw-setup-list em{font-style:normal;font-size:12px;font-weight:600;color:var(--ff-moss)}
+.aw-on{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;font-weight:650;color:var(--ff-moss)}
+.aw-on i{width:10px;height:10px;border-radius:50%;background:var(--ff-moss);box-shadow:0 0 0 4px color-mix(in srgb,var(--ff-moss) 18%,transparent)}
+.aw-stage.is-beat-1 .aw-setup-list li,.aw-stage.is-beat-1 .aw-on{animation:aw-in .45s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(.25s + var(--i) * 520ms)}
+.aw-stage.is-beat-1 .aw-setup-list em{animation:aw-in .3s ease-out both;animation-delay:calc(.6s + var(--i) * 520ms)}
+
+/* Run */
+.aw-mail{border:1px solid var(--ff-line);border-radius:10px;background:#fff;overflow:hidden}
+.aw-to{margin:0;padding:10px 14px;font-size:12.5px;color:#56604f;border-bottom:1px solid var(--ff-soft)}
+.aw-to span{color:#8a9386;margin-right:8px}
+.aw-letter{padding:10px 14px 0;font-size:13px;line-height:1.5;color:#3d463b}
+.aw-letter p{margin:0 0 8px}
+.aw-ghost{color:transparent}
+.aw-mail-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 14px;padding:8px 0;border-top:1px solid var(--ff-soft);font-size:12px;color:var(--ff-moss)}
+.aw-approve{display:grid}
+.aw-approve b{grid-area:1/1;justify-self:end;font-size:12.5px;font-weight:650;white-space:nowrap}
+.aw-btn{padding:7px 12px;border-radius:7px;color:#fff;background:var(--ff-moss)}
+.aw-sent{color:var(--ff-moss);opacity:0;align-self:center}
+.aw-next{margin-top:10px}
+.aw-next-head{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;font-size:12px}
+.aw-next-head b{color:var(--ff-ink)}
+.aw-next-head span{color:var(--ff-clay)}
+.aw-next ul{list-style:none;margin:0;padding:0}
+.aw-next li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--ff-soft);font-size:13px;color:var(--ff-ink)}
+.aw-next li em{font-style:normal;font-size:11.5px;color:#7b8478;margin-left:6px}
+.aw-next li b{font-size:12px;font-weight:600;color:var(--ff-moss);white-space:nowrap}
+.aw-stage.is-beat-2 .aw-btn{animation:aw-press .35s ease-out 2.9s both}
+.aw-stage.is-beat-2 .aw-sent{animation:aw-in .4s ease-out 3.25s both}
+.aw-stage.is-beat-2 .aw-next li{animation:aw-in .4s ease-out both;animation-delay:calc(3.7s + var(--i) * 200ms)}
+@keyframes aw-press{40%{transform:scale(.95)}100%{opacity:0;transform:none}}
+@keyframes aw-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+
+/* Reduced motion: Run, finished */
+.ff.is-still .aw-btn{opacity:0}
+.ff.is-still .aw-sent{opacity:1}
+
+@media (max-width:600px){
+  .ff-photo{aspect-ratio:16/5.5}
+          .aw-setup-list li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .aw-setup-list b{grid-column:1/-1}
+  }

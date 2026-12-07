@@ -1,0 +1,72 @@
+/* /connect, simplified (Charlie, 2026-11-28): a rail with the heading and what
+   happens next, and the form as the one card. Every field is boxed the same
+   way; topics are small toggles; optional is marked, required is not. */
+.cx2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start;max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,96px) 24px clamp(56px,7vw,104px)}
+.cx2-rail{position:sticky;top:110px}
+.cx2-kicker{margin:0 0 14px;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--bark,#E55728)}
+.cx2 h1{margin:0 0 16px;font-family:var(--font-sans,Inter),sans-serif;font-size:clamp(2.2rem,3.6vw,3.3rem);font-weight:600;line-height:1.03;letter-spacing:-.035em}
+.cx2-lede{margin:0 0 32px;max-width:36ch;font-size:17px;line-height:1.55;opacity:.78}
+.cx2-steps{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.cx2-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.cx2-steps span{font:600 12px/1.6 ui-monospace,Menlo,monospace;color:var(--bark,#E55728)}
+.cx2-steps strong{display:block;font-size:15.5px;font-weight:600}
+.cx2-steps p{margin:4px 0 0;font-size:14px;line-height:1.5;opacity:.7}
+.cx2-email{margin:0;font-size:14px;opacity:.85}
+.cx2-email a{font-weight:600;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+
+/* the card: a light island in either theme */
+.cx2-card{--c-ink:#1a1714;--c-muted:#6f6657;--c-line:rgba(26,23,20,.16);--c-soft:rgba(26,23,20,.07);--c-accent:#E55728;--c-accent-text:#BC431D;--c-fill:#2F3135;
+  background:#fdfcfa;color:var(--c-ink);border:1px solid var(--c-line);border-radius:18px;padding:clamp(24px,3.4vw,40px);box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.cx2-form{display:grid;gap:24px}
+.cx2-carried{margin:0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--c-accent) 8%,#fff);font-size:14px;color:var(--c-ink)}
+.cx2-topics{margin:0;padding:0;border:0;min-width:0}
+.cx2-topics legend,.cx2-field > span{display:block;margin:0 0 10px;padding:0;font-size:14px;font-weight:600;color:var(--c-ink)}
+.cx2-field > span small{margin-left:6px;font-size:12.5px;font-weight:500;color:var(--c-muted)}
+.cx2-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cx2-chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px 0 12px;border:1px solid var(--c-line);border-radius:999px;background:#fff;color:var(--c-ink);font:500 14px/1 Inter,sans-serif;cursor:pointer;transition:border-color 140ms ease,background-color 140ms ease,color 140ms ease}
+.cx2-chip i{font-style:normal;width:16px;text-align:center;color:var(--c-muted)}
+.cx2-chip:hover{border-color:var(--c-ink)}
+.cx2-chip.is-on{background:var(--c-fill);border-color:var(--c-fill);color:#F7EDE4}
+.cx2-chip.is-on i{color:#F7EDE4}
+.cx2-chip:focus-visible,.cx2-field input:focus-visible,.cx2-field textarea:focus-visible,.cx2-send:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
+.cx2-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cx2-field{display:block;margin:0}
+.cx2-field input,.cx2-field textarea{display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--c-line);border-radius:10px;background:#fff;color:var(--c-ink);font:400 15.5px/1.45 Inter,sans-serif;transition:border-color 140ms ease}
+.cx2-field input{height:48px}
+.cx2-field textarea{min-height:112px;resize:vertical}
+.cx2-field input:hover,.cx2-field textarea:hover{border-color:rgba(26,23,20,.32)}
+.cx2-field textarea::placeholder{color:#9a9184}
+.cx2-field.is-invalid input{border-color:#b3261e}
+.cx2-msg{display:block;margin-top:6px;font-size:13px;font-style:normal;color:#b3261e}
+.cx2-submit{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-top:4px}
+.cx2-send{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 32px;border:0;border-radius:999px;background:var(--c-fill);color:#F7EDE4;font:600 15px/1 Inter,sans-serif;cursor:pointer;transition:background-color 160ms ease,transform 140ms ease}
+.cx2-send:hover{background:#1f2124}
+.cx2-send:active{transform:scale(.97)}
+.cx2-send:disabled{opacity:.6;cursor:default}
+.cx2-submit p{margin:0;font-size:13px;color:var(--c-muted)}
+.cx2-error{margin:0;font-size:14px;color:#b3261e}
+.cx2-error a{color:inherit;font-weight:600}
+.cx2-success{display:grid;justify-items:start;gap:10px;padding:12px 0}
+.cx2-success-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#2f7a55;color:#fff}
+.cx2-success-ic svg{width:22px;height:22px}
+.cx2-success h2{margin:6px 0 0;font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--c-ink)}
+.cx2-success p{margin:0;max-width:44ch;font-size:15px;line-height:1.55;color:var(--c-muted)}
+
+@media (max-width:900px){
+  .cx2{grid-template-columns:minmax(0,1fr);gap:32px}
+  .cx2-rail{position:static}
+  /* on a phone the form comes right after the heading; the steps follow it */
+  .cx2-rail{display:contents}
+  .cx2-kicker,.cx2 h1,.cx2-lede{order:0}
+  .cx2-card{order:1}
+  .cx2-steps,.cx2-email{order:2}
+  .cx2{gap:0}
+  .cx2-lede{margin-bottom:24px}
+  .cx2-steps{margin-top:36px}
+}
+@media (max-width:600px){
+  .cx2{padding-inline:16px}
+  .cx2-row{grid-template-columns:1fr}
+  .cx2-send{width:100%}
+  .cx2-card{border-radius:14px}
+}

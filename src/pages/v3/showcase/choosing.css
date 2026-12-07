@@ -1,0 +1,181 @@
+/* The two "choosing" windows on the homepage (ChoosingShowcase.tsx).
+   Mint is the positive-status color (what to start on); what is left out
+   reads in the quiet ink with its reason beside it. The orange stays out of
+   both windows except the step numbers, which wear the companion shade. */
+.ch-panel{--ch-mint:var(--hue-mint-deep,#39846d);font-family:Inter,sans-serif}
+.ch-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 22px 14px}
+.ch-head strong{font:500 22px/1.1 var(--font-serif),Inter,sans-serif;letter-spacing:-.02em;color:var(--v3-ink)}
+.ch-head span{color:var(--v3-muted);font-size:12px}
+.ch-head b{color:var(--v3-ink);font-weight:650}
+
+/* The map: twelve dots, three in the corner that matters. */
+.ch-map{position:relative;padding:4px 22px 30px 44px}
+.ch-map-plot{position:relative;height:190px;border-left:1px solid var(--v3-line);border-bottom:1px solid var(--v3-line);background:linear-gradient(var(--v3-soft),var(--v3-soft)) 50% 0/1px 100% no-repeat,linear-gradient(var(--v3-soft),var(--v3-soft)) 0 55%/100% 1px no-repeat}
+.ch-map-y,.ch-map-x{position:absolute;color:var(--v3-muted);font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.ch-map-y{left:22px;top:4px;transform-origin:0 0;transform:rotate(-90deg) translateX(-100%)}
+.ch-map-x{right:22px;bottom:10px}
+.ch-map-y::after,.ch-map-x::after{content:" →"}
+.ch-zone{position:absolute;left:0;top:0;width:50%;height:55%;background:color-mix(in srgb,var(--ch-mint) 9%,transparent)}
+.ch-zone b,.ch-zone-later,.ch-zone-skip{position:absolute;font:700 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ch-zone b{right:10px;bottom:9px;color:color-mix(in srgb,var(--ch-mint) 80%,var(--v3-ink))}
+.ch-zone-later{right:10px;top:10px;color:var(--v3-muted)}
+.ch-zone-skip{right:10px;bottom:9px;color:var(--v3-muted)}
+.ch-dot{position:absolute;width:9px;height:9px;margin:0 0 -4.5px -4.5px;border-radius:50%;background:var(--v3-faint);font-style:normal}
+.ch-dot.is-keep{display:grid;place-items:center;width:24px;height:24px;margin:0 0 -12px -12px;background:var(--ch-mint);color:#F7EDE4;font:700 11px/1 Inter,sans-serif;box-shadow:0 0 0 4px color-mix(in srgb,var(--ch-mint) 18%,transparent)}
+
+.ch-keep{margin:0;padding:0;list-style:none;border-top:1px solid var(--v3-line)}
+.ch-keep li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:start;padding:14px 22px;border-bottom:1px solid var(--v3-soft)}
+.ch-n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ch-mint);color:#F7EDE4;font:700 11px/1 Inter,sans-serif}
+.ch-body strong{display:block;color:var(--v3-ink);font-size:15px;font-weight:650;line-height:1.3}
+.ch-body em{display:block;margin-top:3px;color:var(--v3-clay);font-size:13px;font-style:normal;line-height:1.45}
+.ch-tag{display:inline-block;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--ch-mint) 13%,var(--v3-card));color:color-mix(in srgb,var(--ch-mint) 82%,var(--v3-ink));font:700 9.5px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+
+.ch-cut-wrap{background:var(--v3-paper)}
+.ch-cut{margin:0;padding:6px 22px 8px;list-style:none}
+.ch-cut li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--v3-soft)}
+.ch-cut s{color:var(--v3-muted);font-size:13.5px;text-decoration-color:var(--v3-faint);text-decoration-thickness:1px}
+.ch-cut em{color:var(--v3-clay);font-size:13px;font-style:normal;line-height:1.4}
+.ch-cut-wrap .ch-cut li:last-child{border-bottom:0}
+.v3 .ch-more{display:flex;align-items:center;gap:8px;width:100%;padding:11px 22px 14px;border:0;border-top:1px solid var(--v3-soft);background:none;color:var(--v3-ink70);font:600 12.5px/1.2 Inter,sans-serif;text-align:left;cursor:pointer}
+.ch-more span{color:var(--v3-bark-dark);font-size:15px}
+.v3 .ch-more:hover{color:var(--v3-bark-dark)}
+.ch-more:focus-visible{outline:2px solid var(--v3-bark-dark);outline-offset:-3px}
+
+/* The idea, then the stage: five steps, one at a time, each with a picture. */
+.ch-panel{container-type:inline-size;--ch-out:cubic-bezier(.23,1,.32,1)}
+.ch-idea{padding:18px 22px;border-bottom:1px solid var(--v3-line)}
+.ch-idea span{display:block;margin-bottom:8px;color:var(--v3-muted);font:700 10px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ch-idea p{margin:0;color:var(--v3-ink70);font-size:15px;line-height:1.5}
+.ch-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--v3-line);background:var(--v3-paper)}
+.v3 .ch-rail button{position:relative;display:flex;flex-direction:column;gap:3px;padding:13px 12px 15px;border:0;border-left:1px solid var(--v3-soft);background:none;color:var(--v3-muted);text-align:left;cursor:pointer;transition:color 160ms ease,background-color 160ms ease}
+.v3 .ch-rail button:first-child{border-left:0}
+.ch-rail i{color:var(--v3-faint);font:500 10.5px/1 ui-monospace,"SF Mono",Menlo,monospace;font-style:normal}
+.ch-rail strong{color:inherit;font:600 12.5px/1.25 Inter,sans-serif}
+.ch-rail em{color:var(--v3-muted);font:500 10.5px/1.3 Inter,sans-serif;font-style:normal}
+.v3 .ch-rail button:hover{color:var(--v3-ink)}
+.v3 .ch-rail button.is-done{color:var(--v3-ink70)}
+.ch-rail .is-done i,.ch-rail .is-on i{color:var(--v3-bark-dark)}
+.v3 .ch-rail button.is-on{background:var(--v3-card);color:var(--v3-ink)}
+.v3 .ch-rail button:focus-visible{outline:2px solid var(--v3-bark-dark);outline-offset:-3px}
+.ch-rail-fill{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--v3-bark);transform-origin:0 50%;animation:ch-fill linear both}
+.ch-still .ch-rail .is-on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--v3-bark)}
+@keyframes ch-fill{from{transform:scaleX(0)}}
+@keyframes ch-rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes ch-pop{from{opacity:0;transform:scale(.6)}}
+
+.ch-stage{min-height:276px;background:var(--v3-card)}
+.ch-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;min-height:276px;padding:24px 22px;animation:ch-rise 420ms var(--ch-out) both}
+.ch-scene.is-wide{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.ch-scene.is-one{grid-template-columns:minmax(0,1fr);gap:22px;align-content:center}
+.ch-big{margin:0;color:var(--v3-ink);font:500 22px/1.22 var(--font-serif),Inter,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.ch-sub{margin:9px 0 0;color:var(--v3-clay);font-size:13.5px;line-height:1.5}
+.ch-scene .ch-tag+.ch-big{margin-top:12px}
+/* 01: what people said. */
+.ch-quotes{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ch-quotes q{padding:9px 13px;border:1px solid var(--v3-line);border-radius:13px 13px 13px 3px;background:var(--v3-paper);color:var(--v3-ink70);font-size:13.5px;line-height:1.4;quotes:"“" "”";animation:ch-rise 420ms var(--ch-out) 140ms both}
+.ch-quotes q:nth-child(2){align-self:flex-end;border-radius:13px 13px 3px 13px;animation-delay:440ms}
+.ch-quotes q:nth-child(3){animation-delay:740ms}
+/* 02: what exists, and the gap. */
+.ch-land{position:relative;height:178px;margin:0 6px 20px 0;border-left:1px solid var(--v3-line);border-bottom:1px solid var(--v3-line)}
+.ch-land-axis{position:absolute;left:0;right:0;bottom:-20px;display:flex;justify-content:space-between;color:var(--v3-muted);font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ch-land-axis b{font-weight:600}
+.ch-land-dot,.ch-land-gap{position:absolute;left:calc(var(--x)*100%);bottom:calc(var(--y)*100%);font-style:normal}
+.ch-land-dot{width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--v3-faint);animation:ch-pop 380ms var(--ch-out) both;animation-delay:calc(var(--i)*200ms + 200ms)}
+.ch-land-dot em,.ch-land-gap em{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--v3-clay);font:500 11px/1 Inter,sans-serif;font-style:normal;white-space:nowrap}
+.ch-land-gap{width:38px;height:38px;margin:0 0 -19px -19px;border:1.5px dashed var(--ch-mint);border-radius:50%;background:color-mix(in srgb,var(--ch-mint) 10%,transparent);animation:ch-pop 520ms var(--ch-out) 900ms both}
+.ch-land-gap em{left:46px;right:auto;color:color-mix(in srgb,var(--ch-mint) 82%,var(--v3-ink));font-weight:700}
+/* 03: the sentence, and what it puts first. */
+.ch-vision{max-width:20ch;margin:0;color:var(--v3-ink);font:500 30px/1.12 var(--font-serif),Inter,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.ch-strategy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:14px 0 0;list-style:none;border-top:1px solid var(--v3-line)}
+.ch-strategy li{color:var(--v3-ink70);font-size:13px;line-height:1.4;animation:ch-rise 420ms var(--ch-out) 300ms both}
+.ch-strategy li:nth-child(2){color:var(--v3-clay);animation-delay:480ms}
+.ch-strategy li:nth-child(3){color:var(--v3-muted);animation-delay:660ms}
+.ch-strategy b{display:block;margin-bottom:5px;color:var(--v3-muted);font:700 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ch-strategy li:first-child b{color:color-mix(in srgb,var(--ch-mint) 82%,var(--v3-ink))}
+/* 04: the first screen, assembling. */
+.ch-phone{position:relative;justify-self:center;display:flex;flex-direction:column;gap:8px;width:148px;min-height:236px;padding:26px 13px 14px;border:1.5px solid var(--v3-line);border-radius:20px;background:var(--v3-card);box-shadow:0 10px 26px rgba(26,23,20,.08)}
+.ch-phone-notch{position:absolute;left:50%;top:9px;width:34px;height:5px;margin-left:-17px;border-radius:3px;background:var(--v3-soft)}
+.ch-phone b{display:block;border-radius:3px;animation:ch-rise 460ms var(--ch-out) both}
+.ch-phone b:nth-of-type(1){animation-delay:200ms}
+.ch-phone b:nth-of-type(2){animation-delay:320ms}
+.ch-phone b:nth-of-type(3){animation-delay:400ms}
+.ch-phone b:nth-of-type(4){animation-delay:560ms}
+.ch-phone b:nth-of-type(5){animation-delay:680ms}
+.ch-phone b:nth-of-type(6){animation-delay:900ms}
+.ch-w-title{width:62%;height:9px;background:var(--v3-ink70)}
+.ch-w-line{height:5px;background:var(--v3-faint)}
+.ch-w-line.is-short{width:70%}
+.ch-phone .ch-w-field{height:26px;border:1.2px solid var(--v3-line);border-radius:5px}
+.ch-phone .ch-w-go{margin-top:auto;padding:9px 6px;border-radius:5px;background:var(--ch-mint);color:#F7EDE4;font:700 9.5px/1.1 Inter,sans-serif;text-align:center}
+/* 05: it is in use. */
+.ch-live{margin:0;padding:0;list-style:none;border-top:1px solid var(--v3-line)}
+.ch-live li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--v3-soft);color:var(--v3-ink);font-size:13px;font-weight:600;animation:ch-rise 420ms var(--ch-out) both;animation-delay:calc(var(--i)*380ms + 260ms)}
+.ch-live span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ch-mint);color:#F7EDE4}
+.ch-live svg{width:12px;height:12px}
+.ch-live em{grid-column:2;color:var(--v3-muted);font-size:11.5px;font-style:normal;font-weight:500}
+@container (max-width:520px){
+  .ch-rail em{display:none}
+  .v3 .ch-rail button{padding:11px 8px 13px}
+  .ch-rail strong{font-size:11.5px}
+  .ch-scene,.ch-scene.is-wide{grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;padding:20px 16px}
+  .ch-scene,.ch-stage{min-height:400px}
+  .ch-vision{font-size:25px}
+  .ch-phone{justify-self:start;min-height:190px}
+  .ch-big{font-size:19px}
+  .ch-strategy{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+
+/* The map's count: twelve candidates, nine crossed off one at a time, then
+   the three are numbered. The header count follows each dot's animationend.
+   Each rule is a "from", so the resting map is the finished one. */
+.ch-anim .ch-dot.is-cut{animation:ch-cross 420ms ease both;animation-delay:calc(var(--i)*260ms + 700ms)}
+@keyframes ch-cross{0%,1%{scale:1.35;background:var(--v3-card);box-shadow:inset 0 0 0 1.5px var(--v3-ink70)}45%{scale:1.7;background:var(--v3-card);box-shadow:inset 0 0 0 1.5px var(--v3-ink70)}}
+.ch-anim .ch-dot.is-keep{animation:ch-keep 520ms var(--ch-out) both;animation-delay:calc(var(--i)*160ms + 3150ms)}
+@keyframes ch-keep{from{scale:.5;background:var(--v3-card);color:transparent;box-shadow:inset 0 0 0 3px var(--v3-ink70)}}
+.ch-anim .ch-zone{animation:ch-fade 600ms ease 3050ms both}
+@keyframes ch-fade{from{opacity:0}}
+.ch-anim .ch-keep li{animation:ch-rise 460ms var(--ch-out) both;animation-delay:calc(var(--i)*140ms + 3350ms)}
+.ch-anim.is-hold *{animation-play-state:paused}
+
+@media(prefers-reduced-motion:reduce){
+  .ch-panel *,.ch-panel *::before{animation:none!important;transition:none!important}
+}
+
+/* In a wide window the map and the three it picks sit side by side, so the
+   whole payoff fits on one screen (checked in a 698px-tall browser, where the
+   stacked window ran 802px). Narrow windows stack. */
+@container (min-width:600px){
+  .ch-sorted{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);border-bottom:1px solid var(--v3-line)}
+  .ch-sorted .ch-map{padding:4px 18px 30px 44px}
+  .ch-sorted .ch-keep{align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-top:0;border-left:1px solid var(--v3-soft)}
+  .ch-sorted .ch-keep li{padding:13px 20px 13px 18px;gap:12px}
+  .ch-sorted .ch-keep li:last-child{border-bottom:0}
+  .ch-sorted .ch-body strong{font-size:14.5px}
+  .ch-sorted .ch-body em{font-size:12.5px}
+  .ch-sorted .ch-map-x{right:18px}
+}
+
+/* The provenance line at the foot of each window. */
+.v3 .ch-note{margin:0;padding:11px 22px;border-top:1px solid var(--v3-line);background:var(--v3-card);color:var(--v3-muted);font-size:11.5px}
+
+/* The rail's "Sounds like you?" list: each line picks the matching example. */
+.ch-you{margin:0;padding:0;list-style:none;border-top:1px solid var(--v3-line)}
+.ch-you li{border-bottom:1px solid var(--v3-soft)}
+.v3 .ch-you button{display:flex;align-items:baseline;gap:12px;width:100%;padding:13px 0;border:0;background:none;color:var(--v3-clay);font:400 14.5px/1.4 Inter,sans-serif;text-align:left;cursor:pointer;transition:color 160ms ease}
+.ch-you button::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;border:1px solid var(--v3-faint);transform:translateY(-1px);transition:background-color 160ms ease,border-color 160ms ease}
+.v3 .ch-you button:hover{color:var(--v3-ink)}
+.v3 .ch-you button[aria-pressed="true"]{color:var(--v3-ink);font-weight:600}
+.ch-you button[aria-pressed="true"]::before{border-color:var(--v3-bark);background:var(--v3-bark)}
+.ch-you button:focus-visible{outline:2px solid var(--v3-bark-dark);outline-offset:2px}
+
+@media(max-width:600px){
+  .ch-head{flex-direction:column;gap:4px;padding-inline:16px}
+  .ch-map{padding:4px 16px 28px 36px}
+  .ch-map-y{left:16px}
+  .ch-map-x{right:16px}
+  .ch-map-plot{height:170px}
+  .ch-keep li,.ch-idea{padding-inline:16px}
+  .ch-cut{padding-inline:16px}
+  .ch-cut li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .v3 .ch-more,.v3 .ch-note{padding-inline:16px}
+}
