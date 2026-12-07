@@ -24,7 +24,8 @@ export default function AskMadrona() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const onAskPage = pathname === "/ask";
-  const hidden = onAskPage || pathname.startsWith("/lab") || pathname === "/pitch-kit";
+  // Not on /connect either: the hand-off lands there, and the button covered the form.
+  const hidden = onAskPage || pathname.startsWith("/lab") || pathname === "/pitch-kit" || pathname === "/connect";
   const [open, setOpen] = useState(false);
   const [modal, setModal] = useState(false);
   const [draft, setDraft] = useState("");
@@ -35,7 +36,7 @@ export default function AskMadrona() {
   useFocusTrap(panel, open && modal, { initial: ".ask-head-title", returnTo: fab });
 
   const show = useCallback(() => { warmAskFont(); setModal(phone()); setOpen(true); }, []);
-  const hide = useCallback(() => { setOpen(false); if (!modal) fab.current?.focus(); }, [modal]);
+  const hide = useCallback(() => setOpen(false), []);
 
   // Follow a link from an answer: go there (and to its section). On a phone
   // the sheet closes so the page can be read; on a wider screen it stays.
@@ -54,6 +55,13 @@ export default function AskMadrona() {
   // Desktop: the field is ready to type in. Phone: focus lands on the title
   // (useFocusTrap), so the keyboard does not cover the sheet on opening.
   useEffect(() => { if (open && !modal) panel.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus({ preventScroll: true }); }, [open, modal]);
+  // On closing, focus goes back to the button (hidden while the panel is open,
+  // so the panel's own close is the only one on screen).
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open && !modal) fab.current?.focus();
+    wasOpen.current = open;
+  }, [open, modal]);
   // The page behind a phone sheet does not scroll.
   useEffect(() => {
     if (!open || !modal) return;
@@ -112,7 +120,7 @@ export default function AskMadrona() {
         <AskThread turns={turns} busy={busy} ask={send} retry={retry} person={person} go={go} pathname={pathname} />
       </div>
       {!fresh && <form className="ask-dock" onSubmit={submit}>
-        <Composer id="ask-input" label="Ask a follow-up" value={draft} onChange={setDraft} onSend={() => send(draft)} onUp={() => setDraft(lastQuestion())} busy={busy} onStop={stop} placeholder="Ask a follow-up" />
+        <Composer id="ask-input" label="Ask a follow-up" value={draft} onChange={setDraft} onSend={() => send(draft)} onUp={() => setDraft(lastQuestion())} busy={busy} onStop={stop} placeholder={turns[turns.length - 1]?.error ? "Ask again" : "Ask a follow-up"} />
         <p className="ask-small ask-dock-row"><button type="button" className="ask-textbtn" onClick={person}>Talk to a person</button><button type="button" className="ask-textbtn" onClick={clear} disabled={busy}>Start over</button></p>
       </form>}
     </section>

@@ -174,3 +174,22 @@
 .askp-dock{border-top:1px solid var(--v3-line)}
 :is(.ask-panel,.askp-ask) .ask-field{border-bottom-color:color-mix(in srgb,var(--ask-ink) 34%,transparent)}
 :is(.ask-panel,.askp-ask) .ask-field:focus-within{border-bottom-color:var(--ask-ink);box-shadow:0 1px 0 var(--ask-ink)}
+
+/* ---------- critic pass on the build (2026-12-06) */
+/* one close control: the corner button steps aside while the panel is open */
+.ask.is-open .ask-fab{display:none}
+/* the question reads as the visitor's: a touch heavier, in the secondary ink */
+:is(.ask-panel,.askp-ask) .ask-q{font-weight:500}
+/* the answer keeps one colour on every turn; earlier turns only drop the lead a step */
+:is(.ask-panel,.askp-ask) .ask-turn.is-earlier .ask-a{color:var(--ask-ink70)}
+:is(.ask-panel,.askp-ask) .ask-turn.is-earlier .ask-a .ask-lead{color:var(--ask-ink)}
+/* a turn ends with more room and a firmer line than the one inside it */
+:is(.ask-panel,.askp-ask) .ask-turn+.ask-turn{margin-top:34px;padding-top:28px;border-top-color:color-mix(in srgb,var(--ask-ink) 22%,transparent)}
+/* starters and next questions say they can be tapped: a quiet arrow */
+:is(.ask-starters,.ask-next ul) button{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+:is(.ask-starters,.ask-next ul) button::after{content:"→";flex:none;color:var(--ask-muted);transition:transform 180ms var(--ask-out),color 180ms ease}
+:is(.ask-starters,.ask-next ul) button:hover::after{color:var(--ask-ink);transform:translateX(2px)}
+:is(.ask-panel,.askp-ask) .ask-next button{color:var(--ask-ink70)}
+/* disabled text buttons keep their contrast */
+.ask-textbtn:disabled{opacity:1;color:var(--ask-muted);text-decoration:none}
+@media (prefers-reduced-motion:reduce){:is(.ask-starters,.ask-next ul) button::after{transition:none}}

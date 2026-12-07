@@ -76,7 +76,7 @@ export default function AskPage() {
             <AskThread turns={turns} busy={busy} ask={send} retry={retry} person={person} go={go} pathname={pathname} />
           </div>
           {!fresh && <form className="askp-dock" onSubmit={submit}>
-            <div ref={input}><Composer id="askp-input" label="Ask a follow-up" value={draft} onChange={setDraft} onSend={() => send(draft)} onUp={() => setDraft(lastQuestion())} busy={busy} onStop={stop} placeholder="Ask a follow-up" /></div>
+            <div ref={input}><Composer id="askp-input" label="Ask a follow-up" value={draft} onChange={setDraft} onSend={() => send(draft)} onUp={() => setDraft(lastQuestion())} busy={busy} onStop={stop} placeholder={turns[turns.length - 1]?.error ? "Ask again" : "Ask a follow-up"} /></div>
             <p className="ask-small ask-dock-row"><button type="button" className="ask-textbtn" onClick={person}>Talk to a person</button><button type="button" className="ask-textbtn" onClick={clear} disabled={busy}>Start over</button></p>
           </form>}
         </div>

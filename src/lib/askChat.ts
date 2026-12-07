@@ -61,9 +61,9 @@ export function splitFollowUps(text: string): { body: string; next: string[] } {
 
 // Plain wording for every failure; never setup or provider language.
 const ERR = {
-  offline: "Ask isn't answering right now. Your question is still here, so try again in a moment, or send it to a person.",
-  network: "That one didn't come through. Your question is still here, so nothing is lost.",
-  empty: "No answer came back. Your question is still here, so you can try again.",
+  offline: "Ask isn't answering right now. Your question is saved.",
+  network: "That one didn't come through. Your question is saved.",
+  empty: "No answer came back. Your question is saved.",
 };
 
 function load(): Turn[] {
@@ -184,6 +184,6 @@ export function scrollToLatestQuestion(log: HTMLElement | null, windowOffset?: n
   const answer = last.querySelector<HTMLElement>(".ask-a");
   const head = answer ? answer.getBoundingClientRect().top - last.getBoundingClientRect().top : 0;
   if (answer) answer.style.minHeight = `${Math.max(0, log.clientHeight - head - 64)}px`;
-  const top = last.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 4;
+  const top = last.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 16;
   log.scrollTo({ top: Math.max(0, top), behavior: still ? "auto" : "smooth" });
 }

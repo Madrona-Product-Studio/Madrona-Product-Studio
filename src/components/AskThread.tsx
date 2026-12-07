@@ -7,17 +7,18 @@
 // plain lines. While the answer is written, the line between question and
 // answer is a single contour that draws itself; at rest it is a hairline.
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
-import { PLACES, placesIn, splitFollowUps, type Turn } from "../lib/askChat";
+import { placesIn, splitFollowUps, type Turn } from "../lib/askChat";
 import { track } from "../lib/analytics";
 
 export type Go = (href: string) => void;
 
-// Bold (**like this**) and site links ([label](/path#anchor)), as elements.
-function inline(text: string, go: Go): ReactNode[] {
+// Bold (**like this**) as elements; site links ([label](/path)) read as their
+// words here, and are listed once under the answer (Sources).
+function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).filter(Boolean).map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
     const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-    if (m) return PLACES.has(m[2]) ? <a key={i} className="ask-link" href={m[2]} onClick={e => { e.preventDefault(); go(m[2]); }}>{m[1]}</a> : m[1];
+    if (m) return m[1];
     return part;
   });
 }
@@ -33,8 +34,8 @@ function settle(text: string) {
 }
 const LEAD_MAX = 160;
 
-function Rendered({ text, go, writing }: { text: string; go: Go; writing: boolean }) {
-  const inl = (t: string) => inline(t, go);
+function Rendered({ text, writing }: { text: string; writing: boolean }) {
+  const inl = (t: string) => inline(t);
   const blocks = settle(text).trim().split(/\n{2,}/).filter(Boolean);
   const isItem = (l: string) => /^\s*(-|\*|\d+\.)\s+/.test(l);
   const item = (l: string) => inl(l.replace(/^\s*(-|\*|\d+\.)\s+/, ""));
@@ -63,6 +64,8 @@ function Rendered({ text, go, writing }: { text: string; go: Go; writing: boolea
 }
 
 // The pages an answer pointed to, as one quiet line of links.
+// Each page appears once per answer, here: the answer's text names the pages
+// in plain words and this line carries the links (2026-12-06).
 function Sources({ text, go }: { text: string; go: Go }) {
   const places = placesIn(text);
   if (!places.length) return null;
@@ -102,7 +105,7 @@ export function AskThread({ turns, busy, ask, retry, person, go, pathname }: Thr
         {a?.error ? <div className="ask-error" role="alert">
           <p>{content}</p>
           {last && <p className="ask-recover"><button type="button" className="ask-textbtn" onClick={retry}>Try again</button>, or <button type="button" className="ask-textbtn" onClick={person}>send it to a person</button>.</p>}
-        </div> : content ? <Rendered text={body} go={go} writing={writing} /> : null}
+        </div> : content ? <Rendered text={body} writing={writing} /> : null}
         {a?.stopped && <p className="ask-stopped">{content ? "Stopped, so this answer is incomplete." : "Stopped."} {last && <button type="button" className="ask-textbtn" onClick={retry}>Try again</button>}</p>}
         {settled && <div className="ask-after">
           <Sources text={body} go={go} />
