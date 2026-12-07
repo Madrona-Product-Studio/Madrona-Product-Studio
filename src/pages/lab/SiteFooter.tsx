@@ -73,7 +73,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
           </div>
         </div>
         <div className="m2-fc-foot-legal">
-          <span>© 2026 Madrona Product Studio</span><span>Based in the beautiful PNW</span>
+          <span>© 2026 Madrona Product Studio · Led by <Link to="/charlie">Charlie Koch</Link></span><span>Based in the beautiful PNW</span>
         </div>
       </div>
     </footer>

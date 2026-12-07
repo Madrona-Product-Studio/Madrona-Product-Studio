@@ -120,11 +120,12 @@ export const pages = {
     body: "We test the idea with real people first, from $3,000, then build the smallest version worth shipping. Step one, a validation sprint from $3,000: a clickable prototype, sessions with the people it is for, and a written go, change, or stop. Step two, prototype to first release, quoted after validation: design and engineering from one senior team, AI features where they help, and the code and accounts are yours. Step three, a product partner after launch, monthly. We build and run our own products, including Helm and Lila Trips.",
   },
   "/charlie": {
-    title: "Charlie Koch · Madrona Product Studio",
-    description: "Charlie Koch is the principal at Madrona Product Studio in the Pacific Northwest: a product leader from Microsoft, REI, and Healthline who now ships AI-native products weekly. One career, read four ways, depending on why you're here.",
+    title: "Charlie Koch · Bellingham, Washington · Madrona Product Studio",
+    description: "Charlie Koch is a product leader in Bellingham, Washington and the principal of Madrona Product Studio. Formerly Microsoft, REI and Healthline. He builds websites, apps and AI tools for businesses, and ships his own products.",
+    // Stays out of search until Charlie opens it (question 1 of the 2026-12-06 proposal).
     noindex: true,
-    h1: "Building products and communities people come back to.",
-    body: "Charlie Koch builds products people come back to because they are good for them, and has led that work through every platform shift: mobile, membership, and now AI. Charlie Koch led consumer product at Microsoft, REI, and Healthline, and now runs Madrona Product Studio, where he takes products from idea to live software in weeks. Four ways to read the same career: if you're hiring a product leader, if you run a business, if you build in travel, the outdoors, or wellness, and if your work changes lives. Every path starts with a conversation.",
+    h1: "Charlie Koch",
+    body: "Charlie Koch, Bellingham, Washington. I build products and communities people come back to. I run Madrona Product Studio, a small senior studio here in Bellingham. Before that I led consumer product at Microsoft, REI and Healthline. Now I help businesses figure out what to build, then I build it: websites, apps, and AI tools that take work off a small team. Why you might be here: you run a business, and your website or systems have not caught up with what you sell; you are building in travel, the outdoors or wellness; your work changes lives and your team is small; or you are hiring a product leader. The short version: eight years at REI, where he led mobile from $75M to more than $200M a year and the relaunch of the co-op membership for 22M+ members. At Healthline he built its first AI patient guidance product and grew its communities past 300,000 with 30-day retention up 20%. Microsoft before that, when mobile was new. Since April 2026: Madrona Product Studio. Lila Trips is live. Helm is in beta. Lives in Bellingham. Hiker, skier, boater. The easiest way to reach me: pick a time at cal.com/madrona, or write to hello@madronaproduct.com. I answer within two business days.",
   },
   "/thesis": {
     title: "The Madrona Product Thesis · Madrona Product Studio",
