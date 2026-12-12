@@ -1473,7 +1473,7 @@
    "blocks": [
     {
      "t": "p",
-     "x": "Ask Madrona Beta"
+     "x": "Ask Madrona, in beta"
     },
     {
      "t": "h1",
@@ -1481,43 +1481,59 @@
     },
     {
      "t": "p",
-     "x": "Short, honest answers, and a pointer to the guide, working demo or service on this site that goes deeper."
-    },
-    {
-     "t": "li",
-     "x": "11 working demos and tools"
-    },
-    {
-     "t": "li",
-     "x": "7 guides"
-    },
-    {
-     "t": "li",
-     "x": "5 services"
-    },
-    {
-     "t": "li",
-     "x": "116 sections it can link to directly"
+     "x": "A straight answer from a small studio that builds this for a living, and the guide or working demo on this site that goes deeper."
     },
     {
      "t": "p",
-     "x": "Answers are written by AI and can be wrong. Nothing you type is stored. Talk to a person"
+     "x": "Written by AI, so check anything important. What you type goes to our AI provider to write the answer. We don't keep a copy. This tab keeps the conversation until you close it or start over. Talk to a person"
     },
     {
      "t": "p",
      "x": "AI & automation"
     },
     {
+     "t": "li",
+     "x": "I spend Friday nights chasing invoices. Can AI do that?"
+    },
+    {
+     "t": "li",
+     "x": "What should I not use AI for?"
+    },
+    {
      "t": "p",
      "x": "Branding & web design"
+    },
+    {
+     "t": "li",
+     "x": "Our website is five years old. Is it worth redoing?"
+    },
+    {
+     "t": "li",
+     "x": "Do I need a new brand or just a new site?"
     },
     {
      "t": "p",
      "x": "Ecommerce & loyalty"
     },
     {
+     "t": "li",
+     "x": "Why not just use a website builder for my store?"
+    },
+    {
+     "t": "li",
+     "x": "How do I get customers to come back?"
+    },
+    {
      "t": "p",
      "x": "App & product development"
+    },
+    {
+     "t": "li",
+     "x": "I have an app idea and no developer. Where do I start?"
+    },
+    {
+     "t": "li",
+     "x": "How do I test an idea before building it?"
     },
     {
      "t": "p",

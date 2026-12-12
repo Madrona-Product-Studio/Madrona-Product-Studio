@@ -43,9 +43,10 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const DAILY_CAP = 400;
 const MAX_TOKENS = 3000;
 
-const UNAVAILABLE = "The assistant isn't switched on for this deployment yet (no key is set for this environment). Write to hello@madronaproduct.com and a person will answer.";
-// Distinct from UNAVAILABLE so a setup problem can be told apart (2026-11-28).
-const KEY_REJECTED = "The assistant's key was rejected, so it can't answer right now. Write to hello@madronaproduct.com and a person will answer.";
+const UNAVAILABLE = "Ask isn't answering right now. Write to hello@madronaproduct.com and a person will answer.";
+// Distinct from UNAVAILABLE in wording so the two can be told apart in a
+// screenshot, but plain for visitors: no setup language (2026-12-06).
+const KEY_REJECTED = "Ask can't answer right now. Write to hello@madronaproduct.com and a person will answer.";
 
 const steps = (path: PathStep[]) => path.map(s => `  - ${s.name} (${s.price}): ${s.line}`).join("\n");
 
@@ -157,7 +158,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!client) return json({ error: UNAVAILABLE }, 503);
 
   if (rateLimited(`ask:${clientIp(request)}`, RATE_LIMIT, RATE_WINDOW_MS)) return json({ error: "That is a lot of questions in a short time. Give it a few minutes, or send us a note." }, 429);
-  if (overDailyCap(DAILY_CAP, "ask")) return json({ error: "The assistant has had a busy day and is resting. Send us a note and a person will answer." }, 429);
+  if (overDailyCap(DAILY_CAP, "ask")) return json({ error: "Ask has answered a lot of questions today and is paused until tomorrow. Send us a note and a person will answer." }, 429);
 
   const messages: Turn[] = [
     ...readHistory(data.history),
@@ -197,7 +198,7 @@ export async function POST(request: Request): Promise<Response> {
         const message =
           error instanceof Anthropic.RateLimitError ? "Too many questions at once. Try again in a minute."
           : error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError ? KEY_REJECTED
-          : error instanceof Anthropic.APIConnectionError ? "Could not reach the assistant. Try again."
+          : error instanceof Anthropic.APIConnectionError ? "That one didn't come through. Try again."
           : "Something went wrong on our side. Try again, or send us a note.";
         const status = error instanceof Anthropic.APIError ? error.status : "";
         console.error("ask:", status, error instanceof Error ? error.message : "unknown error");

@@ -73,7 +73,17 @@ function readHandoff(search: string): Handoff {
   return { from: get("from"), read: get("read"), chips: get("chips"), now: get("now"), notes: get("notes") };
 }
 
+// Ask Madrona hands off with ?from=ask and leaves its short brief in this tab
+// (lib/askChat.ts handOff); it is never in the URL. The visitor reads and can
+// edit it here; nothing is sent until they press send.
+function askBrief(handoff: Handoff): string {
+  if (handoff.from !== "ask") return "";
+  try { return (sessionStorage.getItem("ask-brief") ?? "").slice(0, 1500); } catch { return ""; }
+}
+
 function seedNotes(handoff: Handoff): string {
+  const brief = askBrief(handoff);
+  if (brief) return brief;
   if (!handoff.read && !handoff.now && !handoff.notes) return "";
   return [
     handoff.read && `My read from the AI assessment: ${handoff.read}.`,
@@ -93,9 +103,10 @@ export default function MadronaV2Connect() {
   const [topics, setTopics] = useState<string[]>(() => {
     const preset = new URLSearchParams(search).get("topic") ?? "";
     if (TOPICS.includes(preset)) return [preset];
-    return handoff.from || handoff.read ? ["AI & automation"] : [];
+    return (handoff.from && handoff.from !== "ask") || handoff.read ? ["AI & automation"] : [];
   });
   const [notes, setNotes] = useState(() => seedNotes(handoff));
+  const [fromAsk] = useState(() => Boolean(askBrief(handoff)));
   // Set in the effect below (a render must stay pure); 0 until then.
   const startedAt = useRef(0);
   const began = useRef(false);
@@ -199,6 +210,7 @@ export default function MadronaV2Connect() {
           ) : (
             <form className="cx2-form" onSubmit={handleSubmit} onFocus={onBegin} noValidate>
               {handoff.read && <p className="cx2-carried">We carried over your read from the AI assessment. Add anything you like, then send.</p>}
+              {fromAsk && <p className="cx2-carried">We carried over your Ask conversation as a short note below. Edit anything you like; nothing is sent until you press send.</p>}
               <fieldset className="cx2-topics">
                 <legend>What can we help with?</legend>
                 <div className="cx2-chips">
@@ -209,7 +221,7 @@ export default function MadronaV2Connect() {
                   ))}
                 </div>
               </fieldset>
-              <label className="cx2-field"><span>What’s going on?</span><textarea name="notes" rows={handoff.read ? 6 : 4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Where the friction is, or what you’d like to exist next." /></label>
+              <label className="cx2-field"><span>What’s going on?</span><textarea name="notes" rows={handoff.read || fromAsk ? 6 : 4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Where the friction is, or what you’d like to exist next." /></label>
               <div className="cx2-row">
                 <label className={`cx2-field${fieldErrors.name ? " is-invalid" : ""}`}>
                   <span>Your name</span>
