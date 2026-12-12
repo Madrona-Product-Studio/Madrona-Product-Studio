@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { thinkingEntries } from "../../data/thinking";
 import PovThumb from "./PovThumb";
 import { useBcCover } from "./bcCover";
+// The cover band's layout. Imported here, beside the markup it places, so it
+// ships with every article (it used to ride in on BcArt.tsx, which #101 unhooked).
+import "./bc-art.css";
 import "./article-template.css";
 
 const SITE_ORIGIN = "https://www.madronaproduct.com";
