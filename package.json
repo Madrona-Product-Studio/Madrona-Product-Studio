@@ -9,7 +9,11 @@
     "build": "node scripts/optimize-images.mjs && tsc -b && vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:api": "node --test tests/*.test.mjs"
+    "test:api": "node --import ./evals/lib/register.mjs --test tests/*.test.mjs",
+    "eval:ask": "node --import ./evals/lib/register.mjs evals/ask/run.mjs --gate",
+    "eval:ask:run": "node --import ./evals/lib/register.mjs evals/ask/run.mjs",
+    "eval:ask:check": "node --import ./evals/lib/register.mjs evals/ask/run.mjs --checks-only && npm run test:api",
+    "eval:ask:learn": "node --import ./evals/lib/register.mjs evals/ask/learn.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.124.0",

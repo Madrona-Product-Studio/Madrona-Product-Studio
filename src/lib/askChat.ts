@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import askIndex from "../data/askIndex.json";
 import { track } from "./analytics";
+import { classifyAnswer, linkCount } from "./askSignals";
 
 // `stopped`: the visitor pressed Stop, or the stream ended early; the text so
 // far is kept and marked incomplete. `error`: nothing usable came back.
@@ -129,7 +130,12 @@ export function useAskChat(pathname: string) {
       if (!text) throw new Error(ERR.empty);
       // A stream that ends without "done" was cut off: keep the text, mark it.
       if (!done) setReply(text, { stopped: true });
+      // What the answer did, as a label only: no question or answer text.
+      // A stream that was cut off counts as an error, not as an answer.
+      track("ask_answer", { page: pathname, outcome: done ? classifyAnswer(text) : "error", links: done ? linkCount(text) : 0 });
     } catch (error) {
+      // The visitor pressing Stop is their choice, not a failure: no event.
+      if (!controller.signal.aborted) track("ask_answer", { page: pathname, outcome: "error", links: 0 });
       if (text) setReply(text, { stopped: true });
       else if (controller.signal.aborted) setTurns(t => t.slice(0, -1).concat({ role: "assistant", content: "", stopped: true }));
       else setReply(error instanceof Error && error.message ? error.message : ERR.network, { error: true });

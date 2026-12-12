@@ -205,3 +205,9 @@
   .ask-panel{bottom:var(--ask-kb,0px)}
 }
 @media (prefers-reduced-motion:reduce){.ask-more{animation:none}}
+
+/* ---------- Was this useful? (2026-12-06; set in the R2 type 2026-12-12):
+   one quiet line under the latest answer's sources, in the small muted size,
+   with the same text buttons the rest of the panel uses. */
+.ask-feedback{display:flex;align-items:center;gap:14px;min-height:28px;margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--ask-muted)}
+:is(.ask-panel,.askp-ask) .ask-feedback .ask-textbtn{min-height:28px;color:var(--ask-ink70)}

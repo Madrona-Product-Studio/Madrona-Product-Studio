@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { placesIn, splitFollowUps, type Turn } from "../lib/askChat";
 import { track } from "../lib/analytics";
+import { classifyAnswer } from "../lib/askSignals";
 
 export type Go = (href: string) => void;
 
@@ -84,6 +85,18 @@ export function Contour({ drawing }: { drawing: boolean }) {
   </svg>;
 }
 
+// Was this answer useful? One tap, sent as an anonymous label with the
+// answer's outcome (lib/askSignals.ts); no text leaves the page.
+function Feedback({ text, pathname }: { text: string; pathname: string }) {
+  const [sent, setSent] = useState<"up" | "down" | null>(null);
+  const send = (value: "up" | "down") => { setSent(value); track("ask_feedback", { value, outcome: classifyAnswer(text), page: pathname }); };
+  if (sent) return <p className="ask-feedback" role="status">Thanks. That helps us make Ask better.</p>;
+  return <p className="ask-feedback"><span>Useful?</span>
+    <button type="button" className="ask-textbtn" onClick={() => send("up")} aria-label="Yes, this answer was useful">Yes</button>
+    <button type="button" className="ask-textbtn" onClick={() => send("down")} aria-label="No, this answer was not useful">No</button>
+  </p>;
+}
+
 type ThreadProps = { turns: Turn[]; busy: boolean; ask: (q: string) => void; retry: () => void; person: () => void; go: Go; pathname: string };
 
 export function AskThread({ turns, busy, ask, retry, person, go, pathname }: ThreadProps) {
@@ -109,7 +122,7 @@ export function AskThread({ turns, busy, ask, retry, person, go, pathname }: Thr
         {a?.stopped && <p className="ask-stopped">{content ? "Stopped, so this answer is incomplete." : "Stopped."} {last && <button type="button" className="ask-textbtn" onClick={retry}>Try again</button>}</p>}
         {settled && <div className="ask-after">
           <Sources text={body} go={go} />
-          {/* The "Useful?" control (PR #103) belongs here, under the sources of the latest answer. */}
+          {last && <Feedback key={content.length} text={content} pathname={pathname} />}
           {last && next.length > 0 && <div className="ask-next">
             <p className="ask-small">You could also ask</p>
             <ul>{next.map(q2 => <li key={q2}><button type="button" onClick={() => { track("ask_followup", { page: pathname }); ask(q2); }}>{q2}</button></li>)}</ul>
