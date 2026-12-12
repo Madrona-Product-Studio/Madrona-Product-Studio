@@ -22,7 +22,8 @@ function devAskApi(): Plugin {
           const { POST } = await server.ssrLoadModule('/api/ask.ts')
           const response: Response = await POST(new Request('http://localhost/api/ask', {
             method: req.method ?? 'POST',
-            headers: { 'content-type': req.headers['content-type'] ?? '', 'x-forwarded-for': '127.0.0.1' },
+            // Pass the browser's Origin on: api/_lib/guard.ts refuses a POST without one (#100).
+            headers: { 'content-type': req.headers['content-type'] ?? '', 'x-forwarded-for': '127.0.0.1', origin: String(req.headers.origin ?? '') },
             body: req.method === 'GET' ? undefined : Buffer.concat(chunks),
           }))
           res.statusCode = response.status
