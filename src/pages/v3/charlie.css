@@ -1,64 +1,83 @@
-/* /charlie — public positioning page. Rides the v3 tokens; labeled-spread
-   doors (rail + prose), no centered stacks. */
+/* /charlie: Charlie's personal page. Rides the v3 tokens; labeled spreads
+   (rail + structure) with hairlines, no centered stacks. */
 
-.ck-hero { padding-bottom: 26px; }
-.ck-hero h1 { margin-bottom: 26px; max-width: 14ch; }
-.ck-hero h1 span { color: var(--v3-flash); }
-.ck-lede { margin-top: 22px; }
+/* First screen: name, place, what he does, both ways to reach him. */
+.ck-hero { align-items: center; border-top: 0; display: grid; gap: 40px 72px; grid-template-columns: minmax(0, 1fr) 340px; }
+.v3 .ck-hero { padding-block: 72px 88px; }
+.ck-hero h1 { margin-bottom: 22px; }
+.ck-statement { color: var(--v3-ink); font-size: clamp(1.45rem, 2.3vw, 2rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.18; margin: 0 0 20px; max-width: 30ch; }
+.ck-statement span { color: var(--v3-flash); }
+.ck-lede { margin: 0; max-width: 54ch; }
+.ck-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 32px; }
+.ck-email { color: var(--v3-ink); font-size: 0.95rem; font-weight: 650; text-decoration: underline; text-decoration-color: var(--v3-line); text-underline-offset: 5px; }
+.ck-email:hover { color: var(--v3-bark-dark); text-decoration-color: currentColor; }
 
-/* The hub — circular portrait fanning through madrona elbow lines into the
-   four door rows. One person, read four ways. */
-.ck-hub { align-items: center; display: grid; gap: 0 56px; grid-template-columns: 300px minmax(0, 1fr); margin-top: 64px; position: relative; }
-.ck-hub-lines { height: 100%; inset: 0; pointer-events: none; position: absolute; width: 100%; }
-.ck-hub-lines path { fill: none; opacity: 0.4; stroke: var(--v3-bark); stroke-width: 1.5; }
-.ck-hub-portrait { justify-self: center; margin: 0; width: min(260px, 100%); }
-.ck-hub-portrait img { aspect-ratio: 1; border: 1px solid var(--v3-line); border-radius: 999px; display: block; object-fit: cover; object-position: 50% 18%; width: 100%; }
-.ck-hub .ck-jump { border-top: 1px solid var(--v3-line); margin-top: 0; }
+.ck-portrait { margin: 0; }
+.ck-portrait img { aspect-ratio: 4 / 5; border: 1px solid var(--v3-line); border-radius: 6px; display: block; object-fit: cover; object-position: 50% 20%; width: 100%; }
+.ck-logos { align-items: center; display: flex; gap: 28px; justify-content: space-between; margin-top: 20px; }
+.ck-logos img { filter: grayscale(1); max-height: 24px; object-fit: contain; opacity: 0.8; width: 78px; }
+[data-theme="night"] .ck-logos img, [data-theme="dusk"] .ck-logos img { filter: grayscale(1) invert(1) brightness(1.65); }
 
-.ck-jump { border-top: 1px solid var(--v3-line); display: flex; flex-direction: column; margin-top: 38px; }
-.ck-jump a {
-  align-items: baseline;
-  color: var(--v3-ink);
-  display: flex;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  font-weight: 560;
-  gap: 18px;
-  letter-spacing: -0.015em;
-  padding: 16px 2px;
-  position: relative;
-  text-decoration: none;
-  transition: color 160ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-/* Hairline lives on a counter-translated pseudo so the hover nudge can ride
-   transform (not padding) while the rule stays visually pinned. */
-.ck-jump a::after {
-  background: var(--v3-line);
-  bottom: 0;
-  content: "";
-  height: 1px;
-  left: 0;
-  position: absolute;
-  right: 0;
-  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-.ck-jump a:hover { color: var(--v3-bark-dark); transform: translateX(10px); }
-.ck-jump a:hover::after { transform: translateX(-10px); }
-.ck-jump a span { color: var(--v3-muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+/* Labeled spread: rail on the left, structure on the right. */
+.ck-spread { display: grid; gap: 32px 72px; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.ck-rail h2 { font-size: clamp(1.8rem, 2.7vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 14px; max-width: 14ch; }
+.ck-rail p:not(.v3-kicker) { color: var(--v3-clay); font-size: 0.98rem; line-height: 1.55; margin: 0; max-width: 34ch; }
 
-.ck-door { border-top: 1px solid var(--v3-line); display: grid; gap: 20px 64px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-.ck-door-rail h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); letter-spacing: -0.035em; line-height: 1.04; max-width: 15ch; }
-.ck-door-body p { color: var(--v3-ink70); font-size: clamp(1.02rem, 1.35vw, 1.18rem); line-height: 1.62; margin-bottom: 18px; max-width: 58ch; }
-.ck-door-cta { color: var(--v3-bark-dark); display: inline-block; font-size: 0.95rem; font-weight: 650; margin-top: 6px; text-decoration: none; }
+/* The four doors as short rows that open the longer text. */
+.ck-rows { border-top: 1px solid var(--v3-line); }
+.ck-row { border-bottom: 1px solid var(--v3-line); scroll-margin-top: 96px; }
+.ck-row summary { align-items: baseline; cursor: pointer; display: grid; gap: 18px; grid-template-columns: 26px minmax(0, 1fr) 16px; list-style: none; padding: 20px 2px; }
+.ck-row summary::-webkit-details-marker { display: none; }
+.ck-row summary:focus-visible { outline: 2px solid var(--v3-bark-dark); outline-offset: 2px; }
+.ck-row-n { color: var(--v3-muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+.ck-row-t { color: var(--v3-ink); font-size: clamp(1.05rem, 1.5vw, 1.25rem); font-weight: 560; letter-spacing: -0.015em; line-height: 1.32; transition: color 160ms ease; }
+.ck-row summary:hover .ck-row-t, .ck-row[open] .ck-row-t { color: var(--v3-bark-dark); }
+/* Plus that becomes a minus when the row is open. */
+.ck-row-mark { align-self: center; height: 14px; position: relative; width: 14px; }
+.ck-row-mark::before, .ck-row-mark::after { background: var(--v3-ink70); content: ""; height: 1.5px; left: 0; position: absolute; top: 6px; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); width: 14px; }
+.ck-row-mark::after { transform: rotate(90deg); }
+.ck-row[open] .ck-row-mark::after { transform: rotate(0deg); }
+.ck-row-body { padding: 4px 34px 30px 46px; }
+.ck-row-body h3 { font-size: clamp(1.35rem, 1.9vw, 1.7rem); letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 16px; max-width: 24ch; }
+.ck-row-body p { color: var(--v3-ink70); font-size: clamp(1rem, 1.2vw, 1.08rem); line-height: 1.62; margin-bottom: 16px; max-width: 60ch; }
+.ck-door-cta { color: var(--v3-bark-dark); display: inline-block; font-size: 0.95rem; font-weight: 650; margin-top: 4px; text-decoration: none; }
 .ck-door-cta:hover { color: var(--v3-bark); }
 
-.ck-throughline { border-top: 1px solid var(--v3-line); }
-.ck-experience { margin-top: 8px; }
-.ck-throughline-note { color: var(--v3-clay); font-size: 0.95rem; margin: 18px 0 0; max-width: 44ch; }
+/* The short version: label column, fact column, hairlines. */
+.ck-facts { border-top: 1px solid var(--v3-line); margin: 0; }
+.ck-facts > div { align-items: baseline; border-bottom: 1px solid var(--v3-line); display: grid; gap: 6px 28px; grid-template-columns: 120px minmax(0, 1fr); padding: 18px 2px; }
+.ck-facts dt { color: var(--v3-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; }
+.ck-facts dd { color: var(--v3-ink); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.5; margin: 0; max-width: 58ch; }
 
+/* How to reach him, on the deep band. */
+.ck-reach-grid { align-items: end; display: grid; gap: 36px 72px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.v3 .ck-reach h2 { margin-bottom: 14px; max-width: 14ch; }
+.ck-reach-grid > div > p:last-child { margin: 0; }
+.ck-reach-ways { border-top: 1px solid rgba(247, 237, 228, 0.22); list-style: none; margin: 0; padding: 0; }
+.ck-reach-ways li { align-items: baseline; border-bottom: 1px solid rgba(247, 237, 228, 0.22); display: grid; gap: 4px 28px; grid-template-columns: 120px minmax(0, 1fr); padding: 20px 2px; }
+.ck-reach-ways span { color: rgba(253, 252, 250, 0.7); font-size: 11px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; }
+.v3 .ck-reach-ways a { color: #F7EDE4; font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 560; letter-spacing: -0.02em; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: rgba(247, 237, 228, 0.35); text-underline-offset: 6px; }
+.v3 .ck-reach-ways a:hover { color: #fff; text-decoration-color: currentColor; }
+
+/* Keep the open/close mark clear of the floating Ask button at the right edge. */
+@media (min-width: 901px) { .ck-row summary { padding-right: 34px; } }
+@media (max-width: 900px) {
+  .ck-hero { gap: 36px 40px; grid-template-columns: minmax(0, 1fr) 240px; }
+  .ck-spread, .ck-reach-grid { grid-template-columns: 1fr; }
+  .ck-rail h2 { max-width: none; }
+}
 @media (max-width: 760px) {
-  .ck-hub { gap: 36px; grid-template-columns: 1fr; margin-top: 44px; }
-  .ck-hub-lines { display: none; }
-  .ck-hub-portrait { width: 180px; }
-  .ck-door { grid-template-columns: 1fr; }
-  .ck-door-rail h2 { max-width: none; }
+  .ck-hero { grid-template-columns: 1fr; }
+  .v3 .ck-hero { padding-block: 40px 56px; }
+  /* Photo and logos share one row under the contact actions. */
+  .ck-hero-side { align-items: center; display: grid; gap: 20px; grid-template-columns: 112px minmax(0, 1fr); }
+  .ck-logos { gap: 16px; justify-content: flex-start; margin-top: 0; }
+  .ck-logos img { max-height: 20px; width: 62px; }
+  .ck-actions { align-items: flex-start; flex-direction: column; }
+  .ck-actions .v3-btn { width: 100%; }
+  .ck-row-body { padding: 2px 0 26px 44px; }
+  .ck-facts > div, .ck-reach-ways li { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-row-t, .ck-row-mark::before, .ck-row-mark::after { transition: none; }
 }

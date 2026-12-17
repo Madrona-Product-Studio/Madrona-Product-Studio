@@ -39,8 +39,8 @@ export const SIZES = {
   aboutPortrait: "(max-width: 900px) 188px, 276px",
   aboutPair: "(max-width: 900px) 45vw, 280px",
   aboutPlace: "(max-width: 900px) calc(100vw - 40px), 560px",
-  // /charlie hub portrait.
-  charliePortrait: "(max-width: 900px) 180px, 260px",
+  // /charlie first-screen portrait.
+  charliePortrait: "(max-width: 760px) 112px, (max-width: 900px) 240px, 340px",
 } as const;
 
 export function imgProps(img: ResponsiveImage, sizes: string) {

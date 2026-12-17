@@ -172,8 +172,13 @@ function generateHtml(route, meta, { seoHtml, noindex = false } = {}) {
       jobTitle: 'Principal, Madrona Product Studio',
       description: 'Former product leader at Microsoft, REI, and Healthline. Leads every Madrona Product Studio project and builds and runs his own apps and products.',
       url: `${SITE_ORIGIN}${route}`,
-      worksFor: { '@type': 'Organization', name: 'Madrona Product Studio', url: SITE_ORIGIN },
+      worksFor: { '@type': 'ProfessionalService', name: 'Madrona Product Studio', url: SITE_ORIGIN, founder: { '@type': 'Person', name: 'Charlie Koch' } },
       homeLocation: { '@type': 'Place', name: 'Bellingham, Washington' },
+      // His town as a proper address and his other profiles, so a search
+      // engine can tie the name, the town and the studio together (2026-12-06).
+      address: { '@type': 'PostalAddress', addressLocality: 'Bellingham', addressRegion: 'WA', addressCountry: 'US' },
+      sameAs: ['https://www.linkedin.com/in/charliekoch/'],
+      mainEntityOfPage: `${SITE_ORIGIN}/charlie`,
       knowsAbout: ['Product leadership', 'AI automation for small businesses', 'Mobile products', 'Membership and loyalty', 'Ecommerce', 'Branding and web design'],
     };
     html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(personLd)}</script>\n  </head>`);
