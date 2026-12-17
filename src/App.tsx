@@ -37,6 +37,8 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const WhereToStart = lazy(() => import("./pages/v3/WhereToStart"));
 const PitchKit = lazy(() => import("./pages/lab/PitchKit"));
 const AgentDemoPage = lazy(() => import("./pages/lab/AgentDemoPage"));
+// TEMP (2026-12-06): Ask Madrona design options lab. Remove before merging.
+const AskLab = lazy(() => import("./pages/lab/AskLab"));
 
 // Retired URLs (old /agents, /pov, /current, /work, /how-it-works, the /v3
 // previews, the old assessment slugs, and the /lab/madrona-v2 pages) are
@@ -87,6 +89,8 @@ export default function App() {
         {/* Internal design-system study — kept routable for working sessions,
             but never linked from the public site. */}
         <Route path="lab/madrona-system" element={<MadronaSystem />} />
+        {/* TEMP (2026-12-06): Ask design options, noindex, unlinked. Remove before merging. */}
+        <Route path="lab/ask-options" element={<AskLab />} />
         {/* Charlie's positioning kit — internal, unlinked, noindex. Source of
             truth: charlie-hq/job-search/pitch-kit.md. */}
         <Route path="pitch-kit" element={<PitchKit />} />
