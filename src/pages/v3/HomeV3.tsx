@@ -155,7 +155,7 @@ export default function HomeV3() {
         <div className="hw-people-group">
           <p className="hw-people-label">Who we help</p>
           <ul className="hw-chips hw-chips-for">{AUDIENCES.map(a => <li key={a}>{a}</li>)}</ul>
-          <p className="hw-people-note">Reduced rates for nonprofits. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit rates", "/connect", "home-people")}>Ask about nonprofit rates <span aria-hidden="true">→</span></Link></p>
+          <p className="hw-people-note">Reduced rates for nonprofits. <Link to={noteFor("Nonprofit rates")} onClick={ctaClick("Ask about nonprofit rates", "/connect", "home-people")}>Ask about nonprofit rates <span aria-hidden="true">→</span></Link></p>
         </div>
         <Link className="hw-who-link hw-people-more" to="/about" onClick={ctaClick("More about the studio", "/about", "home-people")}>More about the studio <span aria-hidden="true">→</span></Link>
       </div>
