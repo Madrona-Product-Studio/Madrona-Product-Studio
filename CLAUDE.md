@@ -29,6 +29,39 @@ geography-first, capability-led, and does not need to map to the pillars.
 **Voice:** "We" throughout, direct, confident, personal, not corporate.
 Editorial, not promotional. Restraint is the point.
 
+### Positioning update, in preview (2026-12-21, branch `feat/ai-for-good-positioning`)
+
+Built for review from `charlie-hq/madrona/site-audit-ai-for-good-2026-12-21-DRAFT.md`.
+Nothing here is live until Charlie says so. Where this section and the older
+text in this file disagree, this section describes the branch. The one-liner
+and the three pillars above are not rewritten yet (audit step 14).
+
+- **Hero headline (Charlie, 2026-12-21):** "We help good places put AI to
+  good use." It replaces "So much is possible now with AI. Let's get your
+  best work moving." Under it: "Madrona is a small studio in Bellingham,
+  Washington." and the terms line now ends "Reduced rates for nonprofits."
+- **The why is on the page.** The older rule kept the thesis one click deep
+  and never in the hero. The hero now says who the studio helps and why
+  (small businesses and nonprofits, AI used with care).
+- **The funding sentence, where the page explains itself:** "Businesses pay
+  our standard rate. Nonprofits pay a reduced rate. The first is what makes
+  the second possible." "Robin Hood" never appears on the site.
+- **The nonprofit rate is never a number.** Say "reduced rates for
+  nonprofits". No price, no ratio, no percentage.
+- **`/nonprofits` is the one new page**, in the nav between Services and
+  Apps. Its button says "Tell us about your organization" (the audit's
+  wording; an exception to the one-label rule below, his to confirm) and
+  opens the note form on the "Nonprofit rates" topic.
+- **"How we use AI, and how we don't"**: five commitments in
+  `src/data/aiCommitments.ts`, shown by `src/pages/v3/HowWeUseAi.tsx` on the
+  home page, the AI page and `/nonprofits`. They are promises. Change the
+  words in that one file only.
+- **Held, do not add without Charlie:** the made-up "small nonprofit" example
+  in `showcase/ChoosingShowcase.tsx`, any story from a real nonprofit, any
+  client name, number, outcome or testimonial, and anything about free hours.
+- **Place line:** "Bellingham, Washington" in the hero, the title and the
+  footer, in place of "Based in the beautiful PNW".
+
 ## Name
 
 **Madrona** (with the trailing -a) is the Washington/Salish Sea spelling of
