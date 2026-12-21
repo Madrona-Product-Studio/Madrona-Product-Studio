@@ -116,7 +116,7 @@ export default function LandingPage({ c }: { c: LandingConfig }) {
     <Reveal as="section" className="v3-shell ais-faq" aria-labelledby="ais-faq-h">
       <div className="ais-head">
         <p className="v3-kicker">Fair questions</p>
-        <h2 id="ais-faq-h">What owners ask first.</h2>
+        <h2 id="ais-faq-h">What people ask first.</h2>
       </div>
       <div className="ai-faq-list">{c.faq.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
       {c.faqNote && <p className="ais-new">{c.faqNote}</p>}
