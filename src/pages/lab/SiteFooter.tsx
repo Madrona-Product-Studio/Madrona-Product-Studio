@@ -44,7 +44,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
               <div>
                 <p className="fc-kicker">Get started</p>
                 <h2>Tell us what you’re <span>working on.</span></h2>
-                <p>Where the friction is, or what you’d like to exist next. A person reads every note and replies within two business days.</p>
+                <p>Where the friction is, or what you’d like to exist next. A person reads every note and replies within two business days. Nonprofits pay a reduced rate. Just say so in your note.</p>
                 <div className="fc-actions">
                   <Link className="m2-fc-btn" to={CONTACT} onClick={ctaClick("Tell us about your project", CONTACT, "footer")}>Tell us about your project <I d={P.arrow} /></Link>
                   <a className="fc-alt" href={`mailto:${EMAIL}`} onClick={() => track("email_click", { source: "footer-box" })}>or email {EMAIL}</a>
@@ -73,7 +73,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
           </div>
         </div>
         <div className="m2-fc-foot-legal">
-          <span>© 2026 Madrona Product Studio</span><span>Based in the beautiful PNW</span>
+          <span>© 2026 Madrona Product Studio</span><span>Bellingham, Washington</span>
         </div>
       </div>
     </footer>
