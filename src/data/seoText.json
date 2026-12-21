@@ -293,7 +293,7 @@
     },
     {
      "t": "p",
-     "x": "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it."
+     "x": "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it. More for nonprofits"
     },
     {
      "t": "h3",
@@ -339,7 +339,7 @@
     },
     {
      "q": "We're a nonprofit. Does this fit?",
-     "a": "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it."
+     "a": "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it. More for nonprofits"
     },
     {
      "q": "Should we be nervous about using AI at all?",
@@ -1006,6 +1006,122 @@
     {
      "q": "Will you keep my idea confidential?",
      "a": "Yes. What you share stays between us, and we are glad to sign an NDA."
+    }
+   ]
+  },
+  "/nonprofits": {
+   "blocks": [
+    {
+     "t": "p",
+     "x": "For nonprofits"
+    },
+    {
+     "t": "h1",
+     "x": "More need than staff? Let’s get your team some time back."
+    },
+    {
+     "t": "p",
+     "x": "We help nonprofits and community organizations use AI carefully: on the paperwork, the repeated questions and the weekly retyping. Never on the decisions that belong to people. At a reduced rate."
+    },
+    {
+     "t": "li",
+     "x": "No cost to talk"
+    },
+    {
+     "t": "li",
+     "x": "Fixed price, in writing"
+    },
+    {
+     "t": "li",
+     "x": "Yours to keep"
+    },
+    {
+     "t": "p",
+     "x": "What you get"
+    },
+    {
+     "t": "h2",
+     "x": "One job at a time, finished."
+    },
+    {
+     "t": "li",
+     "x": "One named job that eats staff time today, and what will be different."
+    },
+    {
+     "t": "li",
+     "x": "A working tool in the accounts your organization already owns."
+    },
+    {
+     "t": "li",
+     "x": "A short written guide in plain words."
+    },
+    {
+     "t": "li",
+     "x": "One measure you can count by hand, like hours a week returned to staff."
+    },
+    {
+     "t": "p",
+     "x": "What it costs"
+    },
+    {
+     "t": "h2",
+     "x": "A reduced rate, and the tools often cost little or nothing."
+    },
+    {
+     "t": "p",
+     "x": "Nonprofits pay a reduced rate. The first conversation is free. Scope and price come in writing before anything starts."
+    },
+    {
+     "t": "p",
+     "x": "Google, Microsoft and Anthropic all run nonprofit programs that cut or remove the cost of the tools themselves. We help you claim those before you spend anything."
+    },
+    {
+     "t": "p",
+     "x": "Writing a grant, or next year’s budget?"
+    },
+    {
+     "t": "h2",
+     "x": "We can be a line in it."
+    },
+    {
+     "t": "p",
+     "x": "Tell us what you are applying for. We will write a one-page scope with fixed hours, a fixed price and one measure you can check, sized to drop into a capacity-building or technology request. You are the applicant. We are a line in your budget."
+    },
+    {
+     "t": "p",
+     "x": "How this is paid for"
+    },
+    {
+     "t": "h2",
+     "x": "Said plainly."
+    },
+    {
+     "t": "p",
+     "x": "Madrona is a business, not a charity. We do not take donations and we do not apply for grants ourselves."
+    },
+    {
+     "t": "p",
+     "x": "Our work for businesses is done at our standard rate, and it keeps the studio running. That is what lets us offer nonprofits a lower one. Same person, same care, either way."
+    },
+    {
+     "t": "p",
+     "x": "How we use AI"
+    },
+    {
+     "t": "h2",
+     "x": "How we use AI, and how we don’t."
+    },
+    {
+     "t": "li",
+     "x": "05If AI is the wrong answer, we say so."
+    },
+    {
+     "t": "h2",
+     "x": "Tell us what eats your team’s week."
+    },
+    {
+     "t": "p",
+     "x": "A sentence or two is plenty. A person replies within two business days."
     }
    ]
   },

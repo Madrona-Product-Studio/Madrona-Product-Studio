@@ -62,6 +62,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
           {/* Same vocabulary as the header nav, plus the two footer-only doors. */}
           <nav className="m2-fc-nav" aria-label="Footer">
             <Link to="/services">Services</Link>
+            <Link to="/nonprofits">Nonprofits</Link>
             <Link to="/apps">Apps</Link>
             <Link to="/resources">Resources</Link>
             <Link to="/about">About</Link>

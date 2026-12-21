@@ -1,11 +1,11 @@
 {
- "builtAt": "2026-11-29T04:38:18.728Z",
+ "builtAt": "2026-12-21T23:33:33.078Z",
  "entries": [
   {
    "path": "/",
    "title": "Madrona Product Studio",
    "kind": "page",
-   "line": "AI has changed how much a small team can get done.",
+   "line": "A small studio in Bellingham, Washington.",
    "sections": [
     {
      "id": "people-h",
@@ -14,6 +14,10 @@
     {
      "id": "area-business-h",
      "heading": "Short on people? Make the team you have get more done."
+    },
+    {
+     "id": "how-we-use-ai-h",
+     "heading": "How we use AI, and how we don’t."
     },
     {
      "id": "area-brand-h",
@@ -45,7 +49,7 @@
   },
   {
    "path": "/services/ai-operations",
-   "title": "AI & automation for small businesses",
+   "title": "AI automation for small businesses",
    "kind": "service",
    "line": "Get your week back.",
    "sections": [
@@ -56,6 +60,10 @@
     {
      "id": "ais-cc-h",
      "heading": "One screen for the whole business."
+    },
+    {
+     "id": "how-we-use-ai-h",
+     "heading": "How we use AI, and how we don’t."
     },
     {
      "id": "ais-path-h",
@@ -69,7 +77,7 @@
   },
   {
    "path": "/services/ecommerce-loyalty",
-   "title": "Ecommerce & loyalty",
+   "title": "Ecommerce & loyalty for small businesses",
    "kind": "service",
    "line": "A Shopify store set up in about two weeks from $2,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750.",
    "sections": [
@@ -93,7 +101,7 @@
   },
   {
    "path": "/services/brand-website",
-   "title": "Branding & web design",
+   "title": "Branding & web design for small businesses",
    "kind": "service",
    "line": "A clear, fast website for your small business, designed and built from $2,000 and live in one to two weeks.",
    "sections": [
@@ -117,7 +125,7 @@
   },
   {
    "path": "/services/new-products",
-   "title": "App & product development",
+   "title": "App & product development for founders",
    "kind": "service",
    "line": "Turn a good idea into a real product without betting the business on it.",
    "sections": [
@@ -136,6 +144,34 @@
     {
      "id": "ais-faq-h",
      "heading": "What people ask first."
+    }
+   ]
+  },
+  {
+   "path": "/nonprofits",
+   "title": "AI help for nonprofits",
+   "kind": "page",
+   "line": "Careful AI help for nonprofits and community organizations with more need than staff.",
+   "sections": [
+    {
+     "id": "what-you-get-h",
+     "heading": "One job at a time, finished."
+    },
+    {
+     "id": "cost-h",
+     "heading": "A reduced rate, and the tools often cost little or nothing."
+    },
+    {
+     "id": "grant-h",
+     "heading": "We can be a line in it."
+    },
+    {
+     "id": "paid-for-h",
+     "heading": "Said plainly."
+    },
+    {
+     "id": "how-we-use-ai-h",
+     "heading": "How we use AI, and how we don’t."
     }
    ]
   },

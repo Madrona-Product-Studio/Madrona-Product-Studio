@@ -35,14 +35,14 @@ const TIMING: Record<string, string> = {
   "command-center": "After setup",
 };
 
-const FAQ: { q: string; a: string }[] = [
+const FAQ: LandingConfig["faq"] = [
   { q: "Is my data safe?", a: "We set the AI up on business accounts, review the data settings with you, and connect it only to what the job needs. Anything that sends money or a message to a customer waits for your okay." },
   { q: "Do I need to be technical?", a: "No. If you can use email and a spreadsheet, you can run this. We set it up, teach your team, and leave a short written playbook." },
   { q: "Which AI do you use?", a: SETUP_SPRINT.tools },
   { q: "What if it doesn't work for us?", a: "The assessment tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in." },
   { q: "Is the first conversation really free?", a: "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too." },
   // Two for the nonprofit reader (site audit, 2026-12-21).
-  { q: "We're a nonprofit. Does this fit?", a: "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it." },
+  { q: "We're a nonprofit. Does this fit?", a: "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it.", more: { label: "More for nonprofits", to: "/nonprofits" } },
   { q: "Should we be nervous about using AI at all?", a: "A bit of caution is the right place to start. We keep AI on routine work, keep private records out until you have written the rules, and make sure a person approves anything that goes to the people you serve." },
 ];
 
