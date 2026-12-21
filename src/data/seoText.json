@@ -173,6 +173,18 @@
     },
     {
      "t": "p",
+     "x": "How we use AI"
+    },
+    {
+     "t": "h2",
+     "x": "How we use AI, and how we don’t."
+    },
+    {
+     "t": "li",
+     "x": "05If AI is the wrong answer, we say so."
+    },
+    {
+     "t": "p",
      "x": "How it works"
     },
     {
@@ -276,6 +288,22 @@
      "x": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too."
     },
     {
+     "t": "h3",
+     "x": "We're a nonprofit. Does this fit?"
+    },
+    {
+     "t": "p",
+     "x": "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it."
+    },
+    {
+     "t": "h3",
+     "x": "Should we be nervous about using AI at all?"
+    },
+    {
+     "t": "p",
+     "x": "A bit of caution is the right place to start. We keep AI on routine work, keep private records out until you have written the rules, and make sure a person approves anything that goes to the people you serve."
+    },
+    {
      "t": "p",
      "x": "New to AI? Read the owner’s guide, copy the prompt pack, or try the tool demos."
     },
@@ -308,6 +336,14 @@
     {
      "q": "Is the first conversation really free?",
      "a": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too."
+    },
+    {
+     "q": "We're a nonprofit. Does this fit?",
+     "a": "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it."
+    },
+    {
+     "q": "Should we be nervous about using AI at all?",
+     "a": "A bit of caution is the right place to start. We keep AI on routine work, keep private records out until you have written the rules, and make sure a person approves anything that goes to the people you serve."
     }
    ]
   },

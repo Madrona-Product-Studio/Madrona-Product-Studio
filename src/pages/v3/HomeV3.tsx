@@ -4,6 +4,7 @@ import LabMeta from "../lab/LabMeta";
 import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import { Hero } from "./Hero";
+import { HowWeUseAi } from "./HowWeUseAi";
 import { AiWindow } from "./showcase/AiWindow";
 import { StoreWindow } from "./showcase/StoreWindow";
 import { TidewaterStory } from "./showcase/TidewaterStory";
@@ -171,6 +172,10 @@ export default function HomeV3() {
         makes={AI_STEPS} makesLabel="How it goes"
         links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & automation" route={ai.route} source="home-business" />}
         show={<Replayable door="ai">{run => <AiWindow key={run} />}</Replayable>} />
+
+      {/* How we use AI, and how we don't (site audit, 2026-12-21): the five
+          commitments, straight after the AI door and before the other three. */}
+      <HowWeUseAi />
 
       {/* Door 02 · Brand and website, as one story (Charlie, 2026-11-28):
           land the brand, then build the site on it. */}

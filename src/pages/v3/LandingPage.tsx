@@ -29,6 +29,7 @@ export type LandingConfig = {
   heroVisual: ReactNode;
   worksWith?: string[];               // tools shown in the hero (logos where we have a real mark)
   changes: { heading: string; colToday?: string; colAfter: string; rows: { job: string; before: string; after: string }[] };
+  beforePath?: ReactNode;             // an optional section above "How it works" (the AI page's commitments)
   path: { heading: string; steps: PathStep[]; timing: Record<string, string> };
   showcase: { kicker: string; heading: string; intro?: string; node: ReactNode };
   faq: { q: string; a: string }[];
@@ -95,6 +96,8 @@ export default function LandingPage({ c }: { c: LandingConfig }) {
     </Reveal>
 
     {showcase}
+
+    {c.beforePath}
 
     <Reveal as="section" className="v3-section ais-path" aria-labelledby="ais-path-h">
       <div className="v3-shell">

@@ -7,6 +7,7 @@ import { CommandCenter } from "./showcase/CommandCenter";
 import { SpringLineSpread } from "./showcase/BrandShowcase";
 import { outboundClick } from "../../lib/analytics";
 import LandingPage, { type LandingConfig } from "./LandingPage";
+import { HowWeUseAi } from "./HowWeUseAi";
 
 // The AI & Operations page, /services/ai-operations (Charlie, 2026-10-05:
 // it began as the sendable /ai-setup landing page and replaced the service
@@ -40,6 +41,9 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Which AI do you use?", a: SETUP_SPRINT.tools },
   { q: "What if it doesn't work for us?", a: "The assessment tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in." },
   { q: "Is the first conversation really free?", a: "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too." },
+  // Two for the nonprofit reader (site audit, 2026-12-21).
+  { q: "We're a nonprofit. Does this fit?", a: "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it." },
+  { q: "Should we be nervous about using AI at all?", a: "A bit of caution is the right place to start. We keep AI on routine work, keep private records out until you have written the rules, and make sure a person approves anything that goes to the people you serve." },
 ];
 
 // What the owner sees on a Monday: the benefit, shown. Illustrative.
@@ -83,6 +87,7 @@ const CONFIG: LandingConfig = {
   alt: { label: "Or take the free two-minute read (beta)", to: "/ai-opportunities" },
   heroVisual: <MondayBrief />,
   changes: { heading: "Your week, before and after.", colAfter: "After setup", rows: CHANGES },
+  beforePath: <HowWeUseAi />,
   path: { heading: "Start small. Go further only when it pays off.", steps: AI_PATH, timing: TIMING },
   showcase: {
     kicker: "The command center, up close",
