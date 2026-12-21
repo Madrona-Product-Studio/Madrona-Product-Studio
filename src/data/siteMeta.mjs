@@ -63,10 +63,10 @@ export const pages = {
   "/": {
     // Search-led (2026-11-28): the four door names people search for, the
     // place, and what a stranger needs to know in one line.
-    title: "Madrona Product Studio · AI, websites, stores and apps · PNW",
-    description: "A small senior studio in the PNW. We design and build websites and brands, online stores that bring customers back, new products, and AI tools for small teams.",
-    h1: "So much is possible now with AI. Let’s get your best work moving.",
-    body: "We design and build websites, online stores, new products, and AI tools. For small teams with more to do than people to do it. Based in the beautiful PNW, working with teams across the PNW and beyond. No cost to talk; a person replies within two business days.",
+    title: "Madrona Product Studio · AI help for small businesses and nonprofits · Bellingham, WA",
+    description: "A small studio in Bellingham, Washington. We help small businesses and nonprofits use AI carefully: pick the few jobs worth handing over, set them up, and teach your team to run them. We also build websites, online stores and new products.",
+    h1: "We help good places put AI to good use.",
+    body: "Madrona is a small studio in Bellingham, Washington. We help small businesses and nonprofits pick the few jobs AI should take on, set them up with care, and teach your team to run them. We build websites, online stores and new products too. No cost to talk; a person replies within two business days. Reduced rates for nonprofits.",
     // The page's argument as plain text, for crawlers and AI assistants that
     // read the HTML without running it (rendered by scripts/prerender.mjs).
     sections: [

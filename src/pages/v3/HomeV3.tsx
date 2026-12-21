@@ -33,13 +33,13 @@ import "./home-refactor.css";
 // website, ecommerce and customer loyalty, new products and tools. Each stop
 // lands on its door below, and each door ends in its own call to action.
 const STOPS = [
-  { id: "business", name: "AI & automation", words: "AI tools that give your team time back" },
+  { id: "business", name: "AI for small teams", words: "Give your team time back, carefully" },
   { id: "brand", name: "Branding & web design", words: "A brand and website, built in weeks" },
   { id: "store", name: "Ecommerce & loyalty", words: "Online stores that bring customers back" },
   { id: "idea", name: "App & product development", words: "From an idea to a first version, fast" },
 ];
 
-const LEDE = "For small teams with more to do than people to do it. Based in the beautiful PNW, working with teams across the PNW and beyond.";
+const LEDE = "We help small businesses and nonprofits pick the few jobs AI should take on, set them up with care, and teach your team to run them. We build websites, online stores and new products too.";
 
 // A door's call to action opens the note form with that door already chosen
 // (`?topic=` is read by MadronaV2Connect; the names match its TOPICS).
@@ -121,12 +121,12 @@ function Spread({ id, n, kicker, headline, body, you, makes, makesLabel = "What 
 export default function HomeV3() {
   const [ai, brand, store] = AREAS;
   return <div className="m2 v3">
-    <LabMeta title="Madrona Product Studio · PNW, USA" />
+    <LabMeta title="Madrona Product Studio · AI help for small businesses and nonprofits · Bellingham, WA" />
     <M2Nav />
     <main id="main">
     <Hero
-      headline={<>So much is possible now with AI. <span>Let’s get your best work moving.</span></>}
-      defined="We design and build websites, online stores, new products, and AI tools."
+      headline={<>We help good places <span>put AI to good use.</span></>}
+      defined="Madrona is a small studio in Bellingham, Washington."
       lede={LEDE}
       stops={STOPS}
       routeLabel="Where we help"
