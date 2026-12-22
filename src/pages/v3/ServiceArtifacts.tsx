@@ -60,7 +60,7 @@ export function StorefrontArtifact() {
     <WindowBar path="the page that converts" note="annotated" />
     <div className="sa-sf-body">
       <div className="sa-sf-el"><span className="sa-sf-tag is-fir">Says what you sell</span><div className="sa-sf-hero">Berries picked this morning. <em>Sold out by noon.</em></div></div>
-      <div className="sa-sf-el"><span className="sa-sf-tag is-copper">Proof before the pitch</span><div className="sa-sf-proof"><i>★ 4.9 · 212 reviews</i><i>Featured: Bellingham Herald</i><i>3rd season</i></div></div>
+      <div className="sa-sf-el"><span className="sa-sf-tag is-copper">Proof before the pitch</span><div className="sa-sf-proof"><i>Reviews</i><i>A local mention</i><i>How long you've been at it</i></div></div>
       <div className="sa-sf-el"><span className="sa-sf-tag is-orange">One clear ask</span><div className="sa-sf-cta">Reserve Saturday pickup</div></div>
     </div>
     <footer className="sa-sf-foot">Every element earns its place, or it goes.</footer>

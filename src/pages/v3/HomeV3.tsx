@@ -4,13 +4,13 @@ import LabMeta from "../lab/LabMeta";
 import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import { Hero } from "./Hero";
+import { HowWeUseAi } from "./HowWeUseAi";
+import { PrincipalStrip } from "./PrincipalStrip";
 import { AiWindow } from "./showcase/AiWindow";
 import { StoreWindow } from "./showcase/StoreWindow";
 import { TidewaterStory } from "./showcase/TidewaterStory";
 import { IdeaWindow } from "./showcase/IdeaWindow";
 import { AREAS } from "../../data/areas";
-import { studioProfile } from "../../data/studioProfile";
-import { imgProps } from "../../lib/responsiveImage";
 import { ctaClick, track } from "../../lib/analytics";
 import "../lab/madrona-v2.css";
 import "./v3.css";
@@ -33,13 +33,13 @@ import "./home-refactor.css";
 // website, ecommerce and customer loyalty, new products and tools. Each stop
 // lands on its door below, and each door ends in its own call to action.
 const STOPS = [
-  { id: "business", name: "AI & automation", words: "AI tools that give your team time back" },
+  { id: "business", name: "AI for small teams", words: "Give your team time back, carefully" },
   { id: "brand", name: "Branding & web design", words: "A brand and website, built in weeks" },
   { id: "store", name: "Ecommerce & loyalty", words: "Online stores that bring customers back" },
   { id: "idea", name: "App & product development", words: "From an idea to a first version, fast" },
 ];
 
-const LEDE = "For small teams with more to do than people to do it. Based in the beautiful PNW, working with teams across the PNW and beyond.";
+const LEDE = "We help small businesses and nonprofits pick the few jobs AI should take on, set them up with care, and teach your team to run them. We build websites, online stores and new products too.";
 
 // A door's call to action opens the note form with that door already chosen
 // (`?topic=` is read by MadronaV2Connect; the names match its TOPICS).
@@ -47,9 +47,8 @@ const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`
 
 // Who you work with (Charlie, 2026-11-28): the cxo.dev-style strip. Charlie
 // leads every engagement and pulls in the right people when the work needs
-// them, the same promise the About page makes. The credential line is the one
-// published on /charlie.
-const PEOPLE_LINE = "Former product leader at Microsoft, REI, and Healthline. Now builds and runs his own apps and products.";
+// them, the same promise the About page makes. The strip itself (photo, name,
+// credential line) is PrincipalStrip, shared with /nonprofits.
 // The roles, in home-page wording (Astra, 2026-11-28); other pages keep studioProfile's.
 const ROLES = ["Designers", "Researchers", "Data & analytics", "Engineers", "Marketers", "Content & brand"];
 // Who the studio works for, said once, as chips (Charlie, 2026-11-28).
@@ -121,12 +120,12 @@ function Spread({ id, n, kicker, headline, body, you, makes, makesLabel = "What 
 export default function HomeV3() {
   const [ai, brand, store] = AREAS;
   return <div className="m2 v3">
-    <LabMeta title="Madrona Product Studio · PNW, USA" />
+    <LabMeta title="Madrona Product Studio · AI help for small businesses and nonprofits · Bellingham, WA" />
     <M2Nav />
     <main id="main">
     <Hero
-      headline={<>So much is possible now with AI. <span>Let’s get your best work moving.</span></>}
-      defined="We design and build websites, online stores, new products, and AI tools."
+      headline={<>We help good places <span>put AI to good use.</span></>}
+      defined="Madrona is a small studio in Bellingham, Washington."
       lede={LEDE}
       stops={STOPS}
       routeLabel="Where we help"
@@ -141,13 +140,7 @@ export default function HomeV3() {
         <p className="hw-people-intro">Charlie leads every project as principal. Trusted senior specialists join when the work needs them. You are part of every decision, and we build it together.</p>
       </div>
       <div className="hw-people-body">
-        <div className="hw-people-me">
-          <img {...imgProps(studioProfile.intro.portraitSrc, "80px")} alt="Charlie Koch" loading="lazy" decoding="async" />
-          <div>
-            <strong>Charlie Koch <span className="hw-people-role">Principal</span></strong>
-            <p>{PEOPLE_LINE}</p>
-          </div>
-        </div>
+        <PrincipalStrip />
         <div className="hw-people-group">
           <p className="hw-people-label">Specialists who join as needed</p>
           <ul className="hw-chips">{ROLES.map(r => <li key={r}>{r}</li>)}</ul>
@@ -155,7 +148,7 @@ export default function HomeV3() {
         <div className="hw-people-group">
           <p className="hw-people-label">Who we help</p>
           <ul className="hw-chips hw-chips-for">{AUDIENCES.map(a => <li key={a}>{a}</li>)}</ul>
-          <p className="hw-people-note">Reduced rates for nonprofits. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit rates", "/connect", "home-people")}>Ask about nonprofit rates <span aria-hidden="true">→</span></Link></p>
+          <p className="hw-people-note">Nonprofits pay a reduced rate. <Link to="/nonprofits" onClick={ctaClick("See how that works", "/nonprofits", "home-people")}>See how that works <span aria-hidden="true">→</span></Link></p>
         </div>
         <Link className="hw-who-link hw-people-more" to="/about" onClick={ctaClick("More about the studio", "/about", "home-people")}>More about the studio <span aria-hidden="true">→</span></Link>
       </div>
@@ -171,6 +164,10 @@ export default function HomeV3() {
         makes={AI_STEPS} makesLabel="How it goes"
         links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & automation" route={ai.route} source="home-business" />}
         show={<Replayable door="ai">{run => <AiWindow key={run} />}</Replayable>} />
+
+      {/* How we use AI, and how we don't (site audit, 2026-12-21): the five
+          commitments, straight after the AI door and before the other three. */}
+      <HowWeUseAi />
 
       {/* Door 02 · Brand and website, as one story (Charlie, 2026-11-28):
           land the brand, then build the site on it. */}

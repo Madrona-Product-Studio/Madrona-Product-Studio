@@ -63,10 +63,10 @@ export const pages = {
   "/": {
     // Search-led (2026-11-28): the four door names people search for, the
     // place, and what a stranger needs to know in one line.
-    title: "Madrona Product Studio · AI, websites, stores and apps · PNW",
-    description: "A small senior studio in the PNW. We design and build websites and brands, online stores that bring customers back, new products, and AI tools for small teams.",
-    h1: "So much is possible now with AI. Let’s get your best work moving.",
-    body: "We design and build websites, online stores, new products, and AI tools. For small teams with more to do than people to do it. Based in the beautiful PNW, working with teams across the PNW and beyond. No cost to talk; a person replies within two business days.",
+    title: "Madrona Product Studio · AI help for small businesses and nonprofits · Bellingham, WA",
+    description: "A small studio in Bellingham, Washington. We help small businesses and nonprofits use AI carefully: pick the few jobs worth handing over, set them up, and teach your team to run them. We also build websites, online stores and new products.",
+    h1: "We help good places put AI to good use.",
+    body: "Madrona is a small studio in Bellingham, Washington. We help small businesses and nonprofits pick the few jobs AI should take on, set them up with care, and teach your team to run them. We build websites, online stores and new products too. No cost to talk; a person replies within two business days. Reduced rates for nonprofits.",
     // The page's argument as plain text, for crawlers and AI assistants that
     // read the HTML without running it (rendered by scripts/prerender.mjs).
     sections: [
@@ -119,9 +119,15 @@ export const pages = {
     h1: "Turn a good idea into a real product, without betting the business on it.",
     body: "We test the idea with real people first, from $3,000, then build the smallest version worth shipping. Step one, a validation sprint from $3,000: a clickable prototype, sessions with the people it is for, and a written go, change, or stop. Step two, prototype to first release, quoted after validation: design and engineering from one senior team, AI features where they help, and the code and accounts are yours. Step three, a product partner after launch, monthly. We build and run our own products, including Helm and Lila Trips.",
   },
+  "/nonprofits": {
+    title: "AI help for nonprofits · reduced rates · Madrona Product Studio",
+    description: "Careful AI help for nonprofits and community organizations with more need than staff. One job at a time, at a reduced rate, in the accounts you already own, with a scope you can put in a grant budget.",
+    h1: "More need than staff? Let’s get your team some time back.",
+    body: "We help nonprofits and community organizations use AI carefully: on the paperwork, the repeated questions and the weekly retyping. Never on the decisions that belong to people. At a reduced rate. One job at a time, finished: a one-page plan, a working tool in the accounts your organization already owns, a short written guide, and one measure you can count by hand. The first conversation is free, and scope and price come in writing before anything starts. Google, Microsoft and Anthropic each run a nonprofit program that lowers the cost of their tools. Writing a grant or next year's budget? We can be a line in it. Businesses pay our standard rate. Nonprofits pay a reduced rate. The first is what makes the second possible.",
+  },
   "/charlie": {
     title: "Charlie Koch · Madrona Product Studio",
-    description: "Charlie Koch is the principal at Madrona Product Studio in the Pacific Northwest: a product leader from Microsoft, REI, and Healthline who now ships AI-native products weekly. One career, read four ways, depending on why you're here.",
+    description: "Charlie Koch is the principal at Madrona Product Studio in the Pacific Northwest: a product leader from Microsoft, REI, and Healthline who now ships products weekly. One career, read four ways, depending on why you're here.",
     noindex: true,
     h1: "Building products and communities people come back to.",
     body: "Charlie Koch builds products people come back to because they are good for them, and has led that work through every platform shift: mobile, membership, and now AI. Charlie Koch led consumer product at Microsoft, REI, and Healthline, and now runs Madrona Product Studio, where he takes products from idea to live software in weeks. Four ways to read the same career: if you're hiring a product leader, if you run a business, if you build in travel, the outdoors, or wellness, and if your work changes lives. Every path starts with a conversation.",

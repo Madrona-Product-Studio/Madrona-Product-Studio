@@ -7,6 +7,7 @@ import { CommandCenter } from "./showcase/CommandCenter";
 import { SpringLineSpread } from "./showcase/BrandShowcase";
 import { outboundClick } from "../../lib/analytics";
 import LandingPage, { type LandingConfig } from "./LandingPage";
+import { HowWeUseAi } from "./HowWeUseAi";
 
 // The AI & Operations page, /services/ai-operations (Charlie, 2026-10-05:
 // it began as the sendable /ai-setup landing page and replaced the service
@@ -34,12 +35,15 @@ const TIMING: Record<string, string> = {
   "command-center": "After setup",
 };
 
-const FAQ: { q: string; a: string }[] = [
+const FAQ: LandingConfig["faq"] = [
   { q: "Is my data safe?", a: "We set the AI up on business accounts, review the data settings with you, and connect it only to what the job needs. Anything that sends money or a message to a customer waits for your okay." },
   { q: "Do I need to be technical?", a: "No. If you can use email and a spreadsheet, you can run this. We set it up, teach your team, and leave a short written playbook." },
   { q: "Which AI do you use?", a: SETUP_SPRINT.tools },
   { q: "What if it doesn't work for us?", a: "The assessment tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in." },
   { q: "Is the first conversation really free?", a: "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too." },
+  // Two for the nonprofit reader (site audit, 2026-12-21).
+  { q: "We’re a nonprofit. Does this fit?", a: "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it.", more: { label: "More for nonprofits", to: "/nonprofits" } },
+  { q: "Should we be nervous about using AI at all?", a: "A bit of caution is the right place to start. When AI gets something wrong, a person sees it first, because nothing goes out without an okay. And you can switch any job off whenever you like." },
 ];
 
 // What the owner sees on a Monday: the benefit, shown. Illustrative.
@@ -83,6 +87,7 @@ const CONFIG: LandingConfig = {
   alt: { label: "Or take the free two-minute read (beta)", to: "/ai-opportunities" },
   heroVisual: <MondayBrief />,
   changes: { heading: "Your week, before and after.", colAfter: "After setup", rows: CHANGES },
+  beforePath: <HowWeUseAi />,
   path: { heading: "Start small. Go further only when it pays off.", steps: AI_PATH, timing: TIMING },
   showcase: {
     kicker: "The command center, up close",

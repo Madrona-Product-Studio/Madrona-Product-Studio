@@ -62,6 +62,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
           {/* Same vocabulary as the header nav, plus the two footer-only doors. */}
           <nav className="m2-fc-nav" aria-label="Footer">
             <Link to="/services">Services</Link>
+            <Link to="/nonprofits">Nonprofits</Link>
             <Link to="/apps">Apps</Link>
             <Link to="/resources">Resources</Link>
             <Link to="/about">About</Link>
@@ -73,7 +74,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
           </div>
         </div>
         <div className="m2-fc-foot-legal">
-          <span>© 2026 Madrona Product Studio</span><span>Based in the beautiful PNW</span>
+          <span>© 2026 Madrona Product Studio</span><span>Bellingham, Washington</span>
         </div>
       </div>
     </footer>

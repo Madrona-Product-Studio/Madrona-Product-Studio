@@ -52,7 +52,7 @@ const CONFIRM_DAILY_CAP = 100;
 // Triage calls per warm instance per day (spend guard; resets per instance).
 const TRIAGE_DAILY_CAP = 300;
 
-const TOPIC_LABELS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Not sure yet"];
+const TOPIC_LABELS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Nonprofit rates", "Not sure yet"];
 
 const TriageSchema = z.object({
   bucket: z.enum(["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Hiring or partnership", "Vendor pitch", "Unclear"]),

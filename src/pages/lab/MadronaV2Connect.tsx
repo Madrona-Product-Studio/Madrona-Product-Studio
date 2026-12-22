@@ -33,7 +33,7 @@ function CxIcon({ name }: { name: string }) {
 
 const EMAIL = "hello@madronaproduct.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TOPICS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Not sure yet"];
+const TOPICS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Nonprofit rates", "Not sure yet"];
 
 // What happens next, the same three steps as the site's contact section.
 const NEXT = [

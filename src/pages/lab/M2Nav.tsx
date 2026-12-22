@@ -6,7 +6,7 @@ import SkySwitcher from "./SkySwitcher";
 import { ctaClick, track } from "../../lib/analytics";
 import { useFocusTrap } from "./useFocusTrap";
 
-type NavKey = "apps" | "resources" | "services" | "open" | "about";
+type NavKey = "apps" | "resources" | "services" | "nonprofits" | "open" | "about";
 
 // Functional labels: Services · Apps · Resources (Charlie 2026-09-30:
 // Services first; Tools and Articles merged into Resources). ("Products" became
@@ -15,6 +15,9 @@ type NavKey = "apps" | "resources" | "services" | "open" | "about";
 // ink; only the active page carries the bark accent.
 const LINKS: { href: string; label: string; key: NavKey; primary?: boolean }[] = [
   { href: "/services", label: "Services", key: "services" },
+  // Nonprofits (site audit, 2026-12-21): the one audience the positioning
+  // adds, between Services and Apps.
+  { href: "/nonprofits", label: "Nonprofits", key: "nonprofits" },
   { href: "/apps", label: "Apps", key: "apps" },
   { href: "/resources", label: "Resources", key: "resources" },
   // "Open" is out of the nav while the /open page gets redesigned (2026-08-15).
@@ -97,6 +100,7 @@ export default function M2Nav({ active }: { active?: NavKey }) {
         <nav className="m2-navmenu-links" aria-label="Menu">
           <Link className="m2-navmenu-parent" to="/services" aria-current={active === "services" ? "page" : undefined} onClick={() => setOpen(false)}>Services</Link>
           <div className="m2-navmenu-children">{SERVICE_LINKS.map(item => <Link to={item.href} key={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}</div>
+          <Link className="m2-navmenu-parent" to="/nonprofits" aria-current={active === "nonprofits" ? "page" : undefined} onClick={() => setOpen(false)}>Nonprofits</Link>
           <Link className="m2-navmenu-parent" to="/apps" aria-current={active === "apps" ? "page" : undefined} onClick={() => setOpen(false)}>Apps</Link>
           <Link className="m2-navmenu-parent" to="/resources" aria-current={active === "resources" ? "page" : undefined} onClick={() => setOpen(false)}>Resources</Link>
           <Link className="m2-navmenu-parent" to="/about" aria-current={active === "about" ? "page" : undefined} onClick={() => setOpen(false)}>About</Link>

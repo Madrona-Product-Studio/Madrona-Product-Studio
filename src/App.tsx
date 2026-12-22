@@ -21,6 +21,7 @@ const AiSetupPage = lazy(() => import("./pages/v3/AiSetupPage"));
 const BrandLandingPage = lazy(() => import("./pages/v3/BrandLandingPage"));
 const CommerceLandingPage = lazy(() => import("./pages/v3/CommerceLandingPage"));
 const ProductLandingPage = lazy(() => import("./pages/v3/ProductLandingPage"));
+const NonprofitsPage = lazy(() => import("./pages/v3/NonprofitsPage"));
 const GettingStartedNote = lazy(() => import("./pages/lab/GettingStartedNote"));
 const PromptPackNote = lazy(() => import("./pages/lab/PromptPackNote"));
 const CharliePage = lazy(() => import("./pages/v3/CharliePage"));
@@ -60,6 +61,8 @@ export default function App() {
             Sibling of the internal /pitch-kit rehearsal surface. */}
         <Route path="charlie" element={<CharliePage />} />
         <Route path="services" element={<ServicesV3 />} />
+        {/* For nonprofits (site audit, 2026-12-21). */}
+        <Route path="nonprofits" element={<NonprofitsPage />} />
         <Route path="apps" element={<MadronaV2Apps />} />
         <Route path="connect" element={<MadronaV2Connect />} />
         <Route path="ask" element={<AskPage />} />

@@ -29,9 +29,10 @@ export type LandingConfig = {
   heroVisual: ReactNode;
   worksWith?: string[];               // tools shown in the hero (logos where we have a real mark)
   changes: { heading: string; colToday?: string; colAfter: string; rows: { job: string; before: string; after: string }[] };
+  beforePath?: ReactNode;             // an optional section above "How it works" (the AI page's commitments)
   path: { heading: string; steps: PathStep[]; timing: Record<string, string> };
   showcase: { kicker: string; heading: string; intro?: string; node: ReactNode };
-  faq: { q: string; a: string }[];
+  faq: { q: string; a: string; more?: { label: string; to: string } }[]; // `more`: an optional link after the answer
   faqNote?: ReactNode;
   final: { heading: string; line: string };
 };
@@ -96,6 +97,8 @@ export default function LandingPage({ c }: { c: LandingConfig }) {
 
     {showcase}
 
+    {c.beforePath}
+
     <Reveal as="section" className="v3-section ais-path" aria-labelledby="ais-path-h">
       <div className="v3-shell">
         <div className="ais-head">
@@ -116,9 +119,9 @@ export default function LandingPage({ c }: { c: LandingConfig }) {
     <Reveal as="section" className="v3-shell ais-faq" aria-labelledby="ais-faq-h">
       <div className="ais-head">
         <p className="v3-kicker">Fair questions</p>
-        <h2 id="ais-faq-h">What owners ask first.</h2>
+        <h2 id="ais-faq-h">What people ask first.</h2>
       </div>
-      <div className="ai-faq-list">{c.faq.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      <div className="ai-faq-list">{c.faq.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}{f.more && <>{" "}<Link to={f.more.to}>{f.more.label} <span aria-hidden="true">→</span></Link></>}</p></details>)}</div>
       {c.faqNote && <p className="ais-new">{c.faqNote}</p>}
     </Reveal>
 
