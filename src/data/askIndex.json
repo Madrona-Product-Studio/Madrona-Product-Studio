@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-21T23:33:33.078Z",
+ "builtAt": "2026-12-22T00:07:39.924Z",
  "entries": [
   {
    "path": "/",
@@ -159,15 +159,15 @@
     },
     {
      "id": "cost-h",
-     "heading": "A reduced rate, and the tools often cost little or nothing."
+     "heading": "A reduced rate, and discounts on the tools."
+    },
+    {
+     "id": "paid-for-h",
+     "heading": "Business work pays for the lower rate."
     },
     {
      "id": "grant-h",
      "heading": "We can be a line in it."
-    },
-    {
-     "id": "paid-for-h",
-     "heading": "Said plainly."
     },
     {
      "id": "how-we-use-ai-h",

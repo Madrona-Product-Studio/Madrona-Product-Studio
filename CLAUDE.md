@@ -45,17 +45,23 @@ and the three pillars above are not rewritten yet (audit step 14).
   (small businesses and nonprofits, AI used with care).
 - **The funding sentence, where the page explains itself:** "Businesses pay
   our standard rate. Nonprofits pay a reduced rate. The first is what makes
-  the second possible." "Robin Hood" never appears on the site.
+  the second possible." It sits word for word on `/nonprofits`, as a note
+  under "What it costs" (anchor `#paid-for`). "Robin Hood" never appears on
+  the site.
+- **Say the nonprofit rate sparingly.** Home: the hero terms line and the
+  "Who we help" link only. `/nonprofits`: the hero and the cost section only.
 - **The nonprofit rate is never a number.** Say "reduced rates for
   nonprofits". No price, no ratio, no percentage.
 - **`/nonprofits` is the one new page**, in the nav between Services and
   Apps. Its button says "Tell us about your organization" (the audit's
   wording; an exception to the one-label rule below, his to confirm) and
   opens the note form on the "Nonprofit rates" topic.
-- **"How we use AI, and how we don't"**: five commitments in
-  `src/data/aiCommitments.ts`, shown by `src/pages/v3/HowWeUseAi.tsx` on the
-  home page, the AI page and `/nonprofits`. They are promises. Change the
-  words in that one file only.
+- **"How we use AI, and how we don't"** (kicker "Ground rules"): five rules
+  and a closing line in `src/data/aiCommitments.ts`, shown by
+  `src/pages/v3/HowWeUseAi.tsx` on the home page, the AI page and
+  `/nonprofits`. They are promises. Change the words in that one file only;
+  a page that needs its own wording for one rule passes an override by id
+  (`NONPROFIT_OVERRIDES`), never a second copy.
 - **Held, do not add without Charlie:** the made-up "small nonprofit" example
   in `showcase/ChoosingShowcase.tsx`, any story from a real nonprofit, any
   client name, number, outcome or testimonial, and anything about free hours.

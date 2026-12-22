@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "pages": {
   "/ai-opportunities": {
    "blocks": [
@@ -173,15 +173,15 @@
     },
     {
      "t": "p",
-     "x": "How we use AI"
+     "x": "Ground rules"
     },
     {
      "t": "h2",
      "x": "How we use AI, and how we don’t."
     },
     {
-     "t": "li",
-     "x": "05If AI is the wrong answer, we say so."
+     "t": "p",
+     "x": "If AI is the wrong answer, we say so."
     },
     {
      "t": "p",
@@ -289,7 +289,7 @@
     },
     {
      "t": "h3",
-     "x": "We're a nonprofit. Does this fit?"
+     "x": "We’re a nonprofit. Does this fit?"
     },
     {
      "t": "p",
@@ -301,7 +301,7 @@
     },
     {
      "t": "p",
-     "x": "A bit of caution is the right place to start. We keep AI on routine work, keep private records out until you have written the rules, and make sure a person approves anything that goes to the people you serve."
+     "x": "A bit of caution is the right place to start. When AI gets something wrong, a person sees it first, because nothing goes out without an okay. And you can switch any job off whenever you like."
     },
     {
      "t": "p",
@@ -338,12 +338,12 @@
      "a": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too."
     },
     {
-     "q": "We're a nonprofit. Does this fit?",
+     "q": "We’re a nonprofit. Does this fit?",
      "a": "Yes. The work is the same and the rate is lower. We start with one job that eats staff time, set it up in the accounts you already own, and leave your team able to run it. More for nonprofits"
     },
     {
      "q": "Should we be nervous about using AI at all?",
-     "a": "A bit of caution is the right place to start. We keep AI on routine work, keep private records out until you have written the rules, and make sure a person approves anything that goes to the people you serve."
+     "a": "A bit of caution is the right place to start. When AI gets something wrong, a person sees it first, because nothing goes out without an okay. And you can switch any job off whenever you like."
     }
    ]
   },
@@ -1025,7 +1025,7 @@
     },
     {
      "t": "li",
-     "x": "No cost to talk"
+     "x": "Free to ask"
     },
     {
      "t": "li",
@@ -1033,7 +1033,7 @@
     },
     {
      "t": "li",
-     "x": "Yours to keep"
+     "x": "Yours to keep, no lock-in"
     },
     {
      "t": "p",
@@ -1044,36 +1044,40 @@
      "x": "One job at a time, finished."
     },
     {
-     "t": "li",
-     "x": "One named job that eats staff time today, and what will be different."
-    },
-    {
-     "t": "li",
-     "x": "A working tool in the accounts your organization already owns."
-    },
-    {
-     "t": "li",
-     "x": "A short written guide in plain words."
-    },
-    {
-     "t": "li",
-     "x": "One measure you can count by hand, like hours a week returned to staff."
-    },
-    {
      "t": "p",
      "x": "What it costs"
     },
     {
      "t": "h2",
-     "x": "A reduced rate, and the tools often cost little or nothing."
+     "x": "A reduced rate, and discounts on the tools."
     },
     {
      "t": "p",
-     "x": "Nonprofits pay a reduced rate. The first conversation is free. Scope and price come in writing before anything starts."
+     "x": "The first conversation is free. Scope and price come in writing before anything starts."
     },
     {
      "t": "p",
-     "x": "Google, Microsoft and Anthropic all run nonprofit programs that cut or remove the cost of the tools themselves. We help you claim those before you spend anything."
+     "x": "Google, Microsoft and Anthropic each run a nonprofit program that lowers the cost of their tools, and Google and Microsoft include some at no cost. We help you claim those before you spend anything."
+    },
+    {
+     "t": "p",
+     "x": "How this is paid for"
+    },
+    {
+     "t": "h3",
+     "x": "Business work pays for the lower rate."
+    },
+    {
+     "t": "p",
+     "x": "Businesses pay our standard rate. Nonprofits pay a reduced rate. The first is what makes the second possible."
+    },
+    {
+     "t": "p",
+     "x": "Madrona is a business. We do not take donations or apply for grants ourselves. Charlie does the work either way."
+    },
+    {
+     "t": "p",
+     "x": "Former product leader at Microsoft, REI, and Healthline. Now builds and runs his own apps and products."
     },
     {
      "t": "p",
@@ -1085,35 +1089,19 @@
     },
     {
      "t": "p",
-     "x": "Tell us what you are applying for. We will write a one-page scope with fixed hours, a fixed price and one measure you can check, sized to drop into a capacity-building or technology request. You are the applicant. We are a line in your budget."
+     "x": "Tell us what you are applying for. We will write a one-page scope with fixed hours, a fixed price and one measure you can check, sized to drop into a capacity-building or technology request."
     },
     {
      "t": "p",
-     "x": "How this is paid for"
-    },
-    {
-     "t": "h2",
-     "x": "Said plainly."
-    },
-    {
-     "t": "p",
-     "x": "Madrona is a business, not a charity. We do not take donations and we do not apply for grants ourselves."
-    },
-    {
-     "t": "p",
-     "x": "Our work for businesses is done at our standard rate, and it keeps the studio running. That is what lets us offer nonprofits a lower one. Same person, same care, either way."
-    },
-    {
-     "t": "p",
-     "x": "How we use AI"
+     "x": "Ground rules"
     },
     {
      "t": "h2",
      "x": "How we use AI, and how we don’t."
     },
     {
-     "t": "li",
-     "x": "05If AI is the wrong answer, we say so."
+     "t": "p",
+     "x": "If AI is the wrong answer, we say so."
     },
     {
      "t": "h2",
@@ -1785,23 +1773,27 @@
     },
     {
      "t": "li",
-     "x": "ServiceAI & automation for small businessesGet your week back."
+     "x": "ServiceAI automation for small businessesGet your week back."
     },
     {
      "t": "li",
-     "x": "ServiceEcommerce & loyaltyA Shopify store set up in about two weeks from $2,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750."
+     "x": "ServiceEcommerce & loyalty for small businessesA Shopify store set up in about two weeks from $2,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750."
     },
     {
      "t": "li",
-     "x": "ServiceBranding & web designA clear, fast website for your small business, designed and built from $2,000 and live in one to two weeks."
+     "x": "ServiceBranding & web design for small businessesA clear, fast website for your small business, designed and built from $2,000 and live in one to two weeks."
     },
     {
      "t": "li",
-     "x": "ServiceApp & product developmentTurn a good idea into a real product without betting the business on it."
+     "x": "ServiceApp & product development for foundersTurn a good idea into a real product without betting the business on it."
     },
     {
      "t": "p",
      "x": "About the studio"
+    },
+    {
+     "t": "li",
+     "x": "PageAI help for nonprofitsCareful AI help for nonprofits and community organizations with more need than staff."
     },
     {
      "t": "li",
