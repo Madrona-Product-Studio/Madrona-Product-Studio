@@ -5,7 +5,9 @@ import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import Reveal from "./Reveal";
 import { HowWeUseAi } from "./HowWeUseAi";
-import { ctaClick, track } from "../../lib/analytics";
+import { PrincipalStrip } from "./PrincipalStrip";
+import { NONPROFIT_OVERRIDES } from "../../data/aiCommitments";
+import { ctaClick, outboundClick, track } from "../../lib/analytics";
 import { CONTACT_EMAIL, CONTACT_PATH } from "../../data/contact";
 import "../lab/madrona-v2.css";
 import "./v3.css";
@@ -13,8 +15,8 @@ import "./home-refactor.css";
 
 // For nonprofits, /nonprofits (site audit, 2026-12-21, step 6). The one
 // audience the positioning adds gets one page: what a nonprofit gets, what it
-// costs (a reduced rate, never a number), the grant-budget offer, how the
-// nonprofit work is paid for, and the five commitments. Built from the area
+// costs (a reduced rate, never a number) with how the nonprofit work is paid
+// for as a note beneath it, the grant-budget offer, and the ground rules. Built from the area
 // landing page's dark hero and closing band and the site's two-column spread.
 // PREVIEW ONLY until Charlie says it can go live.
 //
@@ -28,12 +30,24 @@ import "./home-refactor.css";
 // the 90-day check-in at no charge, the 30 and 90 day checks, and any
 // quarterly hours at no charge.
 
-const GET = [
-  "One named job that eats staff time today, and what will be different.",
-  "A working tool in the accounts your organization already owns.",
-  "A short written guide in plain words.",
-  "One measure you can count by hand, like hours a week returned to staff.",
+const GET: [string, string][] = [
+  ["The plan", "A one-page plan: the job, and what changes."],
+  ["The tool", "A working tool in the accounts your organization already owns."],
+  ["The guide", "A short written guide in plain words."],
+  ["The measure", "One measure you can count by hand, like hours a week returned to staff."],
 ];
+
+// The vendors' own nonprofit programs (checked 2026-12-21).
+const PROGRAMS = {
+  Google: "https://www.google.com/nonprofits/",
+  Microsoft: "https://www.microsoft.com/en-us/nonprofits/",
+  Anthropic: "https://claude.com/solutions/nonprofits",
+} as const;
+
+function Program({ name }: { name: keyof typeof PROGRAMS }) {
+  const href = PROGRAMS[name];
+  return <a href={href} target="_blank" rel="noopener noreferrer" onClick={outboundClick(href, "nonprofits-cost")}>{name}</a>;
+}
 
 // The note form, opened on the nonprofit topic (MadronaV2Connect reads ?topic=).
 function NoteButton({ source }: { source: string }) {
@@ -74,29 +88,33 @@ export default function NonprofitsPage() {
           <NoteButton source="nonprofits-hero" />
           <EmailLink source="nonprofits-hero" />
         </div>
-        <ul className="ais-trust"><li>No cost to talk</li><li>Fixed price, in writing</li><li>Yours to keep</li></ul>
+        <ul className="ais-trust"><li>Free to ask</li><li>Fixed price, in writing</li><li>Yours to keep, no lock-in</li></ul>
       </div>
     </section>
 
     <Row id="what-you-get" kicker="What you get" heading="One job at a time, finished.">
-      <ul className="v3-depth-list np-list">{GET.map(line => <li key={line}>{line}</li>)}</ul>
+      <ul className="v3-depth-list np-list">{GET.map(([label, line]) => <li key={label}><strong>{label}</strong><p>{line}</p></li>)}</ul>
     </Row>
 
-    <Row id="cost" kicker="What it costs" heading="A reduced rate, and the tools often cost little or nothing." light>
-      <p>Nonprofits pay a reduced rate. The first conversation is free. Scope and price come in writing before anything starts.</p>
-      <p>Google, Microsoft and Anthropic all run nonprofit programs that cut or remove the cost of the tools themselves. We help you claim those before you spend anything.</p>
+    {/* What it costs, with how it is paid for as a note beneath it (anchor
+        #paid-for) and the person who does the work. */}
+    <Row id="cost" kicker="What it costs" heading="A reduced rate, and discounts on the tools." light>
+      <p>The first conversation is free. Scope and price come in writing before anything starts.</p>
+      <p><Program name="Google" />, <Program name="Microsoft" /> and <Program name="Anthropic" /> each run a nonprofit program that lowers the cost of their tools, and Google and Microsoft include some at no cost. We help you claim those before you spend anything.</p>
+      <div className="np-note" id="paid-for">
+        <p className="hw-people-label">How this is paid for</p>
+        <h3 id="paid-for-h">Business work pays for the lower rate.</h3>
+        <p>Businesses pay our standard rate. Nonprofits pay a reduced rate. The first is what makes the second possible.</p>
+        <p>Madrona is a business. We do not take donations or apply for grants ourselves. Charlie does the work either way.</p>
+        <PrincipalStrip />
+      </div>
     </Row>
 
     <Row id="grant" kicker="Writing a grant, or next year’s budget?" heading="We can be a line in it.">
-      <p>Tell us what you are applying for. We will write a one-page scope with fixed hours, a fixed price and one measure you can check, sized to drop into a capacity-building or technology request. You are the applicant. We are a line in your budget.</p>
+      <p>Tell us what you are applying for. We will write a one-page scope with fixed hours, a fixed price and one measure you can check, sized to drop into a capacity-building or technology request.</p>
     </Row>
 
-    <Row id="paid-for" kicker="How this is paid for" heading="Said plainly." light>
-      <p>Madrona is a business, not a charity. We do not take donations and we do not apply for grants ourselves.</p>
-      <p>Our work for businesses is done at our standard rate, and it keeps the studio running. That is what lets us offer nonprofits a lower one. Same person, same care, either way.</p>
-    </Row>
-
-    <HowWeUseAi />
+    <HowWeUseAi overrides={NONPROFIT_OVERRIDES} />
 
     <section className="ais-final">
       <div className="v3-shell ais-final-inner">

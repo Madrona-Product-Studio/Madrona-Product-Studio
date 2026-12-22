@@ -5,13 +5,12 @@ import M2Nav from "../lab/M2Nav";
 import SiteFooter from "../lab/SiteFooter";
 import { Hero } from "./Hero";
 import { HowWeUseAi } from "./HowWeUseAi";
+import { PrincipalStrip } from "./PrincipalStrip";
 import { AiWindow } from "./showcase/AiWindow";
 import { StoreWindow } from "./showcase/StoreWindow";
 import { TidewaterStory } from "./showcase/TidewaterStory";
 import { IdeaWindow } from "./showcase/IdeaWindow";
 import { AREAS } from "../../data/areas";
-import { studioProfile } from "../../data/studioProfile";
-import { imgProps } from "../../lib/responsiveImage";
 import { ctaClick, track } from "../../lib/analytics";
 import "../lab/madrona-v2.css";
 import "./v3.css";
@@ -48,9 +47,8 @@ const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`
 
 // Who you work with (Charlie, 2026-11-28): the cxo.dev-style strip. Charlie
 // leads every engagement and pulls in the right people when the work needs
-// them, the same promise the About page makes. The credential line is the one
-// published on /charlie.
-const PEOPLE_LINE = "Former product leader at Microsoft, REI, and Healthline. Now builds and runs his own apps and products.";
+// them, the same promise the About page makes. The strip itself (photo, name,
+// credential line) is PrincipalStrip, shared with /nonprofits.
 // The roles, in home-page wording (Astra, 2026-11-28); other pages keep studioProfile's.
 const ROLES = ["Designers", "Researchers", "Data & analytics", "Engineers", "Marketers", "Content & brand"];
 // Who the studio works for, said once, as chips (Charlie, 2026-11-28).
@@ -142,13 +140,7 @@ export default function HomeV3() {
         <p className="hw-people-intro">Charlie leads every project as principal. Trusted senior specialists join when the work needs them. You are part of every decision, and we build it together.</p>
       </div>
       <div className="hw-people-body">
-        <div className="hw-people-me">
-          <img {...imgProps(studioProfile.intro.portraitSrc, "80px")} alt="Charlie Koch" loading="lazy" decoding="async" />
-          <div>
-            <strong>Charlie Koch <span className="hw-people-role">Principal</span></strong>
-            <p>{PEOPLE_LINE}</p>
-          </div>
-        </div>
+        <PrincipalStrip />
         <div className="hw-people-group">
           <p className="hw-people-label">Specialists who join as needed</p>
           <ul className="hw-chips">{ROLES.map(r => <li key={r}>{r}</li>)}</ul>
@@ -156,7 +148,7 @@ export default function HomeV3() {
         <div className="hw-people-group">
           <p className="hw-people-label">Who we help</p>
           <ul className="hw-chips hw-chips-for">{AUDIENCES.map(a => <li key={a}>{a}</li>)}</ul>
-          <p className="hw-people-note">Reduced rates for nonprofits. <Link to={noteFor("Nonprofit rates")} onClick={ctaClick("Ask about nonprofit rates", "/connect", "home-people")}>Ask about nonprofit rates <span aria-hidden="true">→</span></Link></p>
+          <p className="hw-people-note">Nonprofits pay a reduced rate. <Link to="/nonprofits" onClick={ctaClick("See how that works", "/nonprofits", "home-people")}>See how that works <span aria-hidden="true">→</span></Link></p>
         </div>
         <Link className="hw-who-link hw-people-more" to="/about" onClick={ctaClick("More about the studio", "/about", "home-people")}>More about the studio <span aria-hidden="true">→</span></Link>
       </div>
