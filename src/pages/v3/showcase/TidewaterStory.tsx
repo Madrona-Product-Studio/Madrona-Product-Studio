@@ -48,9 +48,9 @@ const SITE_SIZES = "(max-width: 600px) 92vw, 620px";
 const THUMB_SIZES = "(max-width: 600px) 44vw, 200px";
 
 export function TidewaterStory() {
-  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>("brand");
+  const { ref, beat, round, playing, reduced, go, timed } = useBeats<HTMLElement>("brand");
   return <article ref={ref} className={doorClass(`tw is-beat-${beat}`, { playing, reduced })} aria-label="Tidewater, an example build: its brand, and the website built on it">
-    <DoorBar mark={<HutMark className="tw-bar-mark" />} name="Tidewater" kind="Floating sauna" steps={STEPS} beat={beat} />
+    <DoorBar mark={<HutMark className="tw-bar-mark" />} name="Tidewater" kind="Floating sauna" steps={STEPS} beat={beat} go={go} timed={timed} />
     <div key={round} className="tw-body">
     {/* Beat 1: the search for a mark (only seen while it plays). */}
     <div className="tw-search" aria-hidden="true">
@@ -63,11 +63,21 @@ export function TidewaterStory() {
       <p className="tw-search-picked">The hut on the water. Picked.</p>
     </div>
 
-    {/* Beat 2: the kit, large, before it moves into the strip below. */}
+    {/* Beat 2: the kit as a brand board (2026-12-29: it was only a lockup and
+        swatches; now the identity sits beside four things made from it). */}
     <div className="tw-stage" aria-hidden="true">
-      <span className="tw-stage-lockup"><HutMark className="tw-stage-mark" /><b>Tidewater</b></span>
-      <ul className="tw-stage-sw">{PALETTE.map(p => <li key={p.name}><i style={{ background: p.hex }} /><span>{p.name}</span></li>)}</ul>
-      <p className="tw-stage-type"><b>Instrument Serif</b> for the voice, Inter for the details</p>
+      <div className="tw-stage-id">
+        <p className="tw-stage-k">The brand kit</p>
+        <span className="tw-stage-lockup"><HutMark className="tw-stage-mark" /><b>Tidewater</b></span>
+        <ul className="tw-stage-sw">{PALETTE.map(p => <li key={p.name}><i style={{ background: p.hex }} /><span>{p.name}</span></li>)}</ul>
+        <p className="tw-stage-type"><b>Instrument Serif</b> for the voice, Inter for the details</p>
+      </div>
+      <div className="tw-arts">
+        <span className="tw-art tw-art-photo"><img {...imgProps(plunge, THUMB_SIZES)} alt="" loading="lazy" decoding="async" /><small>Photography</small></span>
+        <span className="tw-art tw-art-card"><HutMark /><span><b>Gift card</b><small>One session for two</small></span></span>
+        <span className="tw-art tw-art-post"><b>Heat, then <em>the bay.</em></b><small><HutMark />Saturday sessions are open</small></span>
+        <span className="tw-art tw-art-stamp"><i><HutMark /></i><small>Stamp for cups and towels</small></span>
+      </div>
     </div>
 
     {/* Beat 3's result: the site, in the brand. */}

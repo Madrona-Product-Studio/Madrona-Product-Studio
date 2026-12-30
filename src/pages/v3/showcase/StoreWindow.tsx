@@ -25,11 +25,10 @@ const PRODUCTS = [
 ];
 const SETUP = ["Pickup at the stand, Saturday 9 to 1", "Card, tax and receipts, tested", "Order by 9 pm for next-day pickup"];
 const TRACK = ["Paid", "On the pick list", "Ready at the stand"];
+// Three moments, not the whole calendar (2026-12-29: five rows was a lot to read).
 const YEAR = [
-  { when: "Jun 15", what: "Welcome", how: "Email", msg: "How to keep them fresh for a week.", did: "Opened" },
   { when: "Jun 18", what: "Review", how: "Text", msg: "How were the raspberries? One tap.", did: "5 stars" },
   { when: "Jul 2", what: "Reorder", how: "Text", msg: "Blueberries are ripe. Two pints again?", did: "Order 2" },
-  { when: "Aug 20", what: "Berry list", how: "Email", msg: "First pick each season, every tenth pint free.", did: "Joined" },
   { when: "Next June", what: "Win-back", how: "Email", msg: "Strawberries are back. Saturday is open.", did: "Order 3" },
 ];
 
@@ -41,9 +40,9 @@ function BerryMark({ className, fill = "currentColor" }: { className?: string; f
 }
 
 export function StoreWindow() {
-  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>("store");
+  const { ref, beat, round, playing, reduced, go, timed } = useBeats<HTMLElement>("store");
   return <article ref={ref} className={doorClass("bg", { playing, reduced })} aria-label="Berry Good, an example store: the shop opening, the first order, then what brings one customer back over a year">
-    <DoorBar mark={<BerryMark fill="#8e1d40" />} name="Berry Good" kind="Berry farm" steps={STEPS} beat={beat} />
+    <DoorBar mark={<BerryMark fill="#8e1d40" />} name="Berry Good" kind="Berry farm" steps={STEPS} beat={beat} go={go} timed={timed} />
     <div className="dw-photo bg-photo"><img {...imgProps(berries, "(max-width: 600px) 92vw, 620px")} alt="A green pulp basket of fresh raspberries on linen, from the Berry Good store" loading="lazy" decoding="async" /></div>
 
     <div key={round} className={`dw-stage bg-stage is-beat-${beat}`}>

@@ -45,10 +45,10 @@ function Screen({ fixed = false }: { fixed?: boolean }) {
 }
 
 export function IdeaWindow() {
-  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>("idea");
+  const { ref, beat, round, playing, reduced, go, timed } = useBeats<HTMLElement>("idea");
   return <div className="iw-wrap">
     <article ref={ref} className={doorClass("iw", { playing, reduced })} aria-label="Covered, an illustrative example: a founder's idea, a first version in weeks, then better once it is in real hands">
-      <DoorBar mark={<SwapMark />} name="Covered" kind="Shift swaps" steps={STEPS} beat={beat} />
+      <DoorBar mark={<SwapMark />} name="Covered" kind="Shift swaps" steps={STEPS} beat={beat} go={go} timed={timed} />
       <div className="dw-photo iw-photo"><img {...imgProps(pass, "(max-width: 600px) 92vw, 620px")} alt="Two servers at a restaurant kitchen pass before evening service, one checking a phone" loading="lazy" decoding="async" /></div>
 
       <div key={round} className={`dw-stage iw-stage is-beat-${beat}`}>
