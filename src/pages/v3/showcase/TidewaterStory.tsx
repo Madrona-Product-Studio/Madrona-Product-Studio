@@ -63,11 +63,21 @@ export function TidewaterStory() {
       <p className="tw-search-picked">The hut on the water. Picked.</p>
     </div>
 
-    {/* Beat 2: the kit, large, before it moves into the strip below. */}
+    {/* Beat 2: the kit as a brand board (2026-12-29: it was only a lockup and
+        swatches; now the identity sits beside four things made from it). */}
     <div className="tw-stage" aria-hidden="true">
-      <span className="tw-stage-lockup"><HutMark className="tw-stage-mark" /><b>Tidewater</b></span>
-      <ul className="tw-stage-sw">{PALETTE.map(p => <li key={p.name}><i style={{ background: p.hex }} /><span>{p.name}</span></li>)}</ul>
-      <p className="tw-stage-type"><b>Instrument Serif</b> for the voice, Inter for the details</p>
+      <div className="tw-stage-id">
+        <p className="tw-stage-k">The brand kit</p>
+        <span className="tw-stage-lockup"><HutMark className="tw-stage-mark" /><b>Tidewater</b></span>
+        <ul className="tw-stage-sw">{PALETTE.map(p => <li key={p.name}><i style={{ background: p.hex }} /><span>{p.name}</span></li>)}</ul>
+        <p className="tw-stage-type"><b>Instrument Serif</b> for the voice, Inter for the details</p>
+      </div>
+      <div className="tw-arts">
+        <span className="tw-art tw-art-photo"><img {...imgProps(plunge, THUMB_SIZES)} alt="" loading="lazy" decoding="async" /><small>Photography</small></span>
+        <span className="tw-art tw-art-card"><HutMark /><span><b>Gift card</b><small>One session for two</small></span></span>
+        <span className="tw-art tw-art-post"><b>Heat, then <em>the bay.</em></b><small><HutMark />Saturday sessions are open</small></span>
+        <span className="tw-art tw-art-stamp"><i><HutMark /></i><small>Stamp for cups and towels</small></span>
+      </div>
     </div>
 
     {/* Beat 3's result: the site, in the brand. */}
