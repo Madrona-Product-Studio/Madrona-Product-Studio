@@ -380,24 +380,26 @@ const GLUE_VERDICTS = [
   "A dozen small things, none of them big, is how a week disappears without anything to point at.",
 ];
 
-// ---- Move copy table (pinned from spec) ----
+// ---- Move copy table ----
 // Per-chip headline and support. Proof labels come from proofLabelFor().
-
+// Plain titles (2026-12-30, replacing the ones in ai-opportunity-spec.md):
+// each names the job and who does what. No "runs itself" where the owner
+// still approves; the support line says what AI does and what stays theirs.
 const MOVE_TABLE: Record<ChipId, { headline: string; support: string }> = {
-  invoices:   { headline: "Let the invoice chasing run itself.",           support: "Overdue invoices get a polite reminder drafted in your voice. You decide who gets grace." },
-  books:      { headline: "Make month-end a review, not a project.",        support: "The books reconcile against your processors; you approve what's flagged." },
-  cash:       { headline: "Start every morning knowing the cash position.", support: "Every account pulled into one honest number, tight weeks flagged early." },
-  questions:  { headline: "Give the routine questions a first responder.",   support: "First drafts from your real products and policies; sensitive ones come back to you." },
-  followup:   { headline: "Run the follow-up you never get to.",             support: "The thank-you, the check-in, and the win-back, drafted and queued for your okay." },
-  reviews:    { headline: "Ask for the review at the right moment.",         support: "The right customers get asked after the right purchase. It asks; it never fakes." },
-  quotes:     { headline: "Let AI draft the write-ups you redo every week.", support: "Start with the quote or report that follows the same shape every time." },
-  content:    { headline: "Turn one good hour into a month of content.",     support: "AI drafts in your voice from what you already know; you edit, it ships." },
-  contracts:  { headline: "Read every contract before you sign it.",         support: "Terms and risks flagged, with the one clause worth a lawyer pointed out." },
-  scheduling: { headline: "Let the scheduling run itself.",                  support: "The back-and-forth, confirmations, and reminders held end to end." },
-  retyping:   { headline: "Kill the retyping between tools.",                support: "Information moves itself between the systems you already use." },
-  industry:   { headline: "Get briefed on your trade overnight.",            support: "The sources read while you sleep; what actually changed, each with a next move." },
-  orders:     { headline: "Let the orders move themselves.",                support: "Orders, stock, and pickup kept in one place, so nothing gets retyped or oversold." },
-  reorders:   { headline: "Turn first orders into regulars.",               support: "A reorder reminder, a reward for coming back, and a win-back when someone goes quiet." },
+  invoices:   { headline: "Have AI draft your overdue-invoice reminders.",     support: "Each overdue invoice gets a polite reminder in your voice. You approve them and decide who gets more time." },
+  books:      { headline: "Have AI reconcile the books each month.",           support: "It matches the books against your bank and payment processors. You review what it flags." },
+  cash:       { headline: "Get one cash number every morning.",                support: "Every account pulled into one figure, with tight weeks flagged early." },
+  questions:  { headline: "Have AI draft replies to routine customer questions.", support: "Drafts come from your real products and policies. You approve them and handle the sensitive ones." },
+  followup:   { headline: "Have AI draft your follow-up after each sale.",     support: "The thank-you, the check-in and the win-back, drafted and queued for your okay." },
+  reviews:    { headline: "Ask happy customers for a review, automatically.",  support: "The right customers get asked after the right purchase. It only asks; it never writes a review." },
+  quotes:     { headline: "Have AI draft your quotes and reports.",            support: "Start with the one that follows the same shape every time. You check the details and send it." },
+  content:    { headline: "Have AI draft your social posts and marketing.",    support: "It drafts in your voice from what you already know. You edit and post." },
+  contracts:  { headline: "Have AI read contracts before you sign.",           support: "It flags terms and risks and points out the clause worth showing a lawyer. It does not replace one." },
+  scheduling: { headline: "Automate booking, confirmations and reminders.",    support: "Finding a time, confirming it and sending the reminder, handled for you." },
+  retyping:   { headline: "Stop retyping between tools.",                      support: "Information moves on its own between the systems you already use." },
+  industry:   { headline: "Get a short briefing on your industry each morning.", support: "AI reads your sources overnight and tells you what changed and what to do about it." },
+  orders:     { headline: "Keep orders and stock in one place.",               support: "Orders, stock and pickup tracked together, so nothing is retyped or oversold." },
+  reorders:   { headline: "Remind customers to order again.",                  support: "A reorder reminder, a reward for coming back, and a nudge when someone goes quiet." },
 };
 
 // Where each flagged item points next: at most two links per step, so every
