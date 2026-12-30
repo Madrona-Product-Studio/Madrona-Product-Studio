@@ -9,8 +9,6 @@ import { StoreWindow } from "./showcase/StoreWindow";
 import { TidewaterStory } from "./showcase/TidewaterStory";
 import { IdeaWindow } from "./showcase/IdeaWindow";
 import { AREAS } from "../../data/areas";
-import { studioProfile } from "../../data/studioProfile";
-import { imgProps } from "../../lib/responsiveImage";
 import { ctaClick, track } from "../../lib/analytics";
 import "../lab/madrona-v2.css";
 import "./v3.css";
@@ -44,16 +42,6 @@ const LEDE = "For small teams with more to do than people to do it. Based in the
 // A door's call to action opens the note form with that door already chosen
 // (`?topic=` is read by MadronaV2Connect; the names match its TOPICS).
 const noteFor = (topic: string) => `/connect?topic=${encodeURIComponent(topic)}`;
-
-// Who you work with (Charlie, 2026-11-28): the cxo.dev-style strip. Charlie
-// leads every engagement and pulls in the right people when the work needs
-// them, the same promise the About page makes. The credential line is the one
-// published on /charlie.
-const PEOPLE_LINE = "Former product leader at Microsoft, REI, and Healthline. Now builds and runs his own apps and products.";
-// The roles, in home-page wording (Astra, 2026-11-28); other pages keep studioProfile's.
-const ROLES = ["Designers", "Researchers", "Data & analytics", "Engineers", "Marketers", "Content & brand"];
-// Who the studio works for, said once, as chips (Charlie, 2026-11-28).
-const AUDIENCES = ["Owner-run businesses", "Nonprofits", "Founders"];
 
 // Door 01's three steps, and door 04's rail lines that pick an example (same order as
 // (ORGS and IDEAS in ChoosingShowcase).
@@ -131,34 +119,17 @@ export default function HomeV3() {
       stops={STOPS}
       routeLabel="Where we help"
     />
-    {/* Who you work with (Charlie, 2026-11-28): one strip, after the hero.
-        Charlie leads; the right people come in when the work needs them.
-        The three audiences, said once, sit on its bottom line. */}
-    <section id="people" className="v3-section v3-shell v3-depth hw-who hw-people" aria-labelledby="people-h">
-      <div className="v3-depth-rail">
-        <p className="v3-kicker">Who you work with</p>
-        <h2 id="people-h">Always a small, senior team.</h2>
-        <p className="hw-people-intro">Charlie leads every project as principal. Trusted senior specialists join when the work needs them. You are part of every decision, and we build it together.</p>
+    {/* Who we are (Charlie, 2026-12-29): one statement, right before what we
+        do. Who the studio is, where, who it is for, and how the team works.
+        No photo, no chips; the About page carries the detail. The logo frond
+        sits beside it and the audiences carry the one accent colour. */}
+    <section id="people" className="v3-section v3-shell hw-stmt" aria-labelledby="people-h">
+      <div className="hw-stmt-copy">
+        <p className="v3-kicker" id="people-h">Who we are</p>
+        <p className="hw-stmt-text">Madrona is a small, senior product studio in the Pacific Northwest, working with <b>owner-run businesses, nonprofits, and founders.</b> <span>Charlie Koch leads every project as principal, and brings in senior designers, engineers, and researchers when the work needs them.</span></p>
+        <Link className="hw-who-link" to="/about" onClick={ctaClick("More about the studio", "/about", "home-people")}>More about the studio <span aria-hidden="true">→</span></Link>
       </div>
-      <div className="hw-people-body">
-        <div className="hw-people-me">
-          <img {...imgProps(studioProfile.intro.portraitSrc, "80px")} alt="Charlie Koch" loading="lazy" decoding="async" />
-          <div>
-            <strong>Charlie Koch <span className="hw-people-role">Principal</span></strong>
-            <p>{PEOPLE_LINE}</p>
-          </div>
-        </div>
-        <div className="hw-people-group">
-          <p className="hw-people-label">Specialists who join as needed</p>
-          <ul className="hw-chips">{ROLES.map(r => <li key={r}>{r}</li>)}</ul>
-        </div>
-        <div className="hw-people-group">
-          <p className="hw-people-label">Who we help</p>
-          <ul className="hw-chips hw-chips-for">{AUDIENCES.map(a => <li key={a}>{a}</li>)}</ul>
-          <p className="hw-people-note">Reduced rates for nonprofits. <Link to={noteFor("Not sure yet")} onClick={ctaClick("Ask about nonprofit rates", "/connect", "home-people")}>Ask about nonprofit rates <span aria-hidden="true">→</span></Link></p>
-        </div>
-        <Link className="hw-who-link hw-people-more" to="/about" onClick={ctaClick("More about the studio", "/about", "home-people")}>More about the studio <span aria-hidden="true">→</span></Link>
-      </div>
+      <img className="hw-stmt-frond" src="/brand/madrona-frond-only.svg" alt="" aria-hidden="true" />
     </section>
     <div className="ar-areas">
       {/* Door 01 · AI integration, the whole story in one section (Charlie,

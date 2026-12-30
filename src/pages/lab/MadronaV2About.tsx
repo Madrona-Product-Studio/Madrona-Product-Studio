@@ -11,66 +11,19 @@ import "./madrona-v2.css";
 import "../v3/v3.css";
 import "../v3/home-refactor.css";
 
-// About, streamlined (Charlie, 2026-09-30): less manifesto, more of what we
-// do and who does it. Four beats: the intro (what we do, how the team works,
-// the headshot network), Why us (the career timeline, moved here from the
-// homepage), From here, and a closing ask with one quiet link to the Thesis.
-// Retired from this page (in git history): Why Madrona exists, the Thesis
-// preview, Built with people I trust, and Work worth doing.
-
-const I = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
-
-// Hero proof-point icons (original About hero).
-const PROOF_ICONS: Record<string, string> = {
-  senior: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-6 8a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M18 19a5 5 0 0 0-3-4.6",
-  founder: "M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6 6.9 19.3l1-5.7-4.1-4 5.7-.8L12 3.6z",
-};
-
-// Specialist node icons for the team network diagram (hero visual).
-const SPECIALIST_ICONS: Record<string, string> = {
-  design: "M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3zM13.5 6.5l3 3",
-  research: "M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM20 20l-4.35-4.35",
-  analytics: "M4 20h16M7 20v-4.5M12 20V8M17 20v-8",
-  engineer: "M9 8l-4 4 4 4M15 8l4 4-4 4",
-  marketing: "M3 10v4a1 1 0 0 0 1 1h3l5 4V5L7 9H4a1 1 0 0 0-1 1zM16 9a3.5 3.5 0 0 1 0 6",
-  content: "M5 20l1-4L17 5a2 2 0 0 1 3 3L9 19l-4 1zM15 7l3 3",
-};
-
-function TeamNetworkDiagram() {
-  const { intro, charlie, specialists } = studioProfile;
-  return (
-    <div className="m2-ab-net">
-      <svg className="m2-ab-net-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {specialists.map((s) => {
-          const mx = (50 + s.x) / 2; // horizontal-out, vertical-transition, horizontal-in elbow
-          return <path key={s.id} d={`M50 50 C ${mx} 50 ${mx} ${s.y} ${s.x} ${s.y}`} vectorEffect="non-scaling-stroke" />;
-        })}
-      </svg>
-
-      <figure className="m2-ab-net-portrait">
-        <img {...imgProps(intro.portraitSrc, SIZES.aboutPortrait)} alt={intro.portraitAlt} decoding="async" />
-        <figcaption className="m2-ab-net-pill">
-          <strong>{charlie.name}</strong>
-          <span>{charlie.role}</span>
-        </figcaption>
-      </figure>
-
-      <div className="m2-ab-net-nodes">
-        {specialists.map((s) => (
-          <div className="m2-ab-node" key={s.id} style={{ left: `${s.x}%`, top: `${s.y}%` }}>
-            <span className="m2-ab-node-ico"><I d={SPECIALIST_ICONS[s.icon]} /></span>
-            <span className="m2-ab-node-label">
-              <strong>{s.title}</strong>
-              <span>{s.tags}</span>
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+// About, simpler (Charlie, 2026-12-29): who we are, what we do and who we
+// serve come first; then who you work with (Charlie as principal, and the
+// kinds of senior people he brings in); then his background, From here, and
+// the closing ask. One wide photo of place up top; one small photo of Charlie
+// where the team is introduced. Retired (in git history): the hub-and-spoke
+// team diagram and the two icon proof points.
+const WHAT = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development"];
+const SERVE = [
+  { who: "Owner-run businesses", line: "Small teams with more to do than people to do it." },
+  { who: "Nonprofits", line: "Reduced rates for nonprofits." },
+  { who: "Founders", line: "Anyone with an idea worth building." },
+];
+const CRED = "Former product leader at Microsoft, REI, and Healthline.";
 
 export default function MadronaV2About() {
   useReveal();
@@ -82,36 +35,39 @@ export default function MadronaV2About() {
       <M2Nav active="about" />
       <main id="main">
 
-      {/* 1 · The studio (original hero: copy + proof points | network diagram) */}
-      <section className="m2-ab-intro v3-shell">
-        <div className="m2-ab-intro-copy">
-          <h1>{studioProfile.intro.heading}</h1>
-          <span className="m2-ab-rule" aria-hidden="true" />
-          <p className="m2-ab-headline">{studioProfile.intro.headline}</p>
-          <div className="m2-ab-body">
-            {studioProfile.intro.body.map((p) => <p key={p}>{p}</p>)}
-          </div>
-          <ul className="m2-ab-proof">
-            {studioProfile.proofPoints.map((pp) => (
-              <li key={pp.id}>
-                <span className="m2-ab-proof-ico"><I d={PROOF_ICONS[pp.icon]} /></span>
-                <strong>{pp.title}</strong>
-                <span>{pp.description}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="m2-ab-intro-visual">
-          <TeamNetworkDiagram />
-        </div>
+      {/* 1 · Who we are, what we do, who we serve */}
+      <section className="ab5-hero v3-shell">
+        <p className="m2-kicker">About</p>
+        <h1>A small, senior product studio in the Pacific Northwest.</h1>
+        <p className="ab5-lede">We design and build websites, online stores, new products, and AI tools for owner-run businesses, nonprofits, and founders.</p>
+      </section>
+      <figure className="ab5-photo v3-shell">
+        <img {...imgProps(studioProfile.placeSrc, "(max-width: 1360px) 100vw, 1300px")} alt="A small wooded island on calm water, with sun rays breaking through the clouds" decoding="async" />
+      </figure>
+      <section className="ab5-three v3-shell" aria-label="The studio at a glance">
+        <div><h2 className="m2-kicker">What we do</h2><ul>{WHAT.map(w => <li key={w}>{w}</li>)}</ul></div>
+        <div><h2 className="m2-kicker">Who we serve</h2><ul>{SERVE.map(x => <li key={x.who}>{x.who}<span>{x.line}</span></li>)}</ul></div>
+        <div><h2 className="m2-kicker">Where</h2><ul><li>Bellingham, Washington<span>Working with teams across the Pacific Northwest and beyond.</span></li></ul></div>
       </section>
 
-      {/* 2 · Why us (moved from the homepage, 2026-09-30) */}
+      {/* 2 · Who you work with */}
+      <section className="ab5-team v3-shell" aria-labelledby="ab5-team-h">
+        <p className="m2-kicker">Who you work with</p>
+        <h2 id="ab5-team-h">One principal, and the people the work calls for.</h2>
+        <div className="ab5-lead">
+          <img {...imgProps(studioProfile.intro.portraitSrc, "64px")} alt={studioProfile.intro.portraitAlt} loading="lazy" decoding="async" />
+          <div><strong>Charlie Koch <em>Principal</em></strong><p>Leads every project, from the first conversation to delivery. {CRED}</p></div>
+        </div>
+        <p className="ab5-label">Senior specialists who join when the work needs them</p>
+        <ul className="ab5-roles">{studioProfile.specialists.map((r, i) => <li key={r.id}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><strong>{r.title.replace(" / ", " & ")}</strong><em>{r.tags}</em></li>)}</ul>
+      </section>
+
+      {/* 3 · Why us (moved from the homepage, 2026-09-30) */}
       <div className="v3 m2-ab-v3">
         <DepthSection />
       </div>
 
-      {/* 3 · From here (local identity + the name, folded in) */}
+      {/* 4 · From here (local identity + the name, folded in) */}
       <section className="m2-ab4 m2-ab4-sec v3-shell">
         <div className="m2-ab4-rail">
           <p className="m2-kicker m2-who-kicker">From here</p>
@@ -127,7 +83,7 @@ export default function MadronaV2About() {
         </figure>
       </section>
 
-      {/* 4 · The ask */}
+      {/* 5 · The ask */}
       <div className="v3 m2-ab-v3">
         <section className="v3-final-cta"><div className="v3-shell">
           <p className="v3-kicker">Get started</p>
