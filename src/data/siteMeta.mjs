@@ -23,7 +23,7 @@ export const starterGuideFaq = [
   },
   {
     q: "I'm not on a Mac. Does this still work?",
-    a: "Yes. Everything here runs on Windows and Linux too, and both installers cover all three. The guide reads Mac because that is what I work on, but nothing about the loop is Mac-only.",
+    a: "Yes. Everything here runs on Windows and Linux too. The install lines above work as written on Mac and Linux; on Windows, each tool's install page gives the PowerShell version of the same one-liner. The guide reads Mac because that is what I work on, but nothing about the loop is Mac-only.",
   },
   {
     q: "Do I need to know how to code?",
@@ -151,9 +151,9 @@ export const pages = {
   // own routes below.
   "/resources": {
     title: "Resources · Madrona Product Studio",
-    description: "Tools and articles from Madrona Product Studio: interactive demos of the AI agents we deploy on real business workflows, and essays, guides, and artifacts on building software in the AI era.",
+    description: "Free help for putting AI to work in a small business: a two-minute AI opportunity assessment, plain-language guides and copy-and-paste prompts, interactive demos of the AI agents we deploy, and open-source tools.",
     h1: "Resources.",
-    body: "Two kinds of resource, one place: tools you can try, and the thinking behind them. The tools are AI agents Madrona builds and deploys on real workflows (month-end close, invoice chasing, cash position, payroll planning, customer email, post-sale follow-up, review requests, best customers, industry intelligence, and contract review), each an interactive demo on Berry Good Berry Farm, and each stopping for a person wherever money, customers, or judgment are involved. The articles are essays, guides, and artifacts from inside the studio: the Madrona Product Thesis, the era of agentic operations, a starter guide to building real software with AI, and more.",
+    body: "Free help for putting AI to work: a way to start, tools you can try, and the thinking behind them. Start with the two-minute AI opportunity assessment, the plain-language guide for owners, the prompt starter pack, and the inventory of twelve jobs AI tools already do. The tools are AI agents Madrona builds and deploys on real workflows (month-end close, invoice chasing, cash position, payroll planning, customer email, post-sale follow-up, review requests, best customers, industry intelligence, and contract review), each an interactive demo on Berry Good Berry Farm, and each stopping for a person wherever money, customers, or judgment are involved. The articles are essays, guides, and artifacts from inside the studio: the Madrona Product Thesis, the era of agentic operations, a starter guide to building real software with AI, and more.",
   },
   "/thinking/getting-started-with-ai": {
     title: "Getting started with AI: a plain-language guide for small business owners · Madrona Product Studio",
@@ -166,7 +166,7 @@ export const pages = {
   "/thinking/ai-prompt-starter-pack": {
     title: "AI prompts for small business owners: a free starter pack · Madrona Product Studio",
     description: "Nine copy-and-paste AI prompts for small business owners: customer replies, review responses, follow-ups, quotes, email summaries, invoice reminders, weekly numbers, checklists, and planning. Works in ChatGPT, Claude, Gemini, or Copilot.",
-    article: { datePublished: "2026-09-30", dateModified: "2026-09-30" },
+    article: { datePublished: "2026-09-30", dateModified: "2026-12-29" },
     h1: "An AI prompt starter pack for small business owners.",
     ogImage: "/og-pov-prompt-pack.png",
     body: "Nine copy-and-paste prompts for the everyday jobs of running a small business: answering customers, handling paperwork, and keeping track of the week.",
@@ -182,7 +182,7 @@ export const pages = {
   "/thinking/starter-guide-to-building-with-ai": {
     title: "A starter guide to building real software with AI: setup, prompts, first steps · Madrona Product Studio",
     description: "How to start building software with AI, in an afternoon: install Claude Code and Codex, set up GitHub and Vercel, the six copy-paste prompts that make AI coding agents actually work, your first build, and an honest FAQ.",
-    article: { datePublished: "2026-08-05", dateModified: "2026-08-07" },
+    article: { datePublished: "2026-08-05", dateModified: "2026-12-29" },
     h1: "A starter guide to building real software with AI.",
     ogImage: "/og-pov-starter-guide.png",
     faq: starterGuideFaq,
@@ -205,12 +205,12 @@ export const pages = {
     body: "When something is wrong, the instinct is to fix the thing in front of you: recolor the button, redo the one bad output. The higher-leverage move is almost always one level down: fix the system that produced it, so everything it makes next is better. AI made that trade cheap enough to be the default. A worked example: instead of nudging one bad generated image, rewrite the criteria the tool runs on, and the whole set improves at once. Point the tool at the tool. The discipline is spending your attention where it compounds, on the machine, not the symptom, and knowing which symptoms are worth going upstream for.",
   },
   "/thinking/ai-tools-for-small-business": {
-    title: "AI Tools for Small Business: The 12 Jobs They Already Do (2026) · Madrona Product Studio",
-    description: "A living inventory of what out-of-the-box AI handles for a small business today: month-end close, invoice chasing, customer email, marketing assets, ads, reviews. Claude for Small Business, QuickBooks agents, Gemini, Canva, Shopify Magic and more, each with what it needs from you and where it ends.",
-    article: { datePublished: "2026-08-17", dateModified: "2026-08-17" },
+    title: "AI Tools for Small Business: The 12 Jobs They Already Do (2027) · Madrona Product Studio",
+    description: "A living inventory of what out-of-the-box AI handles for a small business today: month-end close, invoice chasing, customer email, marketing assets, ads, reviews. Claude for Small Business, QuickBooks AI, Gemini, Canva, Shopify Sidekick and more, each with what it needs from you and where it ends.",
+    article: { datePublished: "2026-08-17", dateModified: "2026-12-29" },
     h1: "The 12 jobs AI tools already do for small businesses.",
     ogImage: "/og-pov-ai-tools-inventory.png",
-    body: "A lot of the work that fills a small business owner's week is already handled, out of the box, by tools you may be paying for today. Twelve jobs, organized by problem rather than product: month-end close, chasing overdue invoices, knowing your cash position, payroll planning, routine customer email, contract review, marketing assets, running a campaign, ad automation, post-sale follow-up, asking for reviews, and knowing your best customers. Named tools throughout: Claude for Small Business and Claude Cowork, QuickBooks Intuit agents, Gemini in Google Workspace, Microsoft Copilot, Canva Magic Studio, Shopify Magic and Sidekick, Meta Advantage+, Google Performance Max, Square, HubSpot, DocuSign. Each entry carries what it needs from you before it works and where the packaged version ends. Updated as the shelf changes.",
+    body: "A lot of the work that fills a small business owner's week is already handled, out of the box, by tools you may be paying for today. Twelve jobs, organized by problem rather than product: month-end close, chasing overdue invoices, knowing your cash position, payroll planning, routine customer email, contract review, marketing assets, running a campaign, ad automation, post-sale follow-up, asking for reviews, and knowing your best customers. Named tools throughout: Claude for Small Business and Claude Cowork, QuickBooks Accounting AI and Payments AI, Gemini in Google Workspace, Microsoft Copilot, Canva Cora, Shopify Sidekick, Meta Advantage+, Google Performance Max, Square and Squaremates, HubSpot, DocuSign. Each entry carries what it needs from you before it works and where the packaged version ends. Updated as the shelf changes.",
   },
   "/open": {
     title: "Open: our tools, free to use · Madrona Product Studio",
@@ -242,13 +242,13 @@ export const pages = {
   },
   "/tools/invoice-chasing": {
     title: "Invoice-chasing agent (QuickBooks): a working demo · Madrona Product Studio",
-    description: "An AI agent that watches for overdue invoices and drafts a polite reminder for each in your voice, queued for your approval. You decide who gets grace; it never sends on its own. Try the live demo.",
+    description: "An AI agent that watches for overdue invoices and drafts a polite reminder for each in your voice, queued for your approval. You decide who gets grace; it never sends on its own. Watch the demo run.",
     h1: "Invoice chasing.",
     body: "An AI agent that chases overdue invoices: it watches your receivables in QuickBooks, drafts a polite reminder for each overdue account in your own voice, and queues them for your approval. It never sends on its own. You decide who gets a nudge and who gets grace. Run the interactive demo on Berry Good Berry Farm. What it needs: invoices actually issued from the system, and a few lines about your voice. Where it ends: the good customer who is late is a relationship decision, not a workflow. Connects to QuickBooks, email, and Stripe; runs daily; setup takes a few days.",
   },
   "/tools/industry-brief": {
     title: "Industry-intelligence agent: a working demo · Madrona Product Studio",
-    description: "An AI agent that reads your industry’s reports, prices, and news overnight, compares them to a base file, and briefs you on what actually changed, each signal with a suggested next move. Try the live demo.",
+    description: "An AI agent that reads your industry’s reports, prices, and news overnight, compares them to a base file, and briefs you on what actually changed, each signal with a suggested next move. Watch the demo run.",
     h1: "Industry intelligence.",
     body: "An AI agent that runs industry and competitive intelligence: overnight it reads your trade’s reports, prices, competitors, and news, compares everything against a base file of what you already know, and hands you a short brief of what actually changed. A brief, not a feed, with each signal attached to a suggested next move. Run the interactive demo on Berry Good Berry Farm. What it needs: a base file worth comparing against, which we write with you. Where it ends: it surfaces what moved and suggests a move, but the call stays yours. One pattern, any industry; runs nightly; setup takes about a week.",
   },
@@ -260,31 +260,31 @@ export const pages = {
   },
   "/tools/cash-position": {
     title: "Cash-position agent (QuickBooks): a working demo · Madrona Product Studio",
-    description: "An AI agent that pulls every account into one honest cash number, forecasts the next 30 days, and flags shortfalls before they bite. It reads and forecasts; it never moves money. Try the live demo.",
+    description: "An AI agent that pulls every account into one honest cash number, forecasts the next 30 days, and flags shortfalls before they bite. It reads and forecasts; it never moves money. Watch the demo run.",
     h1: "Cash position.",
     body: "An AI agent that answers what is my cash position right now: it pulls balances from every connected account (bank, cards, Stripe), forecasts the next 30 days of inflows and outflows, and flags a tight week before it becomes a problem, with suggested moves you approve. It reads and forecasts; it never moves money. Run the interactive demo on Berry Good Berry Farm. What it needs: every account connected, because the pulse is only as honest as what it can see. Where it ends: which invoice to chase and whether to dip into savings stays your call. Connects to QuickBooks, bank feeds, and Stripe; runs every morning; setup takes a few days.",
   },
   "/tools/payroll-planning": {
     title: "Payroll-planning agent: a working demo · Madrona Product Studio",
-    description: "An AI agent that settles your cash against what is landing, forecasts whether payroll clears, and ranks which invoices to chase so it does. It plans; your provider still runs payroll. Try the live demo.",
+    description: "An AI agent that settles your cash against what is landing, forecasts whether payroll clears, and ranks which invoices to chase so it does. It plans; your provider still runs payroll. Watch the demo run.",
     h1: "Payroll planning.",
     body: "An AI agent that plans payroll: before each run it settles your QuickBooks cash against PayPal settlements, forecasts thirty days to the run, and ranks which overdue invoices to chase so payroll clears comfortably. Nothing moves money without your approval. Run the interactive demo on Berry Good Berry Farm. What it needs: your accounts connected and a payroll date to plan toward. Where it ends: this is payroll planning. Running payroll, taxes, benefits, and compliance stay with your provider. Connects to QuickBooks, PayPal, and Gusto; runs before each payroll; setup takes a few days.",
   },
   "/tools/post-sale-followup": {
     title: "Post-sale follow-up agent: a working demo · Madrona Product Studio",
-    description: "An AI agent that runs the post-sale follow-up you never get to: thank-yous, check-ins, win-backs for lapsing customers, drafted in your voice and queued for your approval. Try the live demo.",
+    description: "An AI agent that runs the post-sale follow-up you never get to: thank-yous, check-ins, win-backs for lapsing customers, drafted in your voice and queued for your approval. Watch the demo run.",
     h1: "Post-sale follow-up.",
     body: "An AI agent that runs customer follow-up: it watches for new sales and for regulars going quiet, drafts the right note for each moment (a thank-you, a check-in, a win-back) in your own voice, and queues them for your approval. It sends nothing on its own, and hands back anything that is really a service issue. Run the interactive demo on Berry Good Berry Farm. What it needs: a follow-up rhythm you decide once. Where it ends: the tools execute cadence but do not know your regulars. Connects to Square, Shopify, and email; runs daily; setup takes a few days.",
   },
   "/tools/review-requests": {
     title: "Review-requests agent (Google): a working demo · Madrona Product Studio",
-    description: "An AI agent that asks the right customers for a review at the right moment in your voice, and drafts your replies. It asks; it never fakes or incentivizes. Try the live demo.",
+    description: "An AI agent that asks the right customers for a review at the right moment in your voice, and drafts your replies. It asks; it never fakes or incentivizes. Watch the demo run.",
     h1: "Review requests.",
     body: "An AI agent that collects reviews: it finds happy repeat customers worth asking, drafts a review request in your voice, never with an incentive, and drafts replies to the reviews you get, holding the critical one for you to answer yourself. Every ask and reply waits for your approval. Run the interactive demo on Berry Good Berry Farm. What it needs: your Google Business Profile connected and sales history so it asks the right people. Where it ends: automate the ask, never the review itself, and the unhappy customer is always yours. Connects to Square, Google Business Profile, and email; runs after each sale; setup takes a few days.",
   },
   "/tools/best-customers": {
     title: "Best-customers agent: a working demo · Madrona Product Studio",
-    description: "An AI agent that works your sales history into a straight answer: who your best customers are, by margin not just spend, then hands you what to do about it. Try the live demo.",
+    description: "An AI agent that works your sales history into a straight answer: who your best customers are, by margin not just spend, then hands you what to do about it. Watch the demo run.",
     h1: "Best customers.",
     body: "An AI agent that tells you who your best customers are: it pulls your full sales history, ranks customers by margin rather than just spend, and surfaces the findings that matter (the channel that out-earns, the nearly-regulars worth winning back, the highest-margin item), each with a suggested move you approve. Run the interactive demo on Berry Good Berry Farm. What it needs: your sales history living somewhere it can read. Where it ends: the analysis is instant, but deciding what to build for your best customers is strategy, and that stays yours. Connects to Square, QuickBooks, and Shopify; runs on demand; setup takes a few days.",
   },

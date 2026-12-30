@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-12-30",
  "pages": {
   "/ai-opportunities": {
    "blocks": [
@@ -1204,16 +1204,120 @@
      "x": "Bookkeeping & finance"
     },
     {
+     "t": "h3",
+     "x": "Month-end close"
+    },
+    {
+     "t": "p",
+     "x": "Reconciles the books against your processors, flags what needs a human, writes the P&L, and packages an accountant-ready close."
+    },
+    {
+     "t": "h3",
+     "x": "Invoice chasing"
+    },
+    {
+     "t": "p",
+     "x": "Watches for overdue invoices and drafts a polite reminder for each in your voice. You decide who gets grace."
+    },
+    {
+     "t": "h3",
+     "x": "Cash position"
+    },
+    {
+     "t": "p",
+     "x": "Pulls every account into one honest number and flags the tight weeks before they bite. It reads; it never moves money."
+    },
+    {
+     "t": "h3",
+     "x": "Payroll planning"
+    },
+    {
+     "t": "p",
+     "x": "Settles cash against what’s landing, forecasts whether payroll clears, and ranks which invoices to chase so it does."
+    },
+    {
      "t": "p",
      "x": "Customers & loyalty"
+    },
+    {
+     "t": "h3",
+     "x": "Customer email"
+    },
+    {
+     "t": "p",
+     "x": "Drafts first answers to routine questions in your voice, and hands the sensitive ones back to you."
+    },
+    {
+     "t": "h3",
+     "x": "Post-sale follow-up"
+    },
+    {
+     "t": "p",
+     "x": "Runs the thank-you, the check-in, and the win-back you never get to, drafted in your voice, queued for your okay."
+    },
+    {
+     "t": "h3",
+     "x": "Review requests"
+    },
+    {
+     "t": "p",
+     "x": "Asks the right customers for a review at the right moment, and drafts your replies. It asks; it never fakes."
     },
     {
      "t": "p",
      "x": "Sales & market intelligence"
     },
     {
+     "t": "h3",
+     "x": "Best customers"
+    },
+    {
+     "t": "p",
+     "x": "Works your sales history into a straight answer (who your best customers are by margin, not just spend), then hands you the move."
+    },
+    {
+     "t": "h3",
+     "x": "Industry intelligence"
+    },
+    {
+     "t": "p",
+     "x": "Reads your trade’s sources overnight and briefs you on what actually changed, each signal with a next move."
+    },
+    {
      "t": "p",
      "x": "Admin & legal"
+    },
+    {
+     "t": "h3",
+     "x": "Contract review"
+    },
+    {
+     "t": "p",
+     "x": "Reads a contract before you sign, flags the terms and risks that matter, and points you to the one clause worth a lawyer."
+    },
+    {
+     "t": "p",
+     "x": "Take our tools"
+    },
+    {
+     "t": "h2",
+     "x": "The tools we build with, free to use."
+    },
+    {
+     "t": "p",
+     "x": "For people who build with Claude Code. Everything is open source under the MIT license."
+    },
+    {
+     "t": "p",
+     "x": "Open source · 9 Claude Code plugins"
+    },
+    {
+     "t": "h3",
+     "x": "Madrona Open."
+    },
+    {
+     "t": "p",
+     "x": "The plain-text operating system we run the studio on, plus the craft tools behind what we ship: motion options, social images, visual QA, launch readiness."
     },
     {
      "t": "p",

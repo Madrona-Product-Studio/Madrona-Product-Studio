@@ -3,7 +3,10 @@
 // what a visitor needs (Charlie: someone arriving for help should find a way
 // to start first): Start here (the free assessment and the two most
 // practical articles), the tools to try, then the thinking to go deeper.
-// Labeled spreads throughout. Anchors: #start, #tools, #articles.
+// Labeled spreads throughout. Anchors: #start, #tools, #open, #articles.
+// 2026-12-29: each tool row carries its one-line blurb, and the open-source
+// plugins (/open) get their own spread; they were reachable only from inside
+// two essays.
 import { Link } from "react-router-dom";
 import LabMeta from "./LabMeta";
 import M2Nav from "./M2Nav";
@@ -71,8 +74,24 @@ export default function Resources() {
         </div>
         <div>{Object.values(CATEGORY).map(cat => <div key={cat} className="rs-cgroup">
           <p className="rs-chead">{cat}</p>
-          {agents.filter(a => a.category === cat).map(a => <Link key={a.id} to={a.href} className="rs-crow"><strong>{a.name}</strong><em>{a.cadence}</em><span aria-hidden="true">→</span></Link>)}
+          {agents.filter(a => a.category === cat).map(a => <Link key={a.id} to={a.href} className="rs-crow"><div><h3>{a.name}</h3><p>{a.blurb}</p></div><em>{a.cadence}</em><span aria-hidden="true">→</span></Link>)}
         </div>)}</div>
+      </section>
+
+      <section className="rs-wrap rs-spread" id="open" aria-labelledby="rs-open">
+        <div className="rs-rail">
+          <p className="m2-kicker">Take our tools</p>
+          <h2 id="rs-open">The tools we build with, free to use.</h2>
+          <p>For people who build with Claude Code. Everything is open source under the MIT license.</p>
+        </div>
+        <div>
+          <Link to="/open" className="rs-lead" onClick={ctaClick("See Madrona Open", "/open", "resources-open")}>
+            <p className="rs-meta"><span className="rs-pill">Open source · 9 Claude Code plugins</span></p>
+            <h3>Madrona Open.</h3>
+            <p>The plain-text operating system we run the studio on, plus the craft tools behind what we ship: motion options, social images, visual QA, launch readiness.</p>
+            <span className="rs-go">See the tools and how to install them <span aria-hidden="true">→</span></span>
+          </Link>
+        </div>
       </section>
 
       <section className="rs-wrap rs-spread" id="articles" aria-labelledby="rs-articles">

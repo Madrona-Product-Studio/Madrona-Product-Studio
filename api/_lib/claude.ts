@@ -15,7 +15,7 @@ import Anthropic from "@anthropic-ai/sdk";
 // triage, 20 s for the demo). The assessment assist uses the small fast
 // model (src/assessment-ai/prompts.ts). Override per environment with
 // ANTHROPIC_MODEL if a deploy wants to trade cost for judgment.
-export const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5";
+export const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 
 let client: Anthropic | null | undefined;
 

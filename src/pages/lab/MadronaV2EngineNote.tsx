@@ -60,7 +60,7 @@ const STRATA = [
 
 const PARTS = [
   { n: "The bootstrap", path: "start dialed-in", d: "A template every new app copies on day one: strict TypeScript, tests, CI, accessibility, security headers, SEO, and a performance budget, verified green before the first feature exists.", p: "standards inherited, not rediscovered" },
-  { n: "One monitoring setup", path: "the smoke detector", d: "Sentry on client and server, a tiny health endpoint in every app, an external uptime check, one alert destination. The app that takes money gets covered first.", p: "first field note, landing soon" },
+  { n: "One monitoring setup", path: "the smoke detector", d: "Sentry on client and server, a tiny health endpoint in every app, an external uptime check, one alert destination. The app that takes money gets covered first.", p: "written down once, applied by stakes" },
   { n: "One design intelligence layer", path: "taste, installed", d: "Curated design skills (motion, premium visual direction, a design-audit orchestrator) installed as agent plugins, so every project starts with the same design judgment.", p: "installed once, every product benefits" },
   { n: "The image system", path: "art director + engine", d: "Marketing imagery as a machine: layout and type built in code, atmosphere generated, quality gates in between. The system produces the images; we direct it.", p: "already written up, read it below" },
 ];
