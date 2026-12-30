@@ -1,38 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link } from "react-router-dom";
-import { WindowBar } from "./ReadCard";
-import { REPORT_READING, type OpportunityReportData, type MapItem } from "./opportunityEngine";
+import { REPORT_READING, type OpportunityReportData } from "./opportunityEngine";
 import { track } from "../../lib/analytics";
 import "./opportunity-report.css";
 
-// Area hue dot classes (money=copper, customers=stone, words=plum, glue=fir).
-const AREA_HUE: Record<string, string> = {
-  money: "is-copper",
-  customers: "is-stone",
-  words: "is-plum",
-  glue: "is-fir",
-};
-
 // Built once per page load; the date on the report is the day it was made.
 const TODAY_FULL = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-
-function MapItemRow({ item }: { item: MapItem }) {
-  return (
-    <li className="or-map-item">
-      <span className={`or-dot ${AREA_HUE[item.area]}`} aria-hidden="true" />
-      <span className="or-map-label">{item.label}</span>
-      {item.proofLive && (
-        <Link
-          className="or-proof-live"
-          to={item.proofHref}
-          onClick={() => track("wts_proof_click", { chip: item.chip })}
-        >
-          live <span aria-hidden="true">→</span>
-        </Link>
-      )}
-    </li>
-  );
-}
 
 // Copy link with a fallback for browsers that refuse the Clipboard API:
 // select the URL in a hidden field and use the old command.
@@ -81,9 +54,6 @@ export function CopyLink({ permalink }: { permalink: string }) {
 
 interface ReportProps {
   data: OpportunityReportData;
-  // "hero" is the compact example on the home page: masthead, map, and the
-  // first two moves in three columns.
-  variant?: "full" | "hero";
   // The read's own URL; when present the foot offers Copy link and print
   // spells it out.
   permalink?: string;
@@ -111,7 +81,7 @@ function ResourceLink({ href, chip, children }: { href: string; chip: string; ch
 // sections. Every step has the same shape (title, one sentence, at most two
 // links) and nothing else. Three text styles: section heading, step title,
 // body.
-function ReadPlan({ data, permalink, headline, summary, headingRef }: Omit<ReportProps, "variant">) {
+function ReadPlan({ data, permalink, headline, summary, headingRef }: ReportProps) {
   const { moves, also, map, notes } = data;
   // Sections are numbered as they appear; absent ones don't leave a gap.
   let n = 1;
@@ -218,68 +188,12 @@ function ReadPlan({ data, permalink, headline, summary, headingRef }: Omit<Repor
       <footer className="or-page-foot">
         <span>Madrona Product Studio · <a href="https://madronaproduct.com">madronaproduct.com</a></span>
         <span>Built from your answers, {TODAY_FULL}</span>
-        {permalink && <span className="or-print-url or-print-permalink">This report lives at {permalink}</span>}
+        {permalink && <span className="or-print-permalink">This report lives at {permalink}</span>}
       </footer>
     </article>
   );
 }
 
-export function OpportunityReport({ data, variant = "full", permalink, headline, summary, headingRef }: ReportProps) {
-  if (variant !== "hero") return <ReadPlan data={data} permalink={permalink} headline={headline} summary={summary} headingRef={headingRef} />;
-  const { map, moves, overall, title } = data;
-
-  return (
-    <article className="v3-artifact or-card or-card--hero" aria-label="Example read from the AI opportunity assessment">
-      <WindowBar path="madronaproduct.com/ai-opportunities" note="example read" />
-
-      <header className="or-head">
-        <p className="or-kicker">AI opportunity assessment</p>
-        <h2>{title}</h2>
-        <p className="or-overall">
-          <strong>{overall.grade}</strong> {overall.note}
-        </p>
-      </header>
-
-      {(map.runsItself.length > 0 || map.amplified.length > 0) && (
-        <section className="or-map">
-          <h3>Your week, sorted</h3>
-          {map.runsItself.length > 0 && (
-            <div className="or-map-group">
-              <p className="or-group-head">Runs itself</p>
-              <ul className="or-map-list">
-                {map.runsItself.map((item) => <MapItemRow key={item.chip} item={item} />)}
-              </ul>
-            </div>
-          )}
-          {map.amplified.length > 0 && (
-            <div className="or-map-group">
-              <p className="or-group-head">You, amplified</p>
-              <ul className="or-map-list">
-                {map.amplified.map((item) => <MapItemRow key={item.chip} item={item} />)}
-              </ul>
-            </div>
-          )}
-        </section>
-      )}
-
-      <section className="or-moves">
-        <h3>Where to start</h3>
-        {moves.length > 0 ? (
-          <ol className="or-moves-list">
-            {moves.slice(0, 2).map(({ rank, move }) => (
-              <li key={move.chip} className={rank === "Now" ? "is-now" : undefined}>
-                <span className="or-rank">{rank}</span>
-                <div className="or-move-body">
-                  <p className="or-move-head">{move.headline}</p>
-                  {rank === "Now" && <p className="or-move-support">{move.support}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p className="or-moves-pending">Nothing urgent flagged. If the week changes, retake this in a month.</p>
-        )}
-      </section>
-    </article>
-  );
+export function OpportunityReport({ data, permalink, headline, summary, headingRef }: ReportProps) {
+  return <ReadPlan data={data} permalink={permalink} headline={headline} summary={summary} headingRef={headingRef} />;
 }
