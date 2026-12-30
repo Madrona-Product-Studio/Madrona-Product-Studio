@@ -47,6 +47,10 @@ export function OpportunityReportAssembling({ live }: { live: LivePaneState }) {
         <p className="or-kicker">AI opportunity assessment</p>
         <p className="or-title-slot" aria-hidden="true"><span className="or-shimmer or-shimmer--title" /></p>
       </header>
+      <section className="or-moves">
+        <h3>Where to start</h3>
+        <p className="or-moves-pending">{live.movePlaceholder}</p>
+      </section>
       <section className="or-map">
         <h3>Your week, sorted</h3>
         <ul className="or-map-list or-map-list--live">
@@ -59,10 +63,6 @@ export function OpportunityReportAssembling({ live }: { live: LivePaneState }) {
             </li>
           ))}
         </ul>
-      </section>
-      <section className="or-moves">
-        <h3>Where to start</h3>
-        <p className="or-moves-pending">{live.movePlaceholder}</p>
       </section>
       <section className="or-tools">
         <h3>Tools worth a look</h3>
@@ -140,21 +140,8 @@ export function OpportunityReport({ data, variant = "full", permalink, bridge = 
     map.runsItself.length > 0 || map.amplified.length > 0 || map.staysYours.length > 0;
   const shownMoves = hero ? moves.slice(0, 2) : moves;
 
-  return (
-    <article className={`v3-artifact or-card${hero ? " or-card--hero" : ""}`} aria-label={hero ? "Example read from the AI opportunity assessment" : undefined}>
-      <WindowBar path="madronaproduct.com/ai-opportunities" note={hero ? "example read" : "your read"} />
-
-      {/* 1. Masthead */}
-      <header className="or-head">
-        <p className="or-kicker">AI opportunity assessment{hero ? "" : ` · ${TODAY}`}</p>
-        <h2>{title}</h2>
-        <p className="or-overall">
-          <strong>{overall.grade}</strong> {overall.note}
-        </p>
-      </header>
-
-      {/* 2. Your week, sorted: the map */}
-      {hasMap && (
+  // Your week, sorted: the map.
+  const mapSection = hasMap && (
         <section className="or-map">
           <h3>Your week, sorted</h3>
 
@@ -193,9 +180,10 @@ export function OpportunityReport({ data, variant = "full", permalink, bridge = 
             </div>
           )}
         </section>
-      )}
+      );
 
-      {/* 3. Where to start: ranked moves (or the honest empty state) */}
+  // Where to start: ranked moves (or the honest empty state).
+  const movesSection = (
       <section className="or-moves">
         <h3>Where to start</h3>
         {data.movesLead && !hero && <p className="or-moves-lead">{data.movesLead}</p>}
@@ -228,6 +216,25 @@ export function OpportunityReport({ data, variant = "full", permalink, bridge = 
           <p className="or-moves-pending">Nothing urgent flagged. If the week changes, retake this in a month.</p>
         )}
       </section>
+  );
+
+  return (
+    <article className={`v3-artifact or-card${hero ? " or-card--hero" : ""}`} aria-label={hero ? "Example read from the AI opportunity assessment" : undefined}>
+      <WindowBar path="madronaproduct.com/ai-opportunities" note={hero ? "example read" : "your read"} />
+
+      {/* 1. Masthead */}
+      <header className="or-head">
+        <p className="or-kicker">AI opportunity assessment{hero ? "" : ` · ${TODAY}`}</p>
+        <h2>{title}</h2>
+        <p className="or-overall">
+          <strong>{overall.grade}</strong> {overall.note}
+        </p>
+      </header>
+
+      {/* 2 and 3. The full read leads with where to start (2026-12-30: the
+          first move is the payoff, so it comes before the sorted week); the
+          home-page example keeps map then moves for its three columns. */}
+      {hero ? <>{mapSection}{movesSection}</> : <>{movesSection}{mapSection}</>}
 
       {/* 4. Tools worth a look: the interactive demos matched to their picks */}
       {!hero && data.tools.length > 0 && (

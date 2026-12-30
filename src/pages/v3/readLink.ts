@@ -3,21 +3,23 @@
 // same report. Layout (bit-packed, then base64url; version nibble first so
 // the format can change without breaking old links):
 //
-//   4  version (2; v1 links carried a 12-bit chip mask and still decode)
+//   4  version (3; v1 links carried a 12-bit chip mask, v1 and v2 have no
+//      top chip, and both still decode)
 //   14 chip mask, openerChips order (v1: 12)
 //   4x3 anchors, 0 = unanswered, else option index + 1
 //   4x5 evidence masks, option index = bit
 //   3  ai (0 = skipped), 5 blocker mask, 3 readiness (0 = skipped)
+//   4  top chip (v3 only), 0 = none, else openerChips index + 1
 //
 // followed by "." + base64url(utf-8 free text) when the visitor wrote any.
 // Isomorphic on purpose: api/read.ts decodes the same string on the server.
 
 import { openerChips, type ChipId, type OpportunityAnswers } from "./opportunityEngine.js";
 
-const VERSION = 2;
+const VERSION = 3;
 // Chip-mask width per format version: v1 had 12 chips, v2 adds the two
 // ecommerce chips (appended, so v1 indexes still mean the same chips).
-const CHIP_BITS: Record<number, number> = { 1: 12, 2: 14 };
+const CHIP_BITS: Record<number, number> = { 1: 12, 2: 14, 3: 14 };
 const CHIP_ORDER: ChipId[] = openerChips.map(c => c.chip);
 const ANCHORS = ["moneyHours", "customersHours", "wordsHours", "glueHours"] as const;
 const EVIDENCE = ["moneyEvidence", "customersEvidence", "wordsEvidence", "glueEvidence"] as const;
@@ -101,6 +103,7 @@ export function encodeAnswers(a: OpportunityAnswers): string {
   w.write(a.ai === undefined ? 0 : a.ai + 1, 3);
   w.write(mask(a.blocker, 5), 5);
   w.write(a.readiness === undefined ? 0 : a.readiness + 1, 3);
+  w.write(a.top && a.chips.includes(a.top) ? CHIP_ORDER.indexOf(a.top) + 1 : 0, 4);
   let out = toBase64url(w.bytes());
   const text = a.otherText?.trim();
   if (text) out += "." + toBase64url(Array.from(new TextEncoder().encode(text.slice(0, 200))));
@@ -131,6 +134,10 @@ export function decodeAnswers(code: string | null | undefined): OpportunityAnswe
   if (blocker) a.blocker = blocker;
   const readiness = r.read(3);
   if (readiness >= 1 && readiness <= 5) a.readiness = readiness - 1;
+  if (version >= 3) {
+    const top = CHIP_ORDER[r.read(4) - 1];
+    if (top && a.chips.includes(top)) a.top = top;
+  }
   if (tail) {
     const textBytes = fromBase64url(tail);
     if (textBytes) {

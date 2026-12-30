@@ -20,9 +20,18 @@ export type AreaId = "money" | "customers" | "words" | "glue";
 // Evidence questions and the blocker are multi-select (several are true at
 // once for a real owner; Charlie 09-01); anchors, the AI scale, and the
 // readiness closer stay single-select. Multi answers are option-index arrays.
+//
+// Shorter flow (2026-12-30): the visitor flags chips, names the one that
+// costs the most time (`top`), and answers one optional question about AI
+// today. The per-area hours and evidence questions and the blocker and
+// readiness closers are no longer asked; their fields stay so read links
+// made before the change still decode and render exactly as they did.
 export interface OpportunityAnswers {
   chips: ChipId[];
   otherText?: string;
+  // The flagged chip the visitor says costs the most time. Stands in for
+  // the hour anchors: its area leads the read and it becomes the Now move.
+  top?: ChipId;
   moneyHours?: number;
   moneyEvidence?: number[];
   customersHours?: number;
@@ -46,9 +55,11 @@ export interface OppQuestion {
   // Option index that stands alone ("mostly handled", "all of it, evenly"):
   // checking it clears the others, checking any other clears it.
   exclusive?: number;
-  // The three closers can be skipped; area questions are what the read is
-  // built from, so they stay required.
+  // The AI-today closer can be skipped; the read simply says less.
   skippable?: boolean;
+  // Set on the "costs the most" question: its options are the flagged
+  // chips, and the answer is stored as a ChipId (answers.top), not an index.
+  chipOptions?: ChipId[];
 }
 
 export interface MapItem {
@@ -419,9 +430,24 @@ function hourIndex(a: OpportunityAnswers, area: AreaId): number | undefined {
   return a[ANCHOR_KEY[area]] as number | undefined;
 }
 
+// The chip that costs the most time: what the visitor named, or the only
+// chip there is. Ignored if it is no longer flagged.
+export function topChip(a: OpportunityAnswers): ChipId | undefined {
+  if (a.top && a.chips.includes(a.top)) return a.top;
+  return a.chips.length === 1 ? a.chips[0] : undefined;
+}
+
+// Reads made before the shorter flow carry an hour answer per area and score
+// by it. New reads have none: the area holding the top chip scores highest,
+// and the rest order by how many things were flagged in them.
 function hourWeight(a: OpportunityAnswers, area: AreaId): number {
   const val = hourIndex(a, area);
-  return val !== undefined ? HOUR_WEIGHTS[val] : 0;
+  if (val !== undefined) return HOUR_WEIGHTS[val];
+  const count = chipsInArea(a.chips, area).length;
+  if (!count) return 0;
+  const top = topChip(a);
+  if (top && chipDefs.get(top)?.area === area) return 10;
+  return 3 + Math.min(count, 3);
 }
 
 function evidencePicks(a: OpportunityAnswers, area: AreaId): number[] {
@@ -448,11 +474,20 @@ export function presetEvidence(chips: ChipId[]): Partial<OpportunityAnswers> {
 // spec order (money → customers → words → glue), then the three closers.
 export function buildSequence(chips: ChipId[]): OppQuestion[] {
   const seq: OppQuestion[] = [];
-  for (const area of flaggedAreas(chips)) {
-    seq.push(AREA_QUESTIONS[area].anchor);
-    if (chipsInArea(chips, area).length > 1) seq.push(AREA_QUESTIONS[area].evidence);
+  // One chip needs no ranking; two or more get the single "which costs the
+  // most" question, listed in opener order.
+  if (chips.length > 1) {
+    const ordered = openerChips.map(c => c.chip).filter(c => chips.includes(c));
+    seq.push({
+      id: "top",
+      module: "Your week",
+      question: "Which of these costs you the most time?",
+      support: "A gut answer is fine. It decides where your read starts.",
+      options: ordered.map(c => chipDefs.get(c)!.label),
+      chipOptions: ordered,
+    });
   }
-  seq.push(...CROSS_CUTTING);
+  seq.push(CROSS_CUTTING[0]);
   return seq;
 }
 
@@ -467,17 +502,17 @@ export function pruneAnswers(a: OpportunityAnswers): OpportunityAnswers {
       delete next[EVIDENCE_KEY[area]];
     }
   }
+  if (next.top && !next.chips.includes(next.top)) delete next.top;
   return next;
 }
 
 // Every question the sequence asks that isn't skippable has an answer.
+// A read is complete when it can be ranked: the top chip is known (named, or
+// the only one), or it is an older read that answered every area's hours.
 export function isComplete(a: OpportunityAnswers): boolean {
   if (!a.chips.length) return false;
-  return buildSequence(a.chips).every(q => {
-    if (q.skippable) return true;
-    const v = a[q.id];
-    return q.multi ? Array.isArray(v) && v.length > 0 : v !== undefined;
-  });
+  if (topChip(a)) return true;
+  return flaggedAreas(a.chips).every(area => hourIndex(a, area) !== undefined);
 }
 
 // ---- computeOpportunityReport ----
@@ -591,6 +626,7 @@ export function computeOpportunityReport(a: OpportunityAnswers): OpportunityRepo
     };
   };
 
+  const top = topChip(a);
   const ranks: MoveRank[] = ["Now", "Next", "Later", "Also"];
   const moves: OpportunityReportData["moves"] = [];
   const usedChips = new Set<ChipId>();
@@ -601,6 +637,7 @@ export function computeOpportunityReport(a: OpportunityAnswers): OpportunityRepo
     const candidates = chipsInArea(effective, area).filter(c => !usedChips.has(c));
     if (!candidates.length) continue;
     const chipScore = (c: ChipId) =>
+      (c === top ? 4 : 0) +
       (chips.includes(c) ? 1 : 0) +
       (named.includes(c) ? 2 : 0) +
       (chipDefs.get(c)!.proofLive ? 0.5 : 0) +
@@ -630,7 +667,11 @@ export function computeOpportunityReport(a: OpportunityAnswers): OpportunityRepo
     let line: string | undefined;
     if (exclusiveIdx !== undefined && picks.includes(exclusiveIdx)) line = verdicts[exclusiveIdx];
     else if (piles >= 3 && manyIdx !== undefined) line = verdicts[manyIdx];
-    else if (picks.length) line = verdicts[picks[0]];
+    else if (picks.length) {
+      // The row that speaks for the top chip leads its area's line.
+      const topRow = top ? picks.find(i => EVIDENCE_CHIP[area][i] === top) : undefined;
+      line = verdicts[topRow ?? picks[0]];
+    }
     heard.push(line ?? `Most of the drag in ${AREA_LABELS[area].toLowerCase()} has a repeatable shape. That's what software handles best.`);
   }
 
@@ -698,6 +739,7 @@ export function computeOpportunityReport(a: OpportunityAnswers): OpportunityRepo
 export function summarizeAnswers(a: OpportunityAnswers): string {
   const parts: string[] = [];
   if (a.chips.length) parts.push(`Flagged: ${a.chips.map(c => chipShort[c]).join(", ")}.`);
+  if (a.top && a.chips.includes(a.top) && a.chips.length > 1) parts.push(`Costs the most time: ${chipShort[a.top]}.`);
   for (const area of flaggedAreas(a.chips)) {
     const h = hourIndex(a, area);
     const picks = evidencePicks(a, area).map(i => AREA_QUESTIONS[area].evidence.options[i]);
@@ -734,8 +776,10 @@ export interface LivePaneState {
 export function buildLiveState(a: OpportunityAnswers): LivePaneState {
   const flagged = new Set(flaggedAreas(a.chips));
 
-  // An area is "captured" once its anchor answer exists.
-  const capturedAreas = new Set(AREA_ORDER.filter(area => hourIndex(a, area) !== undefined));
+  // An area is "captured" once the read can rank it: the top chip is known
+  // (or, for an older read, its hour anchor exists).
+  const ranked = a.top !== undefined && a.chips.includes(a.top);
+  const capturedAreas = new Set(AREA_ORDER.filter(area => hourIndex(a, area) !== undefined || (ranked && flagged.has(area))));
 
   const areas: LiveAreaRow[] = AREA_ORDER.map(area => ({
     area,
@@ -743,7 +787,7 @@ export function buildLiveState(a: OpportunityAnswers): LivePaneState {
     state: capturedAreas.has(area) ? "captured" : flagged.has(area) ? "listening" : "dormant",
   }));
 
-  // Moves hint: "Taking shape." once any anchor is in, else "Resolves at the end."
+  // Moves hint: "Taking shape." once any area is captured, else "Resolves at the end."
   const movePlaceholder = capturedAreas.size > 0
     ? "Taking shape. Revealed at the end."
     : "Resolves at the end.";
@@ -755,6 +799,7 @@ export function buildLiveState(a: OpportunityAnswers): LivePaneState {
 // How many flagged areas have their anchor answered (= their read is in).
 export function buildProgress(a: OpportunityAnswers): { read: number; flaggedTotal: number } {
   const flagged = flaggedAreas(a.chips);
-  const read = flagged.filter(area => hourIndex(a, area) !== undefined).length;
+  const ranked = a.top !== undefined && a.chips.includes(a.top);
+  const read = flagged.filter(area => ranked || hourIndex(a, area) !== undefined).length;
   return { read, flaggedTotal: flagged.length };
 }
