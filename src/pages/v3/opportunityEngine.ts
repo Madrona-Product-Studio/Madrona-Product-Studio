@@ -75,7 +75,33 @@ export interface OppMove {
   headline: string;
   support: string;
   proofHref: string;
-  proofLabel: string; // set by proofLabelFor(): demo, prompts, service page, or the inventory
+  proofLabel: string; // set by proofLabelFor(): says plainly what the link opens
+  // For the report (2026-12-30): what kind of help this is, and where to
+  // go next: packaged tools worth a look, a demo, and deeper reading.
+  kind: MoveKind;
+  resources: OppResource[];
+}
+
+// A link under a step. The label says what it opens.
+export interface OppResource {
+  linkLabel: string;
+  href: string;
+}
+
+// "runs" = AI does the job and you approve or handle the exceptions;
+// "drafts" = AI writes the first pass and you finish it.
+export type MoveKind = "runs" | "drafts";
+
+// A flagged item that did not earn a numbered step (its area already has
+// one). Listed after the plan so nothing the visitor ticked goes missing.
+export interface OppAlso {
+  chip: ChipId;
+  label: string;
+  kind: MoveKind;
+  proofHref: string;
+  proofLabel: string;
+  // The step (1-based) that covers the same part of the business.
+  afterStep?: number;
 }
 
 export interface OppTool {
@@ -102,6 +128,11 @@ export interface OpportunityReportData {
   // what already runs, or start with one. Absent when the closer was skipped.
   movesLead?: string;
   heard: string[]; // one line per flagged area + optional other echo + readiness close
+  // The plan's supporting cast: flagged items without a step, and the heard
+  // lines that are not about an area (the visitor's own words, and the
+  // blocker and readiness echoes on older reads).
+  also: OppAlso[];
+  notes: string[];
   // The area the title comes from ("none" for the steady ship) and the Now
   // move's chip, for analytics and the booking notes.
   dominantArea: AreaId | "none";
@@ -369,12 +400,56 @@ const MOVE_TABLE: Record<ChipId, { headline: string; support: string }> = {
   reorders:   { headline: "Turn first orders into regulars.",               support: "A reorder reminder, a reward for coming back, and a win-back when someone goes quiet." },
 };
 
-// The proof link's label follows what it opens.
+// Where each flagged item points next: at most two links per step, so every
+// step has the same shape. Tool names come from our inventory article
+// (/thinking/ai-tools-for-small-business) and link to its section on that
+// job, so the report never claims more than the article backs up; items the
+// inventory does not cover get no tools link. Shared reading sits once, at
+// the end of the report (REPORT_READING).
+const INVENTORY = "/thinking/ai-tools-for-small-business";
+const shelf = (names: string, job: string): OppResource => ({ linkLabel: `Tools that do this: ${names}`, href: `${INVENTORY}#job-${job}` });
+const AI_OPS: OppResource = { linkLabel: "No packaged tool does this yet. See how we set it up", href: "/services/ai-operations" };
+const STORE: OppResource = { linkLabel: "See how we set up online stores and loyalty", href: "/services/ecommerce-loyalty" };
+const CHIP_RESOURCES: Record<ChipId, OppResource[]> = {
+  invoices:   [shelf("QuickBooks Payments AI, Claude for Small Business", "invoices")],
+  books:      [shelf("QuickBooks Accounting AI, Claude for Small Business", "close")],
+  cash:       [shelf("Claude for Small Business, QuickBooks alerts", "cash")],
+  questions:  [shelf("Gemini in Gmail, Shopify Inbox, Copilot in Outlook", "email")],
+  followup:   [shelf("Square Marketing, HubSpot, Shopify Email", "follow-up")],
+  reviews:    [shelf("Square review collection, Gemini with Google Business Profile", "reviews")],
+  quotes:     [{ linkLabel: "Start with the copy-and-paste prompts", href: "/thinking/ai-prompt-starter-pack" }],
+  content:    [shelf("Canva Cora, Shopify Sidekick", "assets")],
+  contracts:  [shelf("Claude for Small Business, DocuSign Iris", "contracts")],
+  scheduling: [AI_OPS],
+  retyping:   [AI_OPS],
+  industry:   [],
+  orders:     [STORE],
+  reorders:   [shelf("Square Marketing, HubSpot, Shopify Email", "follow-up"), STORE],
+};
+function resourcesFor(chip: ChipId): OppResource[] {
+  const demoHref = chipDefs.get(chip)!.proofHref;
+  const demoName = agentNameByHref.get(demoHref);
+  const demo: OppResource[] = demoName ? [{ linkLabel: `Watch the demo: ${demoName}`, href: demoHref }] : [];
+  const [first, ...rest] = CHIP_RESOURCES[chip];
+  return [...(first ? [first] : []), ...demo, ...rest].slice(0, 2);
+}
+
+// Reading that helps whatever was ticked; listed once at the end.
+export const REPORT_READING: OppResource[] = [
+  { linkLabel: "Getting started with AI, in plain language", href: "/thinking/getting-started-with-ai" },
+  { linkLabel: "A starter pack of copy-and-paste prompts", href: "/thinking/ai-prompt-starter-pack" },
+  { linkLabel: "The 12 jobs AI tools already do for small businesses", href: INVENTORY },
+];
+
+// The proof link's label says what it opens, in plain words (2026-12-30:
+// "See the pattern working" and "Read the inventory" needed decoding).
+const agentNameByHref = new Map(agents.map(agent => [agent.href, agent.name]));
 function proofLabelFor(href: string): string {
-  if (href.startsWith("/tools/")) return "See the pattern working →";
-  if (href === "/thinking/ai-prompt-starter-pack") return "Get the prompts →";
-  if (href.startsWith("/services/")) return "See how we set this up →";
-  return "Read the inventory →";
+  const agentName = agentNameByHref.get(href);
+  if (agentName) return `Watch the demo: ${agentName}`;
+  if (href === "/thinking/ai-prompt-starter-pack") return "Get the copy-and-paste prompts";
+  if (href.startsWith("/services/")) return "See how we set this up";
+  return "Read the guide: AI tools for small business";
 }
 
 // ---- Named reads (dominant area by score) ----
@@ -623,6 +698,8 @@ export function computeOpportunityReport(a: OpportunityAnswers): OpportunityRepo
       support,
       proofHref: ci.proofHref,
       proofLabel: proofLabelFor(ci.proofHref),
+      kind: RUNS_ITSELF_CHIPS.has(chip) ? "runs" : "drafts",
+      resources: resourcesFor(chip),
     };
   };
 
@@ -657,8 +734,10 @@ export function computeOpportunityReport(a: OpportunityAnswers): OpportunityRepo
   // where one exists (words and glue); otherwise the first-checked line
   // leads. Quiet-by-hours areas say so plainly.
   const heard: string[] = [];
+  const heardByArea = new Map<AreaId, string>();
+  const notes: string[] = [];
   for (const area of flagged) {
-    if (hourIndex(a, area) === 0) { heard.push(HEARD_QUIET[area]); continue; }
+    if (hourIndex(a, area) === 0) { heard.push(HEARD_QUIET[area]); notes.push(HEARD_QUIET[area]); continue; }
     const picks = evidencePicks(a, area);
     const verdicts: string[] = area === "money" ? MONEY_VERDICTS : area === "customers" ? CUSTOMER_VERDICTS : area === "words" ? WORDS_VERDICTS : GLUE_VERDICTS;
     const exclusiveIdx = AREA_QUESTIONS[area].evidence.exclusive;
@@ -672,23 +751,41 @@ export function computeOpportunityReport(a: OpportunityAnswers): OpportunityRepo
       const topRow = top ? picks.find(i => EVIDENCE_CHIP[area][i] === top) : undefined;
       line = verdicts[topRow ?? picks[0]];
     }
-    heard.push(line ?? `Most of the drag in ${AREA_LABELS[area].toLowerCase()} has a repeatable shape. That's what software handles best.`);
+    const said = line ?? `Most of the drag in ${AREA_LABELS[area].toLowerCase()} has a repeatable shape. That's what software handles best.`;
+    heard.push(said);
+    heardByArea.set(area, said);
   }
+  // An area that was flagged but earned no step (an older read marked it
+  // "mostly handled") keeps its explanation in the notes.
+  const stepAreas = new Set(moves.map(({ move }) => chipDefs.get(move.chip)!.area));
+  for (const [area, line] of heardByArea) if (!stepAreas.has(area)) notes.push(line);
+  // Flagged items whose area already has a step, in opener order.
+  const also: OppAlso[] = openerChips
+    .filter(ci => effective.includes(ci.chip) && !usedChips.has(ci.chip))
+    .map(ci => {
+      const step = moves.findIndex(({ move }) => chipDefs.get(move.chip)!.area === ci.area);
+      return { chip: ci.chip, label: ci.label, kind: RUNS_ITSELF_CHIPS.has(ci.chip) ? "runs" : "drafts", proofHref: ci.proofHref, proofLabel: proofLabelFor(ci.proofHref), afterStep: step >= 0 ? step + 1 : undefined };
+    });
 
   // The blocker that deserves an echo: tools that didn't stick.
   if (a.blocker?.includes(1)) {
-    heard.push("You've tried tools that didn't stick. Worth naming: the ones that stick start from one job you already repeat, not from the tool.");
+    const line = "You've tried tools that didn't stick. Worth naming: the ones that stick start from one job you already repeat, not from the tool.";
+    heard.push(line);
+    notes.push(line);
   }
 
   // otherText echo. Nothing in the engine reads it; the call does.
   if (a.otherText?.trim()) {
     const text = a.otherText.trim();
-    heard.push(`In your words: "${/[.!?]$/.test(text) ? text : `${text}.`}" We'll bring that up on the call.`);
+    const line = `You wrote: "${/[.!?]$/.test(text) ? text : `${text}.`}" It isn't in the steps above. Mention it if you send us this report.`;
+    heard.push(line);
+    notes.push(line);
   }
 
   // Readiness closer (skipped = no line).
   if (a.readiness !== undefined) {
     heard.push(READINESS_LINES[a.readiness]);
+    notes.push(READINESS_LINES[a.readiness]);
   }
 
   // ---- Tools worth a look (report resource layer) ----
@@ -725,6 +822,8 @@ export function computeOpportunityReport(a: OpportunityAnswers): OpportunityRepo
     moves,
     movesLead: a.ai !== undefined && moves.length ? MOVES_LEAD[a.ai] : undefined,
     heard,
+    also,
+    notes,
     dominantArea,
     nowChip: moves[0]?.move.chip,
     tools,
@@ -753,53 +852,4 @@ export function summarizeAnswers(a: OpportunityAnswers): string {
   if (a.readiness !== undefined) parts.push(`Ready to: ${CROSS_CUTTING[2].options[a.readiness].toLowerCase()}.`);
   if (a.otherText?.trim()) parts.push(`In their words: "${a.otherText.trim()}"`);
   return parts.join(" ");
-}
-
-// ---- Live pane building state ----
-// Right-pane preview while answering: four area rows that wake as chips are
-// checked and redact once the anchor lands. Moves hint without revealing.
-
-export interface LiveAreaRow {
-  area: AreaId;
-  label: string;
-  // dormant = not flagged, listening = chip checked (flagged, anchor pending),
-  // captured = anchor answered (verdict held for reveal).
-  state: "dormant" | "listening" | "captured";
-}
-
-export interface LivePaneState {
-  areas: LiveAreaRow[];
-  // Hint copy for the moves slot.
-  movePlaceholder: string;
-}
-
-export function buildLiveState(a: OpportunityAnswers): LivePaneState {
-  const flagged = new Set(flaggedAreas(a.chips));
-
-  // An area is "captured" once the read can rank it: the top chip is known
-  // (or, for an older read, its hour anchor exists).
-  const ranked = a.top !== undefined && a.chips.includes(a.top);
-  const capturedAreas = new Set(AREA_ORDER.filter(area => hourIndex(a, area) !== undefined || (ranked && flagged.has(area))));
-
-  const areas: LiveAreaRow[] = AREA_ORDER.map(area => ({
-    area,
-    label: AREA_LABELS[area],
-    state: capturedAreas.has(area) ? "captured" : flagged.has(area) ? "listening" : "dormant",
-  }));
-
-  // Moves hint: "Taking shape." once any area is captured, else "Resolves at the end."
-  const movePlaceholder = capturedAreas.size > 0
-    ? "Taking shape. Revealed at the end."
-    : "Resolves at the end.";
-
-  return { areas, movePlaceholder };
-}
-
-// ---- Progress ----
-// How many flagged areas have their anchor answered (= their read is in).
-export function buildProgress(a: OpportunityAnswers): { read: number; flaggedTotal: number } {
-  const flagged = flaggedAreas(a.chips);
-  const ranked = a.top !== undefined && a.chips.includes(a.top);
-  const read = flagged.filter(area => ranked || hourIndex(a, area) !== undefined).length;
-  return { read, flaggedTotal: flagged.length };
 }

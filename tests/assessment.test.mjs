@@ -60,3 +60,37 @@ test("assessment: a new read link round-trips, top chip and free text included",
   // A top chip that is not flagged is dropped rather than trusted.
   assert.equal(decodeAnswers(encodeAnswers({ chips: ["invoices"], top: "books" })).top, undefined);
 });
+
+test("the report: each step has a plain link label and a kind, and leftover ticks are listed", () => {
+  const report = computeOpportunityReport({ chips: ["invoices", "books", "questions", "followup"], top: "questions" });
+  assert.deepEqual(report.moves.map(m => m.move.chip), ["questions", "invoices"]);
+  for (const { move } of report.moves) {
+    assert.ok(!move.proofLabel.includes("→") && !/pattern|inventory/i.test(move.proofLabel), move.proofLabel);
+    assert.ok(["runs", "drafts"].includes(move.kind));
+  }
+  assert.equal(report.moves[0].move.proofLabel, "Watch the demo: Customer email");
+  assert.deepEqual(report.also.map(a => a.chip), ["books", "followup"]);
+  assert.deepEqual(report.notes, []);
+});
+
+test("the visitor's own words land in the plan's notes", () => {
+  const report = computeOpportunityReport({ chips: ["invoices"], otherText: "payroll takes all Friday" });
+  assert.equal(report.notes.length, 1);
+  assert.match(report.notes[0], /payroll takes all Friday/);
+});
+
+test("an older read that marked an area mostly handled keeps that explanation", () => {
+  const report = computeOpportunityReport({ chips: ["invoices", "questions"], moneyHours: 2, customersHours: 0 });
+  assert.deepEqual(report.moves.map(m => m.move.chip), ["invoices"]);
+  assert.equal(report.notes.length, 1);
+});
+
+test("each step carries at most two links: tools from the inventory first, then a demo", () => {
+  const report = computeOpportunityReport({ chips: ["invoices", "books", "scheduling", "quotes"], top: "invoices" });
+  const byChip = Object.fromEntries(report.moves.map(m => [m.move.chip, m.move.resources]));
+  assert.deepEqual(byChip.invoices.map(r => r.href), ["/thinking/ai-tools-for-small-business#job-invoices", "/tools/invoice-chasing"]);
+  assert.match(byChip.invoices[0].linkLabel, /^Tools that do this: /);
+  assert.ok(!byChip.scheduling.some(r => /^Tools that do this/.test(r.linkLabel)), "no tools claimed where the inventory has none");
+  for (const list of Object.values(byChip)) assert.ok(list.length >= 1 && list.length <= 2);
+  assert.deepEqual(report.also.map(a => [a.chip, a.afterStep]), [["books", 1]]);
+});

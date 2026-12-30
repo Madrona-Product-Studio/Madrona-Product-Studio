@@ -20,16 +20,7 @@
 /* Result rail blocks (Charlie 09-01): the rail is the concierge — ways to
    get in touch and reading picked from the answers. Quiet lists on
    hairlines; the report card keeps the loud content. */
-.wts-rail-block{max-width:560px;margin-top:34px;padding-top:22px;border-top:1px solid var(--a-border)}
 .wts-rail-label{margin:0 0 14px;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--a-text-3)}
-.wts-rail-list{margin:0;padding:0;list-style:none}
-.wts-rail-list li{padding:9px 0}
-.wts-rail-list li+li{border-top:1px solid rgba(247,237,228,.06)}
-.wts-rail-list a{display:block;color:var(--a-text);font-size:14.5px;font-weight:600;text-decoration:none;transition:color .15s ease}
-.wts-rail-list a:hover{color:var(--a-orange-bright)}
-.wts-rail-list a span[aria-hidden]{color:var(--a-text-3);transition:color .15s ease}
-.wts-rail-list a:hover span[aria-hidden]{color:var(--a-orange-bright)}
-.wts-rail-list li>span{display:block;margin-top:3px;color:var(--a-text-3);font-size:12.5px;line-height:1.5}
 
 /* "Email me this read": one field, one button, one honest line. */
 .wts-mail{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:end;max-width:460px}
@@ -48,74 +39,26 @@
 .wts-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 /* ---- The report, assembling (right pane) ---- */
-.wts-sa .wts-pane-canvas{align-items:flex-start;padding-block:14px}
-.wts-sa .wts-card--pane{width:100%;margin:0}
-.wts-sa .wts-card--pane .or-card{box-shadow:0 20px 55px rgba(0,0,0,.4)}
 
 /* ---- V2 conversational frame (2026-08-31): the ported Helm brain-builder
    left column. Answered beats stay as chat history; the active beat is a
    cream light-island lifted out of the dark stream. ---- */
 .wts-sa .wts-work{justify-content:flex-start;padding-top:30px}
-.wts-stream{display:flex;flex-direction:column;gap:15px;width:100%;max-width:640px;margin:0 auto}
-
-/* Desktop: pin the shell to the viewport so the chat history scrolls INSIDE
-   the left column (.sa-work already scrolls) instead of growing the page and
-   pushing the active question below the fold. The report pane stays put. The
-   active island is anchored near the top on each step (see WhereToStart.tsx +
-   scroll-margin-top below). Below 880px the layout is single-column and the
-   page scrolls normally, so the cap is desktop-only. Result view is exempt. */
-@media (min-width:881px){
-  .wts-sa:not(.sa--result){height:100dvh}
-  .wts-sa:not(.sa--result) .sa-shell{height:100dvh;min-height:0}
-  /* The pane footer carries progress on desktop; the island line is for phones. */
-  .wts-progress,.sa-phase-now,.wts-copy-mobile{display:none}
-}
-
-/* Mobile: the assembling pane sits below the fold where nobody can watch it
-   while answering (critic pass 09-01). Hide it until the result; the card
-   arrives as the reveal. Progress lives in the island instead, and at the
-   result the card leads and the rail (verdict, CTA, keep-it) follows. */
-@media (max-width:880px){
-  .wts-sa:not(.sa--result) .sa-brain{display:none}
-  .wts-copy-desktop{display:none}
-  .wts-sa.sa--result .sa-brain{order:1;border-top:0;border-bottom:1px solid var(--a-border)}
-  .wts-sa.sa--result .sa-work{order:2}
-  .wts-sa.sa--result .wts-card{margin:6px 0 10px}
-}
 
 /* agent turns (chat register) */
-.wts-agent{display:flex;gap:10px;align-items:flex-start;max-width:86%}
-.wts-mark{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#1a1714;border:1px solid rgba(247,237,228,.14)}
-.wts-mark svg{width:15px;height:15px;fill:none;stroke:var(--a-orange);stroke-width:1.4;stroke-linecap:round}
-.wts-agent-bubble{padding:11px 15px;border-radius:4px 15px 15px 15px;background:var(--a-surface);color:#e9e0d4;border:1px solid rgba(247,237,228,.07);font-size:14px;line-height:1.45}
 
 /* your replies */
-.wts-you{display:flex;justify-content:flex-end}
-.wts-you-bubble{max-width:80%;padding:11px 15px;border-radius:15px 15px 4px 15px;background:var(--a-text);color:#26282B;font-size:14px;line-height:1.4;font-weight:500}
-.wts-you-bubble--skipped{background:transparent;border:1px solid var(--a-border-strong);color:var(--a-text-3);font-weight:500}
-.wts-you-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:88%}
-.wts-you-chip{padding:7px 13px;border-radius:999px;background:var(--a-text);color:#26282B;font-size:12.5px;font-weight:600}
 
 /* the flag seam (system register, mint) */
-.wts-seam{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:rgba(57,132,109,.10);border:1px solid rgba(57,132,109,.28)}
-.wts-seam-check{flex:none;width:18px;height:18px;border-radius:999px;display:grid;place-items:center;margin-top:1px;background:var(--a-green)}
-.wts-seam-check svg{width:10px;height:10px;fill:none;stroke:var(--a-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.wts-seam p{margin:0;font-size:12.5px;line-height:1.5;color:#cdd8d1}
-.wts-seam b{color:#7fc4ac}
 
 /* the light-island active beat: recolor the dark .sa-question surface cream */
 .wts-sa .wts-island{background:#fdfcfa;border-radius:16px;border:1px solid rgba(26,23,20,.10);box-shadow:0 22px 55px rgba(0,0,0,.34);padding:22px clamp(18px,2vw,26px) 22px;margin-top:4px;scroll-margin-top:80px}
-.wts-island-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
-.wts-island-head>div{min-width:0}
-.wts-mark--island{background:#1a1714;border-color:transparent;margin-top:2px}
 .wts-sa .wts-island .sa-count{margin-bottom:8px;color:#766d62}
 .wts-sa .wts-island .sa-count em{color:#BC431D}
 .wts-sa .wts-island .sa-count .wts-optional{letter-spacing:.06em;text-transform:none;color:#766d62}
 .wts-sa .wts-island h1{margin-bottom:0;color:#1a1714;font-size:clamp(21px,1.8vw,27px);line-height:1.12}
 .wts-sa .wts-island .sa-support{margin:8px 0 0;color:#6f6657}
 /* Phone progress line: one quiet sentence where the pane footer would be. */
-.wts-progress{margin:10px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#766d62}
-.wts-progress:empty{display:none}
 /* Form pass (Charlie 09-01): options read as a checklist, not a stack of
    cards. Tighter rows, hairline separation, a real control glyph leading
    each row (square check for multi, round radio for single), and a smaller
@@ -174,11 +117,7 @@
 .wts-sa .wts-island .wts-freetext input{padding:11px 14px;border-color:rgba(26,23,20,.18);background:#fff;color:#1a1714;font-size:14px}
 .wts-sa .wts-island .wts-freetext input::placeholder{color:#766d62}
 /* Keyboard hint: desktop with a real pointer only. */
-.wts-keys{display:none;margin:12px 0 0;font-size:11px;letter-spacing:.04em;color:#766d62}
-@media (hover:hover) and (pointer:fine) and (min-width:881px){.wts-keys{display:block}}
 @media(max-width:560px){
-  .wts-island-head{gap:10px}
-  .wts-agent,.wts-you-chips{max-width:100%}
   .wts-mail{grid-template-columns:1fr}
   .wts-mail-send{width:100%}
 }
@@ -199,33 +138,36 @@
    opportunity-report.css, so there is one place to look. */
 
 /* The fixed-price next step under the booking CTA (2026-10-01). */
-.wts-sprint .wts-sprint-move{margin:0 0 6px;color:var(--a-text);font-size:16px;font-weight:650;line-height:1.35}
-.wts-sprint .wts-sprint-line{margin:0 0 12px;color:var(--a-text-2);font-size:14px;line-height:1.5}
-.wts-sprint a{color:var(--a-text);font-size:14.5px;font-weight:600;text-decoration:none;transition:color .15s ease}
-.wts-sprint a:hover{color:var(--a-orange-bright)}
 
-/* ---- Shorter flow (2026-12-30) ---- */
-/* Opener groups: a quiet header row between the four sets of chips. */
+/* ---- One column, no chat (2026-12-30) ----
+   The flow is three screens of ticks, so the chat bubbles, the history and
+   the live side pane are gone: one card on the dark page, the page scrolls
+   normally, and Continue sits at the end of the list. */
+.wts-sa .sa-body{display:block}
+.wts-sa .sa-work{overflow:visible;justify-content:flex-start;padding-top:clamp(22px,4vw,48px);padding-bottom:clamp(28px,5vw,64px)}
+.wts-sa .wts-island{width:100%;max-width:640px;margin:0 auto;padding:clamp(20px,3vw,32px)}
+.wts-sa .wts-island .sa-answers{margin-top:20px}
+.wts-sa .wts-island .sa-support{max-width:52ch}
 .wts-group:first-child{border-top:0}
-/* The opener's Continue stays in view while the list scrolls under it. */
-.wts-sa .wts-island .wts-nav-sticky{position:sticky;bottom:0;z-index:2;margin:18px calc(-1 * clamp(18px,2vw,26px)) -22px;padding:12px clamp(18px,2vw,26px) 14px;background:#fdfcfa;border-top:1px solid rgba(26,23,20,.10);border-radius:0 0 16px 16px;box-shadow:0 -10px 18px -14px rgba(26,23,20,.28)}
-/* Phones scroll the page, so the shell and column must not be scroll
-   containers or the bar has nothing to stick to (clip hides overflow without
-   becoming one). Where clip is unsupported the bar simply sits at the end. */
-@media (max-width:880px){
-  .wts-sa:not(.sa--result) .sa-shell{overflow:clip}
-  .wts-sa:not(.sa--result) .sa-work{overflow:visible}
-}
-/* Phones: the read building, in one line above the stream. */
-.wts-strip{display:none}
-@media (max-width:880px){
-  .wts-strip{display:flex;align-items:center;gap:10px;margin:-10px 0 0;color:var(--a-text-3);font-size:12px;font-weight:600;letter-spacing:.02em}
-  .wts-strip-dots{display:inline-flex;gap:5px}
-  .wts-strip-dots i{width:8px;height:8px;border-radius:999px;background:rgba(247,237,228,.16);transition:background .25s ease,transform .25s ease}
-  .wts-strip-dots i.is-listening,.wts-strip-dots i.is-captured{transform:scale(1.15)}
-  .wts-strip-dots i.is-money.is-listening,.wts-strip-dots i.is-money.is-captured{background:var(--hue-copper,#c98a5a)}
-  .wts-strip-dots i.is-customers.is-listening,.wts-strip-dots i.is-customers.is-captured{background:var(--hue-stone,#c9bcae)}
-  .wts-strip-dots i.is-words.is-listening,.wts-strip-dots i.is-words.is-captured{background:var(--hue-plum,#9a6c82)}
-  .wts-strip-dots i.is-glue.is-listening,.wts-strip-dots i.is-glue.is-captured{background:var(--hue-fir,#6f9273)}
-}
-@media (prefers-reduced-motion:reduce){.wts-strip-dots i{transition:none}}
+@media (min-width:881px){.sa-phase-now{display:none}}
+
+/* The read: headline, the plan, then two things to do with it. */
+.wts-sa .wts-result{width:100%;max-width:816px;margin:0 auto}
+/* The document toolbar above the sheet. */
+.wts-docbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
+.wts-docbar p{margin:0;color:var(--a-text-2);font-size:14px;line-height:1.5}
+.wts-docbar p b{color:var(--a-text);font-weight:600}
+.wts-docbar-actions{display:flex;flex-wrap:wrap;gap:8px}
+.wts-docbar button{padding:9px 14px;border:1px solid var(--a-border-strong);border-radius:6px;background:transparent;color:var(--a-text);font:600 13px/1.3 Inter,sans-serif;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.wts-docbar button:hover{background:rgba(253,252,250,.07)}
+.wts-docbar button.wts-docbar-primary{background:var(--a-text);border-color:var(--a-text);color:#2F3135}
+.wts-docbar button.wts-docbar-primary:hover{background:#fff}
+.wts-sa .wts-result .or-card{box-shadow:0 1px 0 rgba(255,255,255,.04),0 30px 70px rgba(0,0,0,.5)}
+.wts-sa .wts-result .wts-card{margin:0}
+.wts-next{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,4vw,48px);margin-top:36px;padding-top:28px;border-top:1px solid var(--a-border)}
+.wts-next-col{min-width:0}
+.wts-next-line{margin:0 0 18px;color:var(--a-text-2);font-size:14.5px;line-height:1.55}
+.wts-next-quiet{display:block;margin-top:14px;color:var(--a-text-2);font-size:13.5px;font-weight:600;text-decoration:none;transition:color .15s ease}
+.wts-next-quiet:hover{color:var(--a-orange-bright)}
+.wts-sa .wts-result .wts-retake{margin-top:30px}
+@media (max-width:700px){.wts-next{grid-template-columns:1fr}}
