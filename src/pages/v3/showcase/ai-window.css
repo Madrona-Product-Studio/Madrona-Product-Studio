@@ -26,6 +26,21 @@
 @keyframes aw-glow{from{background:transparent}to{background:color-mix(in srgb,var(--ff-moss) 7%,transparent)}}
 
 
+/* Pick: twelve ideas as words; nine cross out in turn, three are left */
+.aw-ideas{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.aw-ideas li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--ff-line);border-radius:999px;background:#fff;font-size:13.5px;line-height:1.2;color:var(--ff-ink)}
+.aw-ideas li b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ff-moss);color:#fff;font-size:11px;font-weight:700;opacity:0}
+.v3 .aw-ideas-end,.aw-ideas-end{margin:14px 0 0;font-size:13px;color:var(--dw-muted);opacity:0}
+.aw-stage.is-beat-0 .aw-ideas .is-cut{animation:aw-cut .5s ease-out both;animation-delay:calc(.9s + var(--i) * 380ms)}
+.aw-stage.is-beat-0 .aw-ideas .is-keep{animation:aw-keep .5s ease-out 4.5s both}
+.aw-stage.is-beat-0 .aw-ideas .is-keep b{animation:aw-in .4s ease-out 4.5s both}
+.aw-stage.is-beat-0 .aw-ideas-end{animation:aw-in .5s ease-out 4.8s both}
+@keyframes aw-cut{to{color:color-mix(in srgb,var(--ff-ink) 38%,transparent);background:transparent;text-decoration:line-through;border-color:color-mix(in srgb,var(--ff-line) 60%,transparent)}}
+@keyframes aw-keep{to{border-color:var(--ff-moss);box-shadow:0 0 0 3px color-mix(in srgb,var(--ff-moss) 16%,transparent);font-weight:650}}
+.ff.is-still .aw-ideas .is-cut{color:color-mix(in srgb,var(--ff-ink) 38%,transparent);background:transparent;text-decoration:line-through}
+.ff.is-still .aw-ideas .is-keep{border-color:var(--ff-moss);font-weight:650}
+.ff.is-still .aw-ideas b,.ff.is-still .aw-ideas-end{opacity:1}
+
 /* Build */
 .aw-setup-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .aw-setup-list li{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px;border:1px solid var(--ff-line);border-radius:10px;background:#fff}
@@ -33,7 +48,7 @@
 .aw-setup-list li:last-child b{color:var(--ff-clay)}
 .aw-setup-list span{font-size:14px;color:var(--ff-ink)}
 .aw-setup-list em{font-style:normal;font-size:12px;font-weight:600;color:var(--ff-moss)}
-.aw-on{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;font-weight:650;color:var(--ff-moss)}
+.v3 .aw-on,.aw-on{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;font-weight:650;color:var(--ff-moss)}
 .aw-on i{width:10px;height:10px;border-radius:50%;background:var(--ff-moss);box-shadow:0 0 0 4px color-mix(in srgb,var(--ff-moss) 18%,transparent)}
 .aw-stage.is-beat-1 .aw-setup-list li,.aw-stage.is-beat-1 .aw-on{animation:aw-in .45s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(.25s + var(--i) * 520ms)}
 .aw-stage.is-beat-1 .aw-setup-list em{animation:aw-in .3s ease-out both;animation-delay:calc(.6s + var(--i) * 520ms)}

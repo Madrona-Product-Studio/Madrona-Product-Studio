@@ -3,9 +3,10 @@
 // Fern & Field is a made-up six-person landscaping crew in Bellingham
 // (labelled "Example build"). The window is their office, in their brand,
 // and tells the whole story in three beats:
-//   Pick   the twelve ideas sort down to three (the sort Charlie likes)
-//   Build  the first one gets set up: sources connect, the rule writes itself,
-//          the owner's approval is built in, it switches on
+//   Pick   twelve ideas as plain words; nine cross out, three are left
+//          (2026-12-29: simpler than the scatter chart it replaced)
+//   Build  the first one gets set up in three lines: connect the tools, set
+//          the rule, the owner approves; it switches on
 //   Run    this morning's reminder drafts itself, the owner approves, it goes,
 //          the next three wait
 // The photographs are generated scenes with no text in them; the brand (mark,
@@ -18,7 +19,6 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { DoorBar } from "./DoorFrame";
 import { doorClass, useBeats } from "./useBeats";
 import "./door-frame.css";
-import { AiSort } from "./ChoosingShowcase";
 import { imgProps } from "../../../lib/responsiveImage";
 import crew from "../../../../docs/madrona-v2-build-kit/product-proof/fern-field/fern-field-crew-dawn.webp?w=480;720;1080&format=webp&as=img";
 import "./ai-window.css";
@@ -31,12 +31,28 @@ const NEXT = [
   { who: "Fairhaven Bakery", what: "Weekly upkeep", n: "1045" },
 ];
 const SETUP = [
-  { k: "Connect", v: "The job log, where every invoice already lives", done: "Connected" },
-  { k: "Connect", v: "The office email, so reminders come from you", done: "Connected" },
-  { k: "When", v: "An invoice is 14 days unpaid", done: "Set" },
-  { k: "Draft", v: `A reminder in ${OWNER}'s words, from the job`, done: "Set" },
+  { k: "Connect", v: "The job log and the office email", done: "Connected" },
+  { k: "When", v: "An invoice is 14 days unpaid, draft a reminder", done: "Set" },
   { k: "Check", v: `${OWNER} approves before anything sends`, done: "Always" },
 ];
+// The twelve ideas (the same ones as the service-business example on the AI
+// page), in a mixed order so the three that stay are spread through the list.
+// `keep` numbers the ones that stay; the rest cross out in turn.
+const IDEAS: { what: string; keep?: number }[] = [
+  { what: "Write your social posts" },
+  { what: "Chase unpaid invoices", keep: 1 },
+  { what: "Produce estimates on its own" },
+  { what: "Answer the phone" },
+  { what: "Replace the bookkeeper" },
+  { what: "Draft replies to new inquiries", keep: 2 },
+  { what: "A custom app for the crew" },
+  { what: "Forecast next season" },
+  { what: "Reply to every review" },
+  { what: "Write the Friday summary", keep: 3 },
+  { what: "Summarize every meeting" },
+  { what: "Schedule the crew" },
+];
+const CUT_ORDER = IDEAS.filter(i => !i.keep).map(i => i.what);
 const STEPS = ["Pick", "Build", "Run"];
 
 function FernMark({ className }: { className?: string }) {
@@ -57,14 +73,25 @@ function Typed({ go, done }: { go: boolean; done: boolean }) {
   return <p className="aw-body" aria-label={DRAFT}><span aria-hidden="true">{DRAFT.slice(0, shown)}</span><span className="aw-ghost" aria-hidden="true">{DRAFT.slice(shown)}</span></p>;
 }
 
+function Ideas() {
+  return <>
+    <p className="dw-kicker">The first conversation</p>
+    <h4 className="dw-title">Twelve ideas. Three worth doing first.</h4>
+    <ul className="aw-ideas">{IDEAS.map(idea => idea.keep
+      ? <li key={idea.what} className="is-keep"><b aria-hidden="true">{idea.keep}</b>{idea.what}</li>
+      : <li key={idea.what} className="is-cut" style={{ "--i": CUT_ORDER.indexOf(idea.what) } as CSSProperties}>{idea.what}</li>)}</ul>
+    <p className="aw-ideas-end">The rest: not yet, or not ever.</p>
+  </>;
+}
+
 export function AiWindow() {
-  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>("ai");
-  return <article ref={ref} className={doorClass("ff", { playing, reduced })} aria-label="Fern & Field, an example build: twelve ideas sorted to three, the first one set up, then running with the owner approving">
-    <DoorBar mark={<FernMark />} name="Fern & Field" kind="Landscaping" steps={STEPS} beat={beat} />
+  const { ref, beat, round, playing, reduced, go, timed } = useBeats<HTMLElement>("ai");
+  return <article ref={ref} className={doorClass("ff", { playing, reduced })} aria-label="Fern & Field, an example build: twelve ideas narrowed to three, the first one set up, then running with the owner approving">
+    <DoorBar mark={<FernMark />} name="Fern & Field" kind="Landscaping" steps={STEPS} beat={beat} go={go} timed={timed} />
     <div className="dw-photo ff-photo"><img {...imgProps(crew, "(max-width: 600px) 92vw, 620px")} alt="Two of the Fern & Field crew loading shrubs and a wheelbarrow into a green pickup at the yard at dawn" loading="lazy" decoding="async" /></div>
 
     <div className={`dw-stage aw-stage is-beat-${beat}`}>
-      <div className="dw-pane aw-pane aw-sort" aria-hidden={beat !== 0}><AiSort key={round} /></div>
+      <div key={`pick-${round}`} className="dw-pane aw-pane aw-pick" aria-hidden={beat !== 0}><Ideas /></div>
 
       <div className="dw-pane aw-pane aw-setup" aria-hidden={beat !== 1}>
         <p className="dw-kicker">Building 1 · Chase unpaid invoices</p>
