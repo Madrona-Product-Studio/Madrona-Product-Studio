@@ -16,6 +16,7 @@ import {
   isComplete,
   summarizeAnswers,
   AREA_LABELS,
+  type AreaId,
   type ChipId,
   type OpportunityAnswers,
   type OpportunityReportData,
@@ -35,8 +36,22 @@ import "./opportunity-report.css";
 // refresh or a pasted link lands on the same read (readLink.ts).
 type Stage = { kind: "opener" } | { kind: "question"; index: number } | { kind: "result" };
 
-const RAIL_PHASES = ["Sounds like you", "Follow-ups", "Your read"];
+const RAIL_PHASES = ["Sounds like you", "Two quick questions", "Your read"];
 const VALID_CHIPS: readonly ChipId[] = openerChips.map(c => c.chip);
+
+// The opener lists the chips in four plain-language groups (2026-12-30: one
+// flat list of fourteen read as a wall). Owner words, not the engine's
+// module names. The digit keys follow this visual order.
+const OPENER_GROUPS: { area: AreaId; label: string }[] = [
+  { area: "money", label: "Money" },
+  { area: "customers", label: "Customers" },
+  { area: "words", label: "Writing and paperwork" },
+  { area: "glue", label: "Everything in between" },
+];
+const OPENER_ORDER = OPENER_GROUPS.flatMap(g => openerChips.filter(c => c.area === g.area));
+// A single-choice answer advances on its own after this beat, long enough to
+// see the pick land.
+const AUTO_ADVANCE_MS = 260;
 
 // Area module labels for the flag seam (derived from flagged chips).
 function flagSeamAreas(chips: ChipId[]): string {
@@ -112,6 +127,9 @@ export default function WhereToStart() {
   const [bridge, setBridge] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const islandRef = useRef<HTMLElement>(null);
+  const workRef = useRef<HTMLElement>(null);
+  const advanceTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(advanceTimer.current), []);
 
   // The sequence follows answers.chips, so history and sequence can't diverge.
   const sequence = useMemo(() => buildSequence(answers.chips), [answers.chips]);
@@ -165,6 +183,13 @@ export default function WhereToStart() {
     // report pane stays pinned. Reduced-motion jumps instead of animating.
     // Skipped on first mount so the opener greeting isn't clipped off-top.
     if (firstStage.current) { firstStage.current = false; return; }
+    // The read opens at its top. Without this a phone stays wherever the last
+    // question left it, which is the foot of a much longer page.
+    if (stage.kind === "result") {
+      window.scrollTo(0, 0);
+      workRef.current?.scrollTo(0, 0);
+      return;
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     islandRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
   }, [stage]);
@@ -176,7 +201,12 @@ export default function WhereToStart() {
 
   const begin = useCallback(() => {
     const text = otherText.trim() || undefined;
-    setAnswers((a) => mergeChips(a, chips, text));
+    setAnswers((a) => {
+      const next = mergeChips(a, chips, text);
+      // One chip needs no ranking question: it is the top chip.
+      if (chips.length === 1) next.top = chips[0];
+      return next;
+    });
     setStage({ kind: "question", index: 0 });
     track("wts_start", { threads: chips.join(",") });
     // The free text becomes chip suggestions, never chips: the call runs in
@@ -200,39 +230,49 @@ export default function WhereToStart() {
   }, []);
 
   const answered = (q: OppQuestion | null): boolean =>
-    !!q && (q.multi
+    !!q && (q.chipOptions
+      ? !!answers.top && q.chipOptions.includes(answers.top)
+      : q.multi
       ? ((answers[q.id] as number[] | undefined)?.length ?? 0) > 0
       : answers[q.id] !== undefined);
 
-  // Single questions set the index; multi questions toggle it in an array.
-  // An exclusive option ("mostly handled") clears the others and vice versa.
-  const pick = useCallback((q: OppQuestion, i: number) => {
-    setAnswers((a) => {
-      if (!q.multi) return { ...a, [q.id]: i };
-      const current = (a[q.id] as number[] | undefined) ?? [];
-      let next: number[];
-      if (current.includes(i)) next = current.filter((n) => n !== i);
-      else if (q.exclusive === i) next = [i];
-      else next = [...current.filter((n) => n !== q.exclusive), i];
-      return { ...a, [q.id]: next.length ? next : undefined };
-    });
-  }, []);
-
-  const goNext = useCallback((skipped: boolean) => {
+  const goNext = useCallback((skipped: boolean, current: OpportunityAnswers = answers) => {
     if (stage.kind !== "question") return;
     const q = sequence[stage.index];
     track("wts_question", { question: stage.index + 1, question_id: q.id, skipped });
     if (stage.index === sequence.length - 1) {
-      const r = computeOpportunityReport(answers);
+      const r = computeOpportunityReport(current);
       setStage({ kind: "result" });
-      track("wts_complete", { threads: answers.chips.join(","), title: r.title, area: r.dominantArea, now: r.nowChip ?? "none" });
+      track("wts_complete", { threads: current.chips.join(","), title: r.title, area: r.dominantArea, now: r.nowChip ?? "none" });
     } else {
       setStage({ kind: "question", index: stage.index + 1 });
     }
   }, [stage, sequence, answers]);
 
+  // Multi questions toggle an index in an array (an exclusive option clears
+  // the others and vice versa). Single questions store the pick and move on
+  // by themselves: one tap per answer, no separate Continue.
+  const pick = useCallback((q: OppQuestion, i: number) => {
+    if (q.multi) {
+      setAnswers((a) => {
+        const current = (a[q.id] as number[] | undefined) ?? [];
+        let next: number[];
+        if (current.includes(i)) next = current.filter((n) => n !== i);
+        else if (q.exclusive === i) next = [i];
+        else next = [...current.filter((n) => n !== q.exclusive), i];
+        return { ...a, [q.id]: next.length ? next : undefined };
+      });
+      return;
+    }
+    const next: OpportunityAnswers = { ...answers, [q.id]: q.chipOptions ? q.chipOptions[i] : i };
+    setAnswers(next);
+    window.clearTimeout(advanceTimer.current);
+    advanceTimer.current = window.setTimeout(() => goNext(false, next), AUTO_ADVANCE_MS);
+  }, [answers, goNext]);
+
   const advance = useCallback(() => {
     if (stage.kind !== "question" || !answered(sequence[stage.index])) return;
+    window.clearTimeout(advanceTimer.current);
     goNext(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, sequence, answers, goNext]);
@@ -241,12 +281,14 @@ export default function WhereToStart() {
   // earlier pass can't linger) and the read simply says less.
   const skip = useCallback(() => {
     if (!question?.skippable) return;
+    window.clearTimeout(advanceTimer.current);
     setAnswers((a) => ({ ...a, [question.id]: undefined }));
     goNext(true);
   }, [question, goNext]);
 
   const back = useCallback(() => {
     if (stage.kind !== "question") return;
+    window.clearTimeout(advanceTimer.current);
     if (stage.index === 0) setStage({ kind: "opener" });
     else setStage({ kind: "question", index: stage.index - 1 });
   }, [stage]);
@@ -276,7 +318,7 @@ export default function WhereToStart() {
       if (e.key === "Enter" && e.target instanceof HTMLButtonElement) return;
       const digit = /^[1-9]$/.test(e.key) ? Number(e.key) : 0;
       if (stage.kind === "opener") {
-        if (digit && digit <= openerChips.length) toggleChip(openerChips[digit - 1].chip);
+        if (digit && digit <= OPENER_ORDER.length) toggleChip(OPENER_ORDER[digit - 1].chip);
         if (e.key === "Enter" && chips.length) begin();
         return;
       }
@@ -295,7 +337,7 @@ export default function WhereToStart() {
     : [];
 
   return <div className={`sa wts-sa${showResult ? " sa--result" : ""}${stage.kind === "opener" ? " sa--intro" : ""}`}>
-    <LabMeta title="AI Opportunity Assessment · a free read in a few minutes · Madrona Product Studio" />
+    <LabMeta title="AI Opportunity Assessment · a free 2-minute read · Madrona Product Studio" />
     <div className="sa-shell">
       <header className="sa-top">
         <a className="m2-skip" href="#main">Skip to content</a>
@@ -327,9 +369,15 @@ export default function WhereToStart() {
       </header>
 
       <div className="sa-body">
-        <main id="main" className="sa-work wts-work">
+        <main id="main" ref={workRef} className="sa-work wts-work">
           {!showResult && (
             <div className="wts-stream">
+              {/* Phones hide the assembling pane, so this strip is where the
+                  read visibly builds: one dot per area, lit as it is flagged. */}
+              <p className="wts-strip" aria-hidden="true">
+                <span className="wts-strip-dots">{liveState.areas.map((row) => <i key={row.area} className={`is-${row.area} is-${row.state}`} />)}</span>
+                <span>{!progress.flaggedTotal ? "Your read builds as you tap" : progress.read ? "Your read: ranked, nearly done" : `Your read: ${progress.flaggedTotal} of 4 areas flagged`}</span>
+              </p>
               {/* Chat history: the opener turn + every answered follow-up so far. */}
               {stage.kind === "question" && (
                 <>
@@ -343,13 +391,15 @@ export default function WhereToStart() {
                   </div>
                   <div className="wts-seam">
                     <span className="wts-seam-check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 5 8.9 9.6 3.4" /></svg></span>
-                    <p><b>Flagged.</b> {flagSeamAreas(answers.chips)}. We only ask about these, then hand you a read you keep either way.</p>
+                    <p><b>Flagged.</b> {flagSeamAreas(answers.chips)}. {sequence.length > 1 ? "Two quick questions" : "One quick question"}, then your read.</p>
                   </div>
                   {sequence.slice(0, stage.index).map((q) => (
                     <Fragment key={q.id}>
                       <AgentBubble>{q.question}</AgentBubble>
                       {answers[q.id] === undefined ? (
                         <div className="wts-you"><div className="wts-you-bubble wts-you-bubble--skipped">Skipped</div></div>
+                      ) : q.chipOptions ? (
+                        <div className="wts-you"><div className="wts-you-bubble">{chipShort[answers.top as ChipId]}</div></div>
                       ) : q.multi ? (
                         <div className="wts-you">
                           <div className="wts-you-chips">
@@ -371,8 +421,8 @@ export default function WhereToStart() {
               {stage.kind === "opener" && (
                 <>
                   <AgentBubble>
-                    <span className="wts-copy-desktop">Answer a few taps and I'll assemble your read as we go. The last three you can skip. It's yours to keep either way. This is a beta, so it will get some things wrong; tell us when it does.</span>
-                    <span className="wts-copy-mobile">Answer a few taps and I'll put your read together. The last three you can skip. It's yours to keep either way. This is a beta; tell us when it gets something wrong.</span>
+                    <span className="wts-copy-desktop">Tick what eats your week, answer two quick questions, and I'll assemble your read as we go. It's yours to keep either way. This is a beta, so it will get some things wrong; tell us when it does.</span>
+                    <span className="wts-copy-mobile">Tick what eats your week, answer two quick questions, and your read is ready. It's yours to keep either way. This is a beta; tell us when it gets something wrong.</span>
                   </AgentBubble>
                   <section ref={islandRef} className="sa-question sa-enter wts-island" aria-labelledby="wts-q">
                     <div className="wts-island-head">
@@ -380,17 +430,20 @@ export default function WhereToStart() {
                       <div>
                         <p className="sa-count"><em>AI opportunity assessment</em><span aria-hidden="true"> · </span>Beta<span aria-hidden="true"> · </span>Check all that apply</p>
                         <h1 id="wts-q" ref={headingRef} tabIndex={-1}>Where does your week actually go?</h1>
-                        <p className="sa-support">Tap everything that eats real time. We only ask about what you flag, then hand you a read you keep either way.</p>
+                        <p className="sa-support">Tap everything that eats real time. Two quick questions follow, then your read.</p>
                       </div>
                     </div>
                     <div className="sa-answers" role="group" aria-labelledby="wts-q">
-                      {openerChips.map((item) => {
-                        const selected = chips.includes(item.chip);
-                        return <button key={item.chip} type="button" role="checkbox" aria-checked={selected} className={`sa-answer${selected ? " is-selected" : ""}`} onClick={() => toggleChip(item.chip)}>
-                          <span className="wts-ctl wts-ctl--check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 5 8.9 9.6 3.4" /></svg></span>
-                          <span className="sa-answer-label">{item.label}</span>
-                        </button>;
-                      })}
+                      {OPENER_GROUPS.map((group) => <Fragment key={group.area}>
+                        <span className="wts-or wts-group">{group.label}</span>
+                        {openerChips.filter((item) => item.area === group.area).map((item) => {
+                          const selected = chips.includes(item.chip);
+                          return <button key={item.chip} type="button" role="checkbox" aria-checked={selected} className={`sa-answer${selected ? " is-selected" : ""}`} onClick={() => toggleChip(item.chip)}>
+                            <span className="wts-ctl wts-ctl--check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.4 5 8.9 9.6 3.4" /></svg></span>
+                            <span className="sa-answer-label">{item.label}</span>
+                          </button>;
+                        })}
+                      </Fragment>)}
                     </div>
                     <label className="wts-freetext">
                       <span>+ what else eats your week</span>
@@ -403,11 +456,11 @@ export default function WhereToStart() {
                       />
                       <small>We'll suggest what it sounds like, and bring it up on the call.</small>
                     </label>
-                    <div className="sa-nav">
-                      <p className="sa-meta">A few minutes. No email required.</p>
+                    <p className="wts-keys" aria-hidden="true">1-9 to pick · Enter to continue</p>
+                    <div className="sa-nav wts-nav-sticky">
+                      <p className="sa-meta" aria-live="polite">{chips.length ? `${chips.length} flagged. Add any others, then continue.` : "About two minutes. No email required."}</p>
                       <button className="sa-primary" disabled={!chips.length} onClick={begin}>Continue <span aria-hidden="true">→</span></button>
                     </div>
-                    <p className="wts-keys" aria-hidden="true">1-9 to pick · Enter to continue</p>
                   </section>
                 </>
               )}
@@ -420,9 +473,6 @@ export default function WhereToStart() {
                       <p className="sa-count"><em>{question.module}</em><span aria-hidden="true"> · </span>Question {String(stage.index + 1).padStart(2, "0")} / {String(sequence.length).padStart(2, "0")}{question.skippable && <span className="wts-optional"> · optional</span>}</p>
                       <h1 id="wts-q" ref={headingRef} tabIndex={-1}>{question.question}</h1>
                       {question.support && <p className="sa-support">{question.support}</p>}
-                      <p className="wts-progress" aria-live="polite">
-                        {progress.flaggedTotal ? `${progress.read} of ${progress.flaggedTotal} areas read` : ""}
-                      </p>
                     </div>
                   </div>
                   {(assist.status === "pending" || pendingSuggestions.length > 0) && stage.index === 0 && (
@@ -439,7 +489,9 @@ export default function WhereToStart() {
                   )}
                   <div className="sa-answers" role="group" aria-labelledby="wts-q">
                     {question.options.map((option, i) => {
-                      const selected = question.multi
+                      const selected = question.chipOptions
+                        ? answers.top === question.chipOptions[i]
+                        : question.multi
                         ? ((answers[question.id] as number[] | undefined) ?? []).includes(i)
                         : answers[question.id] === i;
                       // Honest controls: multi rows are checkboxes; single
@@ -462,11 +514,13 @@ export default function WhereToStart() {
                   <div className="sa-nav">
                     <button className="sa-back" onClick={back}>← Back</button>
                     <span className="wts-nav-right">
-                      {question.skippable && <button className="sa-back wts-skip" onClick={skip}>Skip</button>}
-                      <button className="sa-primary" disabled={!answered(question)} onClick={advance}>Continue <span aria-hidden="true">→</span></button>
+                      {question.skippable && <button className="sa-back wts-skip" onClick={skip}>{stage.index === sequence.length - 1 ? "Skip to my read" : "Skip"}</button>}
+                      {/* Single-choice answers advance on the tap; Continue is
+                          for multi-select, and for a question you came back to. */}
+                      {(question.multi || answered(question)) && <button className="sa-primary" disabled={!answered(question)} onClick={advance}>{stage.index === sequence.length - 1 ? "See my read" : "Continue"} <span aria-hidden="true">→</span></button>}
                     </span>
                   </div>
-                  <p className="wts-keys" aria-hidden="true">1-9 to pick · Enter to continue</p>
+                  <p className="wts-keys" aria-hidden="true">{question.multi ? "1-9 to pick · Enter to continue" : "1-9 to pick"}</p>
                 </section>
               )}
             </div>
@@ -495,7 +549,7 @@ export default function WhereToStart() {
           {!showResult && (
             <footer className="sa-brain-foot" aria-live="polite">
               {progress.flaggedTotal
-                ? `${progress.read} of ${progress.flaggedTotal} flagged areas read.`
+                ? (progress.read ? "Ranked. One question left, then your read." : `${chips.length} flagged across ${progress.flaggedTotal} of 4 areas.`)
                 : "Check what eats your week and the report starts filling in."}
             </footer>
           )}
@@ -558,10 +612,14 @@ function ResultStage({ report, answers, code, onRetake }: {
   // the assembling card); this column carries the verdict, the ways in, and
   // the reading. The card owns the report content itself (critic pass 09-01:
   // never print the report twice); the rail is the concierge beside it.
+  const now = report.moves[0]?.move;
   return <section className="sa-result sa-enter" aria-labelledby="wts-r">
-    <p className="sa-eyebrow">Your read</p>
-    <h1 id="wts-r" ref={headingRef} tabIndex={-1}>{report.title}</h1>
-    <p className="sa-interpretation">{report.overall.note} The full read is yours to keep.</p>
+    {/* The rail leads with the first move (2026-12-30): the card beside it
+        already carries the read's title, so repeating it here spent the top
+        of the page on something the visitor could see twice. */}
+    <p className="sa-eyebrow">{now ? "Your read · start here" : "Your read"}</p>
+    <h1 id="wts-r" ref={headingRef} tabIndex={-1}>{now ? now.headline : report.title}</h1>
+    <p className="sa-interpretation">{now ? now.support : report.overall.note} The full read is yours to keep.</p>
     {/* The ask (2026-10-12: booking removed): send the read with a note; the
         contact form prefills it from connectHref. */}
     <Link className="sa-primary sa-primary--wide" to={connectHref(report, answers)} onClick={() => track("wts_cta_click", { read: report.title, to: "/connect" })}>
@@ -569,11 +627,10 @@ function ResultStage({ report, answers, code, onRetake }: {
     </Link>
     <p className="sa-cta-fine">Your read rides along with a short note. We reply within two business days.</p>
 
-    {/* The fixed-price next step (2026-10-01): the read names a first move;
-        the setup sprint is how it gets running. */}
-    {report.moves[0] && <div className="wts-rail-block wts-sprint">
-      <p className="wts-rail-label">Then, your first move</p>
-      <p className="wts-sprint-move">{report.moves[0].move.headline}</p>
+    {/* The fixed-price next step (2026-10-01): the setup sprint is how the
+        first move gets running. */}
+    {now && <div className="wts-rail-block wts-sprint">
+      <p className="wts-rail-label">How it gets running</p>
       <p className="wts-sprint-line">The {SETUP_SPRINT.name} gets it running in two weeks, at a fixed price agreed after a free first conversation.</p>
       <Link to={SETUP_SPRINT.href} onClick={() => track("wts_cta_click", { read: report.title, to: SETUP_SPRINT.href })}>See what the sprint includes <span aria-hidden="true">→</span></Link>
     </div>}

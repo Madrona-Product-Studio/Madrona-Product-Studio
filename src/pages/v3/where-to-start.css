@@ -203,3 +203,29 @@
 .wts-sprint .wts-sprint-line{margin:0 0 12px;color:var(--a-text-2);font-size:14px;line-height:1.5}
 .wts-sprint a{color:var(--a-text);font-size:14.5px;font-weight:600;text-decoration:none;transition:color .15s ease}
 .wts-sprint a:hover{color:var(--a-orange-bright)}
+
+/* ---- Shorter flow (2026-12-30) ---- */
+/* Opener groups: a quiet header row between the four sets of chips. */
+.wts-group:first-child{border-top:0}
+/* The opener's Continue stays in view while the list scrolls under it. */
+.wts-sa .wts-island .wts-nav-sticky{position:sticky;bottom:0;z-index:2;margin:18px calc(-1 * clamp(18px,2vw,26px)) -22px;padding:12px clamp(18px,2vw,26px) 14px;background:#fdfcfa;border-top:1px solid rgba(26,23,20,.10);border-radius:0 0 16px 16px;box-shadow:0 -10px 18px -14px rgba(26,23,20,.28)}
+/* Phones scroll the page, so the shell and column must not be scroll
+   containers or the bar has nothing to stick to (clip hides overflow without
+   becoming one). Where clip is unsupported the bar simply sits at the end. */
+@media (max-width:880px){
+  .wts-sa:not(.sa--result) .sa-shell{overflow:clip}
+  .wts-sa:not(.sa--result) .sa-work{overflow:visible}
+}
+/* Phones: the read building, in one line above the stream. */
+.wts-strip{display:none}
+@media (max-width:880px){
+  .wts-strip{display:flex;align-items:center;gap:10px;margin:-10px 0 0;color:var(--a-text-3);font-size:12px;font-weight:600;letter-spacing:.02em}
+  .wts-strip-dots{display:inline-flex;gap:5px}
+  .wts-strip-dots i{width:8px;height:8px;border-radius:999px;background:rgba(247,237,228,.16);transition:background .25s ease,transform .25s ease}
+  .wts-strip-dots i.is-listening,.wts-strip-dots i.is-captured{transform:scale(1.15)}
+  .wts-strip-dots i.is-money.is-listening,.wts-strip-dots i.is-money.is-captured{background:var(--hue-copper,#c98a5a)}
+  .wts-strip-dots i.is-customers.is-listening,.wts-strip-dots i.is-customers.is-captured{background:var(--hue-stone,#c9bcae)}
+  .wts-strip-dots i.is-words.is-listening,.wts-strip-dots i.is-words.is-captured{background:var(--hue-plum,#9a6c82)}
+  .wts-strip-dots i.is-glue.is-listening,.wts-strip-dots i.is-glue.is-captured{background:var(--hue-fir,#6f9273)}
+}
+@media (prefers-reduced-motion:reduce){.wts-strip-dots i{transition:none}}
