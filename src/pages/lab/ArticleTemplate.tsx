@@ -1,8 +1,7 @@
-import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { thinkingEntries } from "../../data/thinking";
 import PovThumb from "./PovThumb";
-import { useBcCover } from "./bcCover";
 // The cover band's layout. Imported here, beside the markup it places, so it
 // ships with every article (it used to ride in on BcArt.tsx, which #101 unhooked).
 import "./bc-art.css";
@@ -61,54 +60,13 @@ export function ArticleHeader({
   standfirst: ReactNode;
   toc?: TocItem[];
   visual?: ReactNode; // framed illustration shown to the right of the title
-  cover?: string; // the entry's href: sets the header as its Blocks & Contours cover
+  cover?: string; // the entry's href: its line-art drawing becomes the header visual
 }) {
-  const bc = useBcCover(cover);
-  if (bc) {
-    // Blocks & Contours "Spread" (2026-10-28): a full-bleed band in the page's
-    // own sky. The blocks hang from the top edge on the right; the copy is a
-    // labeled spread on the left, a top rail (kicker, type) and a bottom rail
-    // (byline, date) on hairlines that stop where the blocks begin.
-    const date = meta[meta.length - 1];
-    const rest = meta.slice(0, -1);
-    return (
-      <header className="art-head art-head--cover">
-        <div
-          className="bc-cover"
-          style={{ "--bc-art": bc.artRatio, "--bc-frame": bc.frameRatio } as CSSProperties}
-        >
-          <div className="bc-cover-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: bc.wide }} />
-          <div className="bc-cover-strip" aria-hidden="true" dangerouslySetInnerHTML={{ __html: bc.strip }} />
-          <div className="bc-cover-copy">
-            <div className="bc-rail bc-rail-top">
-              {typeMark ? (
-                <p className="m2-kicker art-kicker-row">{typeMark}<span>{kicker}</span></p>
-              ) : (
-                <p className="m2-kicker">{kicker}</p>
-              )}
-              <span className="bc-rail-note">{bc.entry.type}</span>
-            </div>
-            <h1 className="art-title">{title}</h1>
-            <div className="bc-rail bc-rail-bot">
-              <p className="art-metaline">
-                {/* one span so "by" never breaks away from the name on a narrow rail */}
-                <span>by <Link to={authorHref}>{author}</Link></span>
-                {rest.map((m) => (
-                  <span key={m}>
-                    <span className="dot">·</span>
-                    {m}
-                  </span>
-                ))}
-              </p>
-              <span className="bc-rail-note">{date}</span>
-            </div>
-          </div>
-        </div>
-        <p className="art-standfirst">{standfirst}</p>
-        <Contents toc={toc} />
-        <hr className="art-head-rule" />
-      </header>
-    );
+  // The header art is the entry's line-art drawing, the same one the Resources
+  // list shows (Charlie, 2026-12-29: preferred over the Blocks & Contours band).
+  const entry = cover ? thinkingEntries.find((e) => e.href === cover) : undefined;
+  if (!visual && entry?.motif) {
+    visual = <div className="art-head-thumb" aria-hidden="true"><PovThumb motif={entry.motif} /></div>;
   }
   return (
     <header className="art-head">
