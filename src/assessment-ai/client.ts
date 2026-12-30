@@ -46,12 +46,3 @@ export async function suggestChips(text: string, chips: ChipId[], validChips: re
     : [];
   return { status: suggestions.length ? "suggested" : "empty", suggestions };
 }
-
-export async function bridgeHeard(input: { title: string; heard: string[]; summary: string }): Promise<{ status: AssistStatus; paragraph: string | null }> {
-  const { status, data } = await post({ mode: "bridge", ...input }, 3000);
-  if (status !== "suggested") return { status, paragraph: null };
-  const paragraph = (data as { paragraph?: unknown })?.paragraph;
-  return typeof paragraph === "string" && paragraph.trim()
-    ? { status: "suggested", paragraph: paragraph.trim() }
-    : { status: "empty", paragraph: null };
-}

@@ -48,10 +48,15 @@ export function renderReadText(report: OpportunityReportData, opts: { permalink:
   for (const res of REPORT_READING) lines.push(`- ${res.linkLabel}: ${url(res.href)}`);
   lines.push("");
 
-  lines.push("This read lives at:");
+  lines.push("This report lives at:");
   lines.push(opts.permalink);
   lines.push("");
-  lines.push("Assembled from your answers. A free read from Madrona Product Studio, PNW, USA.");
-  lines.push(`Talk it through: ${url("/connect")}`);
+  lines.push("WANT IT SET UP FOR YOU?");
+  lines.push("Madrona Product Studio is a small, senior product studio in the Pacific Northwest. We set up AI for owner-run businesses, starting with the first step in this report.");
+  lines.push(`Web: ${SITE_ORIGIN}`);
+  lines.push("Email: hello@madronaproduct.com");
+  lines.push(`Tell us about your project: ${url("/connect")}`);
+  lines.push("");
+  lines.push("Built from your answers. A free report from Madrona Product Studio.");
   return lines.join("\n");
 }
