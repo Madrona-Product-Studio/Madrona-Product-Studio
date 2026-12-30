@@ -71,6 +71,17 @@
 }
 .art-head-plate .m2-pov-plate { background: transparent; border: 0; }
 
+/* The entry's line-art drawing, framed as it is in the Resources list: the
+   page's own surface and a hairline, in day, dusk and night alike. */
+.art-head-thumb {
+  aspect-ratio: 16 / 9;
+  background: var(--surface, #fffdf8);
+  border: 1px solid var(--art-hair);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.art-head-thumb svg { display: block; height: 100%; width: 100%; }
+
 .art-head-rule { border: 0; border-top: 1px solid var(--art-hair); margin: 0; }
 
 /* ---- Contents strip ("In this article" — quiet index, no underlines) --- */
