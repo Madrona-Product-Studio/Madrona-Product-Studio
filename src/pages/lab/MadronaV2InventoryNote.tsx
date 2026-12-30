@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { updatedLabel } from "../../data/siteMeta.mjs";
 import { Link } from "react-router-dom";
@@ -110,6 +111,11 @@ const TOC: TocItem[] = [
 const HREF = "/thinking/ai-tools-for-small-business";
 
 export default function MadronaV2InventoryNote() {
+  // Links from the assessment report land on a job's section (#job-...).
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
   useReveal();
 
   return (

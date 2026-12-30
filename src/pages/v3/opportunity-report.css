@@ -420,51 +420,196 @@
 .or-moves-list li:nth-child(3) { animation-delay: .16s; }
 .or-moves-list li:nth-child(4) { animation-delay: .24s; }
 
-/* ---- Print: the read as a document. The one print block for the
-   assessment (the shell rules used to be duplicated in where-to-start.css). ---- */
-@media print {
-  /* Show only the report card; hide everything else */
-  .wts-sa .sa-top,
-  .wts-sa .sa-work,
-  .wts-sa .sa-brain-head,
-  .wts-sa .sa-site-foot,
-  .or-foot button { display: none !important; }
+/* ---- The read as a report (2026-12-30). Three text styles carry the
+   document: section heading (h2), step title (.or-title), body (.or-body).
+   One small caps line (the kicker) and one accent (the first step). ---- */
+.or-card--plan { --or-pad: 64px; border-radius: 2px; border: 0; background: #fff; }
+/* Brand band: the reversed lockup on charcoal, the document's name and
+   date on the right. Prints in colour (print-color-adjust). */
+.or-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 22px var(--or-pad);
+  background: #2F3135; color: #F7EDE4;
+  border-bottom: 4px solid var(--v3-bark);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.or-band a { display: block; }
+.or-band img { height: 28px; width: auto; display: block; }
+.or-band p { margin: 0; text-align: right; color: #F7EDE4; font: 600 13px/1.4 Inter, sans-serif; }
+.or-band p span { display: block; color: rgba(247, 237, 228, .65); font-weight: 400; }
+.or-card.or-card--plan h2 > span { display: inline-block; min-width: 26px; color: var(--v3-bark-dark); font-weight: 600; }
+.or-page-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin: 28px var(--or-pad) 0; padding: 14px 0 var(--or-pad); border-top: 1px solid var(--v3-line); color: var(--v3-muted); font: 400 12px/1.5 Inter, sans-serif; }
+.or-card.or-card--plan h2 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--v3-line);
+  color: var(--v3-ink);
+  font: 600 15px/1.3 Inter, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.or-card.or-card--plan h3.or-title {
+  margin: 0;
+  color: var(--v3-ink);
+  font: 600 17px/1.35 Inter, sans-serif;
+  letter-spacing: -.005em;
+  text-transform: none;
+}
+.or-card--plan .or-body {
+  margin: 0;
+  color: var(--v3-ink70);
+  font: 400 15px/1.55 Inter, sans-serif;
+}
+.or-card--plan a {
+  color: var(--v3-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(229, 87, 40, .55);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.or-card--plan a:hover { color: var(--v3-bark-dark); text-decoration-color: currentColor; }
 
-  .wts-sa,
-  .wts-sa .sa-shell { background: #fff !important; min-height: 0; height: auto !important; }
-  .wts-sa .sa-body { display: block; }
-  .wts-sa .sa-brain { width: 100%; border: 0; padding: 0; }
-  .wts-sa .wts-card { margin: 0; }
-  .or-card { box-shadow: none; border-color: var(--v3-line); }
+/* Masthead */
+.or-card.or-card--plan header.or-report-head {
+  display: block;
+  padding: calc(var(--or-pad) * .75) var(--or-pad) 0;
+  border-bottom: 0;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.or-card--plan .or-report-head .or-kicker { margin: 0; }
+.or-card--plan .or-report-head h1 {
+  margin: 0 0 14px;
+  max-width: 18ch;
+  color: var(--v3-ink);
+  font: 500 clamp(28px, 3.6vw, 40px)/1.06 "Hanken Grotesk", Inter, sans-serif;
+  letter-spacing: -.025em;
+}
+.or-card--plan .or-report-head h1:focus { outline: none; }
+.or-card--plan .or-report-head .or-body { max-width: 60ch; font-size: 16px; }
+
+/* Sections */
+.or-section { padding: 36px var(--or-pad) 0; }
+.or-section > h2 + .or-body { margin-top: 14px; max-width: 64ch; }
+.or-section > .or-body + .or-body { margin-top: 8px; }
+
+/* Steps: a number in the gutter, then title, sentence, links. */
+.or-steps { margin: 0; padding: 0; list-style: none; }
+.or-steps > li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 0 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--v3-soft);
+}
+.or-steps > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.or-step-num { color: var(--v3-bark-dark); font: 600 17px/1.35 Inter, sans-serif; }
+/* The first step is the one to act on: a cream panel with an orange edge. */
+.or-steps > li.is-first {
+  margin: 18px 0 0; padding: 20px 22px 22px 18px;
+  background: #F7F1E8; border-bottom: 0; border-left: 4px solid var(--v3-bark); border-radius: 0 6px 6px 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.or-flag { margin: 0 0 6px; color: var(--v3-bark-dark); font: 700 11px/1.3 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.or-steps > li.is-first .or-step-num { padding-top: 20px; }
+.or-steps > li.is-first:only-child .or-step-num { padding-top: 0; }
+
+/* Contact block: who made this and how to reach us. */
+.or-contact {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px 40px; align-items: start;
+  margin: 44px var(--or-pad) 0; padding: 26px 28px;
+  background: #2F3135; color: #F7EDE4; border-radius: 6px;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.or-card.or-card--plan .or-contact h2 { padding: 0; border: 0; color: #F7EDE4; font: 500 20px/1.2 "Hanken Grotesk", Inter, sans-serif; letter-spacing: -.01em; }
+.or-card--plan .or-contact .or-body { margin-top: 8px; color: rgba(247, 237, 228, .78); font-size: 14px; }
+.or-contact ul { margin: 0; padding: 0; list-style: none; }
+.or-contact li { display: grid; grid-template-columns: 52px 1fr; gap: 0 12px; padding: 7px 0; border-bottom: 1px solid rgba(247, 237, 228, .14); font: 400 14px/1.5 Inter, sans-serif; }
+.or-contact li:last-child { border-bottom: 0; }
+.or-contact li span { color: rgba(247, 237, 228, .55); }
+.or-card--plan .or-contact a { color: #F7EDE4; text-decoration-color: var(--v3-bark); overflow-wrap: anywhere; }
+.or-card--plan .or-contact a:hover { color: #fff; }
+.or-step-body { min-width: 0; }
+.or-step-body > .or-body { margin-top: 4px; max-width: 62ch; }
+.or-links { margin: 10px 0 0; padding: 0; list-style: none; }
+.or-links li { padding: 2px 0; color: var(--v3-ink70); font: 400 15px/1.55 Inter, sans-serif; }
+.or-links--reading { margin-top: 12px; }
+.or-quiet { color: var(--v3-muted); }
+
+/* For later */
+.or-also { margin: 6px 0 0; padding: 0; list-style: none; }
+.or-also li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 12px 0; border-bottom: 1px solid var(--v3-soft); }
+.or-also li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+
+@media (max-width: 640px) {
+  .or-card--plan { --or-pad: 22px; }
+  .or-band { padding-block: 16px; }
+  .or-band img { height: 20px; }
+  .or-band p { font-size: 12px; }
+  .or-contact { grid-template-columns: 1fr; padding: 22px 20px; margin-top: 36px; }
+  .or-steps > li.is-first { padding: 16px 14px 18px 12px; }
+  .or-section { padding-top: 30px; }
+  .or-steps > li { grid-template-columns: 20px 1fr; }
+  .or-links li { padding: 4px 0; }
+  .or-also li { flex-direction: column; }
+}
+
+/* ---- Print: the read as a document. The one print block for the
+   assessment. ---- */
+@page { size: letter; margin: 0.75in; }
+@media print {
+  /* The saved PDF is the sheet alone: no site chrome, no toolbar, no offer. */
+  .wts-sa .sa-top,
+  .wts-sa .sa-site-foot,
+  .wts-sa .wts-result > :not(.wts-card),
+  .ask { display: none !important; }
+
+  /* Let the sheet flow across pages: nothing above it may clip, pin a
+     height, or lay out as a flex or grid row. */
+  html, body, #root { background: #fff !important; height: auto !important; }
+  .wts-sa, .wts-sa .sa-shell, .wts-sa .sa-body, .wts-sa .sa-work,
+  .wts-sa .wts-result, .wts-sa .wts-card, .wts-sa .or-card--plan {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .or-card--plan { --or-pad: 0px; }
 
   /* Document scale */
-  .or-card .or-head h2 { font-size: 24pt; }
-  .or-kicker, .or-card h3, .or-group-head, .or-rank { font-size: 9pt; }
-  .or-overall, .or-map-label, .or-move-support, .or-tools-list p, .or-heard-list li, .or-heard-bridge, .or-moves-lead { font-size: 11pt; line-height: 1.5; }
-  .or-move-head, .or-tools-list a { font-size: 12pt; }
-  .or-moves-list li.is-now .or-move-head { font-size: 13pt; }
-  .or-move-proof, .or-tools-all, .or-print-url { font-size: 10pt; }
-  .or-map, .or-moves, .or-tools, .or-heard { break-inside: avoid; }
+  .or-card.or-card--plan h2 { font-size: 11pt; }
+  .or-card--plan .or-body { font-size: 10.5pt; }
+  .or-links li { font-size: 10.5pt; }
+  .or-step-num { font-size: 12.5pt; }
+  .or-card.or-card--plan h3.or-title { font-size: 12.5pt; }
+  .or-card--plan .or-report-head h1 { font-size: 26pt; }
+  .or-band { padding: 14pt 16pt; }
+  .or-card--plan .or-report-head { padding-top: 26pt !important; }
+  .or-contact { margin: 24pt 0 0; break-inside: avoid; }
+  .or-section { padding-top: 22pt; }
+  .or-steps > li, .or-also li { break-inside: avoid; }
+  .or-card.or-card--plan h2 { break-after: avoid; }
 
-  /* Spell out proof URLs and the permalink */
-  .or-print-url { display: inline; }
-  .or-print-permalink { display: block; width: 100%; font-size: 9pt; }
-  .or-proof-live { display: none; }
-  .or-foot { flex-direction: column; align-items: flex-start; }
-
-  /* Ensure map and heard items print fully visible */
-  .or-map-item,
-  .or-heard-list li,
-  .or-heard-bridge,
-  .or-moves-list li { animation: none; opacity: 1; transform: none; }
+  /* Links stay live in a PDF, so only the report's own address is spelled out. */
+  .or-print-permalink { display: block; width: 100%; }
+  .or-page-foot { margin: 16pt 0 0; padding-bottom: 0; break-inside: avoid; }
 }
 
 /* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .or-map-item,
-  .or-moves-list li,
-  .or-heard-list li,
-  .or-heard-bridge,
-  .or-shimmer,
-  .or-live-status { animation: none; }
+  .or-moves-list li { animation: none; }
 }

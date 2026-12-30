@@ -5,7 +5,7 @@
    "blocks": [
     {
      "t": "p",
-     "x": "AI opportunity assessment · Beta · Check all that apply"
+     "x": "AI opportunity assessment · Beta"
     },
     {
      "t": "h1",
@@ -13,11 +13,11 @@
     },
     {
      "t": "p",
-     "x": "Tap everything that eats real time. Two quick questions follow, then your read."
+     "x": "Tick everything that eats real time. A couple of quick questions follow, then you get a short plan for where AI can help. Free, about two minutes, no email."
     },
     {
      "t": "p",
-     "x": "About two minutes. No email required."
+     "x": "Tick at least one to continue."
     }
    ]
   },
