@@ -5,6 +5,8 @@
 import type { ResponsiveImage } from "../lib/responsiveImage";
 // Studio headshot (Charlie, 2026-09-30), shared with /charlie.
 import portrait from "../../docs/madrona-v2-build-kit/site-assets/about-charlie-headshot.webp?w=360;520;780&format=webp&as=img";
+// The island under sun rays (Charlie, 2026-12-29): the About page's one wide photo.
+import placeImg from "../../docs/madrona-v2-build-kit/hero-options/hero-island-natural.webp?w=960;1600;2200&format=webp&as=img";
 import nameStoryImg from "../../docs/madrona-v2-build-kit/site-assets/about-madrona-tree.webp?w=640;960;1280&format=webp&as=img";
 
 export interface StudioProfile {
@@ -18,6 +20,7 @@ export interface StudioProfile {
   charlie: { name: string; role: string };
   proofPoints: { id: string; title: string; description: string; icon: string }[];
   specialists: { id: string; title: string; tags: string; icon: string; x: number; y: number }[];
+  placeSrc: ResponsiveImage;
   nameStory: {
     eyebrow: string;
     heading: string;
@@ -64,6 +67,7 @@ export const studioProfile: StudioProfile = {
     { id: "marketers", title: "Marketers", tags: "Go-to-market, Growth", icon: "marketing", x: 85, y: 50 },
     { id: "content", title: "Content / Brand", tags: "Messaging, Copy, Brand voice", icon: "content", x: 85, y: 80 },
   ],
+  placeSrc: placeImg,
   nameStory: {
     eyebrow: "The name",
     heading: "Named for the tree at the water’s edge.",

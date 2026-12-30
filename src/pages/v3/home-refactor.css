@@ -367,3 +367,14 @@ html[data-theme="night"] .ais-hero,html[data-theme="dusk"] .ais-hero,html[data-t
   .v3 .hw-people .hw-chips{gap:8px}
   .v3 .hw-people-note a{display:block;width:fit-content;margin:4px 0 0}
 }
+
+/* Who we are (2026-12-29): one statement before the four doors, with the logo
+   frond beside it and the audiences in the accent colour. */
+.v3 .hw-stmt{align-items:center;display:grid;gap:56px;grid-template-columns:minmax(0,1fr) clamp(160px,20vw,280px)}
+.v3 .hw-stmt .v3-kicker{margin:0 0 18px}
+.v3 .hw-stmt-text{color:var(--v3-ink);font-family:var(--font-serif);font-size:clamp(1.55rem,2.9vw,2.5rem);font-weight:550;letter-spacing:-.022em;line-height:1.22;margin:0;max-width:31em;text-wrap:pretty}
+.v3 .hw-stmt-text span{color:var(--v3-muted)}
+.v3 .hw-stmt-text b{color:var(--v3-bark);font-weight:inherit}
+.v3 .hw-stmt .hw-who-link{margin-top:26px}
+.v3 .hw-stmt-frond{display:block;height:clamp(180px,19vw,270px);justify-self:center;width:auto}
+@media(max-width:860px){.v3 .hw-stmt{gap:28px;grid-template-columns:minmax(0,1fr)}.v3 .hw-stmt-frond{grid-row:1;height:84px;justify-self:start}}
