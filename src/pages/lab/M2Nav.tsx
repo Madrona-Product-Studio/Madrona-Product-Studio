@@ -1,10 +1,11 @@
 import { openAsk } from "../../lib/ask";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import MadronaLogo from "./MadronaLogo";
 import SkySwitcher from "./SkySwitcher";
 import { ctaClick, track } from "../../lib/analytics";
 import { useFocusTrap } from "./useFocusTrap";
+import { NAV_SECTIONS, type NavItem, type NavSectionKey } from "./navSections";
 
 type NavKey = "apps" | "resources" | "services" | "open" | "about";
 
@@ -22,17 +23,21 @@ const LINKS: { href: string; label: string; key: NavKey; primary?: boolean }[] =
   { href: "/about", label: "About", key: "about" },
 ];
 
-const SERVICE_LINKS = [
-  { href: "/services/ai-operations", label: "AI & automation" },
-  { href: "/services/brand-website", label: "Branding & web design" },
-  { href: "/services/ecommerce-loyalty", label: "Ecommerce & loyalty" },
-  { href: "/services/new-products", label: "App & product development" },
-];
+// One link in a menu: in-site routes go through the router, an app's own site
+// opens in a new tab.
+function MenuLink({ item, className, onGo, children }: { item: NavItem; className: string; onGo: () => void; children: ReactNode }) {
+  return item.external
+    ? <a className={className} href={item.href} target="_blank" rel="noopener noreferrer" onClick={onGo}>{children}</a>
+    : <Link className={className} to={item.href} onClick={onGo}>{children}</Link>;
+}
 
 export default function M2Nav({ active }: { active?: NavKey }) {
   const [open, setOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const servicesRef = useRef<HTMLDivElement>(null);
+  // Desktop: which panel is open. Phone drawer: which section is unfolded
+  // (the page you are on, else Services).
+  const [dd, setDd] = useState<NavSectionKey | null>(null);
+  const [fold, setFold] = useState<NavSectionKey | null>(NAV_SECTIONS.some(s => s.key === active) ? (active as NavSectionKey) : "services");
+  const navRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
 
@@ -54,10 +59,10 @@ export default function M2Nav({ active }: { active?: NavKey }) {
 
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
-      if (!servicesRef.current?.contains(event.target as Node)) setServicesOpen(false);
+      if (!navRef.current?.contains(event.target as Node)) setDd(null);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setServicesOpen(false);
+      if (event.key === "Escape") setDd(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
@@ -72,13 +77,37 @@ export default function M2Nav({ active }: { active?: NavKey }) {
       <header className="m2-nav">
         <a className="m2-skip" href="#main">Skip to content</a>
         <Link className="m2-logo-link" to="/" aria-label="Madrona Product Studio home"><MadronaLogo decorative /></Link>
-        <nav aria-label="Primary">
-          {LINKS.map((l) => l.key === "services" ? (
-            <div ref={servicesRef} className={`m2-nav-dd${servicesOpen ? " is-open" : ""}`} key={l.key} onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)} onBlur={(e) => { if (!servicesRef.current?.contains(e.relatedTarget as Node)) setServicesOpen(false); }}>
-              <button className={`m2-nav-dd-trigger${active === "services" ? " is-active" : ""}`} type="button" aria-expanded={servicesOpen} aria-controls="m2-nav-services" onClick={() => setServicesOpen(o => !o)}>Services <span className="m2-nav-caret" aria-hidden="true">⌄</span></button>
-              <div className="m2-nav-dd-menu" id="m2-nav-services">{SERVICE_LINKS.map(item => <Link to={item.href} key={item.href} tabIndex={servicesOpen ? 0 : -1} onClick={() => setServicesOpen(false)}>{item.label}</Link>)}<Link className="m2-nav-dd-all" to="/services" tabIndex={servicesOpen ? 0 : -1} onClick={() => setServicesOpen(false)}>All services <span aria-hidden="true">→</span></Link></div>
-            </div>
-          ) : <Link key={l.key} to={l.href} className={l.primary ? "is-primary" : undefined} aria-current={active === l.key ? "page" : undefined}>{l.label}</Link>)}
+        <nav ref={navRef} aria-label="Primary" onMouseLeave={() => setDd(null)} onBlur={(e) => { if (!navRef.current?.contains(e.relatedTarget as Node)) setDd(null); }}>
+          {LINKS.map((l) => {
+            const sec = NAV_SECTIONS.find(s => s.key === l.key);
+            if (!sec) return <Link key={l.key} to={l.href} className={l.primary ? "is-primary" : undefined} aria-current={active === l.key ? "page" : undefined} onMouseEnter={() => setDd(null)}>{l.label}</Link>;
+            const isOpen = dd === sec.key;
+            const close = () => setDd(null);
+            return (
+              <div className={`m2-nav-dd${isOpen ? " is-open" : ""}`} key={sec.key} onPointerEnter={(e) => { if (e.pointerType === "mouse") setDd(sec.key); }}>
+                <button className={`m2-nav-dd-trigger${active === sec.key ? " is-active" : ""}`} type="button" aria-expanded={isOpen} aria-controls={`m2-nav-${sec.key}`} onClick={() => setDd(o => (o === sec.key ? null : sec.key))}>{sec.label} <span className="m2-nav-caret" aria-hidden="true">⌄</span></button>
+                <div className="m2-nav-pop" id={`m2-nav-${sec.key}`}>
+                  <div className="m2-nav-panel">
+                    <div className="m2-nav-list">
+                      {sec.items.map(item => (
+                        <MenuLink item={item} className="m2-nav-row" key={item.title} onGo={close}>
+                          <span className="m2-nav-row-text"><strong>{item.title}</strong><span>{item.desc}</span></span>
+                          {item.tag ? <span className="m2-nav-tag">{item.tag}</span> : <span className="m2-nav-go" aria-hidden="true">→</span>}
+                        </MenuLink>
+                      ))}
+                      <Link className="m2-nav-all" to={sec.all.href} onClick={close}>{sec.all.label} <span aria-hidden="true">→</span></Link>
+                    </div>
+                    <Link className="m2-nav-feature" to={sec.feature.href} onClick={() => { ctaClick(sec.feature.cta, sec.feature.href, `nav-${sec.key}`)(); close(); }}>
+                      <span className="m2-nav-feature-kicker">{sec.feature.kicker}</span>
+                      <strong>{sec.feature.title}</strong>
+                      <span className="m2-nav-feature-desc">{sec.feature.desc}</span>
+                      <span className="m2-nav-feature-cta">{sec.feature.cta} <span aria-hidden="true">→</span></span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </nav>
         <SkySwitcher />
         <Link className="m2-button m2-nav-cta" to="/connect" onClick={ctaClick("Tell us about your project", "/connect", "nav")}>Tell us about your project</Link>
@@ -95,10 +124,24 @@ export default function M2Nav({ active }: { active?: NavKey }) {
           </button>
         </div>
         <nav className="m2-navmenu-links" aria-label="Menu">
-          <Link className="m2-navmenu-parent" to="/services" aria-current={active === "services" ? "page" : undefined} onClick={() => setOpen(false)}>Services</Link>
-          <div className="m2-navmenu-children">{SERVICE_LINKS.map(item => <Link to={item.href} key={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}</div>
-          <Link className="m2-navmenu-parent" to="/apps" aria-current={active === "apps" ? "page" : undefined} onClick={() => setOpen(false)}>Apps</Link>
-          <Link className="m2-navmenu-parent" to="/resources" aria-current={active === "resources" ? "page" : undefined} onClick={() => setOpen(false)}>Resources</Link>
+          {NAV_SECTIONS.map(sec => {
+            const isOpen = fold === sec.key;
+            return (
+              <div className={`m2-navmenu-sec${isOpen ? " is-open" : ""}`} key={sec.key}>
+                <button type="button" className={`m2-navmenu-parent m2-navmenu-toggle${active === sec.key ? " is-active" : ""}`} aria-expanded={isOpen} aria-controls={`m2-navmenu-${sec.key}`} onClick={() => setFold(f => (f === sec.key ? null : sec.key))}>
+                  {sec.label}<span className="m2-navmenu-sign" aria-hidden="true" />
+                </button>
+                <div className="m2-navmenu-fold" id={`m2-navmenu-${sec.key}`} inert={!isOpen}>
+                  <div>
+                    {sec.items.map(item => (
+                      <MenuLink item={item} className="m2-navmenu-row" key={item.title} onGo={() => setOpen(false)}><strong>{item.title}</strong><span>{item.desc}</span></MenuLink>
+                    ))}
+                    <Link className="m2-navmenu-all" to={sec.all.href} onClick={() => setOpen(false)}>{sec.all.label} <span aria-hidden="true">→</span></Link>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
           <Link className="m2-navmenu-parent" to="/about" aria-current={active === "about" ? "page" : undefined} onClick={() => setOpen(false)}>About</Link>
           <button type="button" className="m2-navmenu-parent m2-navmenu-ask" onClick={() => { setOpen(false); openAsk(); }}>Ask a question</button>
         </nav>
