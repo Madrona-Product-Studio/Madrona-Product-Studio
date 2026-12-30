@@ -16,6 +16,7 @@
         { "type": "li", "text": "Replace everything in [brackets] with your details." },
         { "type": "li", "text": "Paste in real examples when a prompt asks for them. A few past emails or quotes teach it your voice faster than any description." },
         { "type": "li", "text": "Read every result before you send or save it. These prompts draft; you decide." },
+        { "type": "li", "text": "Mind what you paste. Customer emails and sales exports hold private details, so use a business plan and check its data settings first, or take out names and account numbers." },
         { "type": "li", "text": "Keep the ones that work in a note, so next time is one paste away." }
       ]
     },
