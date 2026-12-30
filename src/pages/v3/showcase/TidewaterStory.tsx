@@ -48,9 +48,9 @@ const SITE_SIZES = "(max-width: 600px) 92vw, 620px";
 const THUMB_SIZES = "(max-width: 600px) 44vw, 200px";
 
 export function TidewaterStory() {
-  const { ref, beat, round, playing, reduced } = useBeats<HTMLElement>("brand");
+  const { ref, beat, round, playing, reduced, go, timed } = useBeats<HTMLElement>("brand");
   return <article ref={ref} className={doorClass(`tw is-beat-${beat}`, { playing, reduced })} aria-label="Tidewater, an example build: its brand, and the website built on it">
-    <DoorBar mark={<HutMark className="tw-bar-mark" />} name="Tidewater" kind="Floating sauna" steps={STEPS} beat={beat} />
+    <DoorBar mark={<HutMark className="tw-bar-mark" />} name="Tidewater" kind="Floating sauna" steps={STEPS} beat={beat} go={go} timed={timed} />
     <div key={round} className="tw-body">
     {/* Beat 1: the search for a mark (only seen while it plays). */}
     <div className="tw-search" aria-hidden="true">

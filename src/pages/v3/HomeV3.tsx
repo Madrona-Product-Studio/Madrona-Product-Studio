@@ -137,7 +137,7 @@ export default function HomeV3() {
           then they run every week and a person approves what matters. The
           window is the same story: the sort, then the week it produces. */}
       <Spread id="business" n="01" kicker="AI & automation"
-        headline="Short on people? Make the team you have get more done."
+        headline="Short on people? Give your team some of their week back."
         body="We look at your week with you and pick the few jobs AI should take on. We set them up on the tools you already use and show your team how to run them. A person still approves anything that matters."
         makes={AI_STEPS} makesLabel="How it goes"
         links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & automation" route={ai.route} source="home-business" />}

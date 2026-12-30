@@ -9,11 +9,17 @@
 .v3 .dw-lockup b{font-family:var(--dw-wordmark,Inter,sans-serif);font-size:17px;font-weight:700;line-height:1;white-space:nowrap;text-transform:none;color:var(--dw-ink)}
 .dw-lockup small{font-size:10.5px;font-weight:700;letter-spacing:.12em!important;text-transform:uppercase;white-space:nowrap;color:var(--dw-done)}
 .dw-steps{list-style:none;margin:0;padding:0;display:flex;gap:4px}
-.v3 .dw-steps li{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 6px;border-radius:999px;font-size:12.5px;font-weight:600;text-transform:none;color:var(--dw-muted);transition:background-color .35s ease,color .35s ease}
-.dw-steps li span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid currentColor}
-.dw-steps li.is-done{color:var(--dw-done)}
-.dw-steps li.is-now{background:var(--dw-accent);color:#fff}
-.dw-steps li.is-now span{border-color:rgba(255,255,255,.6)}
+.v3 .dw-steps li{display:flex}
+.v3 .dw-steps button{position:relative;overflow:hidden;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 6px;border:0;border-radius:999px;background:none;font:600 12.5px/1.2 Inter,sans-serif;text-transform:none;color:var(--dw-muted);cursor:pointer;transition:background-color .35s ease,color .35s ease}
+.v3 .dw-steps button:hover{background:color-mix(in srgb,var(--dw-accent) 12%,transparent);color:var(--dw-ink)}
+.v3 .dw-steps button:focus-visible{outline:2px solid var(--dw-accent);outline-offset:2px}
+.dw-steps button span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid currentColor}
+.v3 .dw-steps li.is-done button{color:var(--dw-done)}
+.v3 .dw-steps li.is-now button{background:var(--dw-accent);color:#fff}
+.dw-steps li.is-now button span{border-color:rgba(255,255,255,.6)}
+/* the current step fills as its time runs */
+.dw-step-time{position:absolute;inset:auto 0 0 0;height:3px;background:rgba(255,255,255,.55);transform-origin:0 50%;animation:dw-step-time var(--dw-hold,6s) linear both}
+@keyframes dw-step-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 .dw-photo{aspect-ratio:16/3.4;overflow:hidden;background:var(--dw-line)}
 .dw-photo img{display:block;width:100%;height:100%;object-fit:cover}
@@ -33,9 +39,9 @@
 
 @media (max-width:600px){
   .dw-lockup small{display:none}
-  .dw-steps li:not(.is-now){font-size:0!important;gap:0;padding:4px}
-  .dw-steps li:not(.is-now) span{font-size:11px}
-  .dw-steps li.is-now{padding:4px 9px 4px 4px;font-size:12px;gap:5px}
+  .v3 .dw-steps li:not(.is-now) button{font-size:0;gap:0;padding:4px;min-width:36px;min-height:36px;justify-content:center}
+  .v3 .dw-steps li:not(.is-now) button span{font-size:11px}
+  .v3 .dw-steps li.is-now button{padding:4px 9px 4px 4px;font-size:12px;gap:5px;min-height:36px}
   .dw-photo{aspect-ratio:16/5.5}
   .dw-pane{padding:12px 14px}
   .dw-note{flex-direction:column;gap:4px}
