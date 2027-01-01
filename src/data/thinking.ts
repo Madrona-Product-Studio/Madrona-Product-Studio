@@ -97,7 +97,7 @@ export const thinkingEntries: ThinkingEntry[] = [
     date: dated("/thinking/under-the-hood"),
     type: "Artifact",
     title: "The engine behind everything we ship",
-    excerpt: "Hard-won product judgment, encoded into a platform every project inherits, held to the same gates, and compounding with every launch.",
+    excerpt: "Hard-won product judgment, encoded into a platform every project draws on, held to the same gates, and compounding with every launch.",
     href: "/thinking/under-the-hood",
     motif: "modules",
     bc: { arrangement: "cut", motif: "rings", buried: true },

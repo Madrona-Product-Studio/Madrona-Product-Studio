@@ -696,7 +696,7 @@
     },
     {
       "type": "p",
-      "text": "Fifteen years of product judgment, encoded into a platform every project inherits. AI is the power tool; the engine is the judgment it executes. Every launch teaches it something new."
+      "text": "Fifteen years of product judgment, encoded into a platform every project draws on. AI is the power tool; the engine is the judgment it executes. Every launch teaches it something new."
     },
     {
       "type": "p",
@@ -704,7 +704,7 @@
     },
     {
       "type": "p",
-      "text": "A new product starts dialed-in on day one, passes the same gates as every app before it, and what it teaches us hardens the engine for the next one."
+      "text": "A new product starts from what the last ones figured out, passes the same gates as every app before it, and what it teaches us hardens the engine for the next one."
     },
     {
       "type": "p",
@@ -716,7 +716,7 @@
     },
     {
       "type": "p",
-      "text": "A new app composes the platform: design system, integrations, standards pre-wired."
+      "text": "A new app starts from what the last ones proved: a design system we like, integrations that already work, standards written down."
     },
     {
       "type": "h3",
@@ -724,7 +724,7 @@
     },
     {
       "type": "p",
-      "text": "Product work on proven parts: auth, data, AI, payments, email come from the shelf, not from scratch."
+      "text": "Product work on proven parts: auth, data, AI, payments, email are pulled from the app that does each one best, not written from scratch."
     },
     {
       "type": "h3",
@@ -752,7 +752,7 @@
     },
     {
       "type": "p",
-      "text": "The platform, underneath everything. madrona-studio, one repository."
+      "text": "The platform every project draws on. madrona-studio, one repository."
     },
     {
       "type": "li",
@@ -760,7 +760,7 @@
     },
     {
       "type": "li",
-      "text": "Capabilities: 11 integration playbooks proven in shipped apps."
+      "text": "Capabilities: 10 integration playbooks proven in shipped apps."
     },
     {
       "type": "li",
@@ -784,11 +784,11 @@
     },
     {
       "type": "p",
-      "text": "Every product we ship sits on the same five layers. That is why a new one starts at the studio's craft bar instead of from zero, and why each launch makes the ground more solid."
+      "text": "Every product we ship draws on the same five layers. Not every app uses every layer, and the older ones predate some of them. What every project does pass through is the skills and the gates. That is why a new one starts at the studio's craft bar instead of from zero, and why each launch makes the ground more solid."
     },
     {
       "type": "p",
-      "text": "When we build for a client, their product stands on the same ground. The engine is part of what we leave behind."
+      "text": "When we build for a client, their product goes through the same skills and gates. The engine is part of what we leave behind."
     },
     {
       "type": "h3",
@@ -804,7 +804,7 @@
     },
     {
       "type": "p",
-      "text": "Eleven integration playbooks, each documented from a shipped app: auth, database, AI, email, maps, payments, analytics, observability. Proven in production, not in theory."
+      "text": "Ten integration playbooks, each documented from a shipped app: auth, database, AI, email, maps, payments, analytics, observability. Proven in production, not in theory."
     },
     {
       "type": "h3",
@@ -812,7 +812,7 @@
     },
     {
       "type": "p",
-      "text": "Hardened server code harvested from real products: rate limiting that fails safe, streaming AI with caching, auth that fails closed. Tested, versioned, vendored into every app."
+      "text": "Hardened server code harvested from real products: rate limiting that fails safe, streaming AI with caching, auth that fails closed. Tested, versioned, copied into the apps that need them."
     },
     {
       "type": "h3",
@@ -820,7 +820,7 @@
     },
     {
       "type": "p",
-      "text": "How we build, written down: SEO, security, accessibility, testing, performance, CI. New apps inherit them instead of rediscovering them. The craft bar, enforced."
+      "text": "How we build, written down: SEO, security, accessibility, testing, performance, CI. Written once instead of rediscovered per app. The craft bar, enforced."
     },
     {
       "type": "h3",
@@ -828,7 +828,7 @@
     },
     {
       "type": "p",
-      "text": "Twenty-plus dated findings banked from real launches, folded back into the playbooks. The engine gets smarter with every product. What AI alone can never fake."
+      "text": "More than fifty dated findings banked from real launches, folded back into the playbooks. The engine gets smarter with every product. What AI alone can never fake."
     },
     {
       "type": "h3",
@@ -844,7 +844,7 @@
     },
     {
       "type": "p",
-      "text": "Animation is a design decision: distinct options built, compared live, and held to a ten-point bar."
+      "text": "Animation is a design decision: distinct options built and compared live before one ships."
     },
     {
       "type": "h3",
@@ -860,7 +860,7 @@
     },
     {
       "type": "p",
-      "text": "One of twenty-plus dated findings, each banked after a real launch and folded back into the checklist every new product inherits. This one cost us a late night; now it is a gate nothing gets past."
+      "text": "One of more than fifty dated findings, each banked after a real launch and folded back into the checklist we run before anything is shared. This one cost us a late night; now it is a gate nothing gets past."
     },
     {
       "type": "h2",
@@ -876,7 +876,7 @@
     },
     {
       "type": "p",
-      "text": "A template every new app copies on day one: strict TypeScript, tests, CI, accessibility, security headers, SEO, and a performance budget, pre-wired and verified green before the first feature exists. Standards inherited, not rediscovered."
+      "text": "A starter template a new app can copy on day one: strict TypeScript, tests, CI, accessibility, security headers, SEO, and a performance budget, verified green before the first feature exists. Most of our shipped apps predate it, so the skills and gates carry the bar for those. Standards built in, not rediscovered."
     },
     {
       "type": "h3",
