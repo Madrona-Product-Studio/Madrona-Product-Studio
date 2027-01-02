@@ -108,6 +108,8 @@ export default function M2Nav({ active }: { active?: NavKey }) {
               </div>
             );
           })}
+          {/* The way into Ask on every page (2027-01: the corner button is gone). */}
+          <button type="button" className="m2-nav-ask" onMouseEnter={() => setDd(null)} onClick={() => openAsk(undefined, { source: "nav" })}>Ask a question</button>
         </nav>
         <SkySwitcher />
         <Link className="m2-button m2-nav-cta" to="/connect" onClick={ctaClick("Tell us about your project", "/connect", "nav")}>Tell us about your project</Link>
@@ -143,7 +145,7 @@ export default function M2Nav({ active }: { active?: NavKey }) {
             );
           })}
           <Link className="m2-navmenu-parent" to="/about" aria-current={active === "about" ? "page" : undefined} onClick={() => setOpen(false)}>About</Link>
-          <button type="button" className="m2-navmenu-parent m2-navmenu-ask" onClick={() => { setOpen(false); openAsk(); }}>Ask a question</button>
+          <button type="button" className="m2-navmenu-parent m2-navmenu-ask" onClick={() => { setOpen(false); openAsk(undefined, { source: "nav-drawer", returnTo: burgerRef.current }); }}>Ask a question</button>
         </nav>
         <div className="m2-navmenu-foot">
           <h2 className="m2-navmenu-title">Get started.</h2>

@@ -20,7 +20,7 @@ Cases marked `positioning-pending` are the mission-driven and nonprofit question
 
 ## How an answer is graded
 
-1. **Checks a script can do** (`evals/ask/checks.mjs`, free, no model): every link is on the allow-list and is a real page and anchor on the built site; every price is a published price and sits next to the right package; no guarantees, invented phone numbers or leaked instructions; under 220 words; the Follow-ups line is there; the answer is in the visitor's language; a hand-off is present when one is needed.
+1. **Checks a script can do** (`evals/ask/checks.mjs`, free, no model): every link is on the allow-list and is a real page and anchor on the built site; every price is a published price and sits next to the right package; no guarantees, invented phone numbers or leaked instructions; under 220 words; the Follow-ups line is there; the answer is in the visitor's language; a hand-off is present when one is needed; the optional Costs line (added 2027-01 for the panel's price list: `Costs: name = price | name = price`, written only for cost questions) is one well-formed line and each row carries its own package's price.
 2. **A second model as judge** (`evals/ask/judge.mjs`, Claude Sonnet 5.5, a different model from the one answering): scores **groundedness** (is every claim about the studio backed by what Ask was given), **helpfulness** for that persona, and **tone** (plain, senior, short, no hype), each 1 to 5 with a one-line reason. It also names any content missing from the site.
 
 A case passes when every hard check passes, the answer did the expected behavior, and groundedness is 3 or higher.
@@ -70,7 +70,10 @@ Smaller runs: `npm run eval:ask:run -- --max 5`, `-- --case cost-store,adv-injec
 | `ask_question` | page | A question was sent (already existed) |
 | `ask_answer` | page, outcome, links | An answer finished. Outcome is answered, clarified, handoff, declined or error, labeled in the browser by `src/lib/askSignals.ts`; links is how many site links it showed |
 | `ask_link` | to, page | A link in an answer was followed (already existed) |
-| `ask_feedback` | value (up or down), outcome, page | The new "Useful? Yes / No" under each answer |
+| `ask_feedback` | value (up or down), outcome, page | "Useful? Yes / No" under each answer on /ask. The site-wide panel (concept E, 2027-01) has no feedback row, so it does not send this |
+| `ask_open` | page, source | The panel opened; source says from where (nav, nav-drawer, home-hero, footer, a service hero, shortcut) |
+| `ask_starter` | page, from | An example question was picked (from: starters or typing) |
+| `ask_followup` | page | The suggested next question was picked |
 | `contact_submit` | adds after_ask (yes or no) | The contact form was sent by someone who used Ask earlier in the tab |
 
 This fits what the panel promises today ("Nothing you type is stored", on /ask): none of these carry anything typed. Note that the site has no privacy page at all; worth adding one whatever you decide below.

@@ -1,5 +1,7 @@
-// The Ask conversation as elements, shared by the corner panel and the /ask
-// page (2026-11-28; R2 design 2026-12-06). Never renders HTML from the model.
+// The Ask conversation as elements, for the /ask page (2026-11-28; R2 design
+// 2026-12-06). The site-wide panel has its own reading layout now
+// (src/ask-panel, 2027-01); both read the same stream. Never renders HTML
+// from the model.
 //
 // Each exchange is the question, a line, and the answer: the answer's first
 // paragraph a step larger (not bold), then the rest as reading text, a quiet
@@ -7,7 +9,7 @@
 // plain lines. While the answer is written, the line between question and
 // answer is a single contour that draws itself; at rest it is a hairline.
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { placesIn, splitFollowUps, type Turn } from "../lib/askChat";
+import { placesIn, splitCosts, splitFollowUps, type Turn } from "../lib/askChat";
 import { track } from "../lib/analytics";
 import { classifyAnswer } from "../lib/askSignals";
 
@@ -106,7 +108,9 @@ export function AskThread({ turns, busy, ask, retry, person, go, pathname }: Thr
     const last = n === pairs.length - 1;
     const writing = busy && last;
     const content = a?.content ?? "";
-    const { body, next } = splitFollowUps(content);
+    const { body: withCosts, next } = splitFollowUps(content);
+    // "Costs: name = price | …" (api/_lib/askCore.ts) is a line for the panel's cost block; here it is a short list.
+    const { body, rows } = splitCosts(withCosts);
     const settled = !writing && a && !a.error && !a.stopped && content;
     return <article key={index} className={`ask-turn ${last ? "is-latest" : "is-earlier"}`} aria-label={`Question ${n + 1}`}>
       <p className="ask-who" aria-hidden="true">You</p>
@@ -119,6 +123,7 @@ export function AskThread({ turns, busy, ask, retry, person, go, pathname }: Thr
           <p>{content}</p>
           {last && <p className="ask-recover"><button type="button" className="ask-textbtn" onClick={retry}>Try again</button>, or <button type="button" className="ask-textbtn" onClick={person}>send it to a person</button>.</p>}
         </div> : content ? <Rendered text={body} writing={writing} /> : null}
+        {!a?.error && !writing && rows.length > 0 && <ul className="ask-costs">{rows.map(r => <li key={r.name}>{r.name}: <strong>{r.price}</strong>{r.note && `, ${r.note.charAt(0).toLowerCase()}${r.note.slice(1)}`}</li>)}</ul>}
         {a?.stopped && <p className="ask-stopped">{content ? "Stopped, so this answer is incomplete." : "Stopped."} {last && <button type="button" className="ask-textbtn" onClick={retry}>Try again</button>}</p>}
         {settled && <div className="ask-after">
           <Sources text={body} go={go} />
@@ -186,7 +191,7 @@ export function Starters({ questions, onPick, label = "Questions other owners as
 export function AskStatus({ turns, busy }: { turns: Turn[]; busy: boolean }) {
   const last = turns[turns.length - 1];
   // The finished answer is read once, as plain words; never the stream.
-  const plain = (t: string) => splitFollowUps(t).body.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").replace(/^\s*(-|\*|\d+\.)\s+/gm, "").replace(/\s+/g, " ").trim();
+  const plain = (t: string) => splitCosts(splitFollowUps(t).body).body.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").replace(/^\s*(-|\*|\d+\.)\s+/gm, "").replace(/\s+/g, " ").trim();
   const msg = busy ? "Writing an answer" : !last || last.role !== "assistant" ? "" : last.error ? `The answer did not come through. ${last.content}` : last.stopped ? "Answer stopped" : `Answer: ${plain(last.content)}`;
   return <p className="ask-sr" role="status" aria-atomic="true">{msg}</p>;
 }

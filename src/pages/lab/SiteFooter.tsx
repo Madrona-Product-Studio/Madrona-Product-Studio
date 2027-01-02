@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import MadronaLogo from "./MadronaLogo";
 import { track, ctaClick } from "../../lib/analytics";
+import { openAsk } from "../../lib/ask";
 
 const EMAIL = "hello@madronaproduct.com";
 const CONTACT = "/connect";
@@ -67,6 +68,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
             <Link to="/about">About</Link>
             <Link to="/ai-opportunities">AI assessment</Link>
             <Link to="/connect">Contact</Link>
+            <button type="button" className="m2-fc-ask" onClick={() => openAsk(undefined, { source: "footer" })}>Ask a question</button>
           </nav>
           <div className="m2-fc-contact">
             <a href={`mailto:${EMAIL}`} onClick={() => track("email_click", { source: "footer" })}>{EMAIL}</a>

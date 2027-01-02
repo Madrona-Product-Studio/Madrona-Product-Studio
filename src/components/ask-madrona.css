@@ -1,11 +1,9 @@
-/* Ask Madrona (R2, 2026-12-06): the corner button, the panel, and the parts
-   of the conversation shared with /ask (AskThread.tsx).
+/* Ask Madrona on /ask (R2, 2026-12-06): the parts of the conversation
+   (AskThread.tsx). The site-wide panel moved to src/ask-panel in 2027-01 and
+   carries its own styles (ask-panel.css); the corner button is gone.
    - Type: Atkinson Hyperlegible Next, for the Ask surfaces only (Charlie's
      pick). Self-hosted latin subset, variable 200 to 800. font-display: swap,
      and warmAskFont() fetches it when Ask is about to open.
-   - The panel is a light island under every sky, with the day ramp pinned
-     inside (CLAUDE.md, "frames are light islands"). The button is an action,
-     so it wears the opposite ground.
    - The one orange: the contour line while an answer is written. */
 @font-face{
   font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;
@@ -16,23 +14,15 @@
 /* ---------- shared: the Ask type scale and the parts of a conversation.
    Colours come from --ask-* so the panel (pinned day) and /ask (the sky)
    can each supply their own. */
-.ask,.askp{
+.askp{
   --ask-ff:"Atkinson Hyperlegible Next",Inter,ui-sans-serif,system-ui,sans-serif;
   --ask-out:cubic-bezier(.23,1,.32,1);
 }
-.ask{
-  --ask-ink:#1a1714;--ask-ink70:#403a33;--ask-muted:#766d62;--ask-line:rgba(26,23,20,.14);--ask-soft:rgba(26,23,20,.08);
-  --ask-paper:#fdfcfa;--ask-orange:#E55728;--ask-action:#2F3135;--ask-action-ink:#F7EDE4;
-  --ask-fab-bg:#2F3135;--ask-fab-fg:#F7EDE4;
-  position:fixed;right:20px;bottom:20px;z-index:55;
-}
-[data-theme="night"] .ask,[data-theme="dusk"] .ask{--ask-fab-bg:#F7EDE4;--ask-fab-fg:#2F3135}
-
 .ask-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
-.ask-panel,.askp-ask{font-family:var(--ask-ff);font-feature-settings:"kern" 1;-webkit-font-smoothing:antialiased;color:var(--ask-ink)}
-.ask-panel p,.ask-panel h2,.ask-panel h3,.askp-ask p,.askp-ask h3{margin:0}
-.ask-panel :focus-visible,.askp-ask :focus-visible{outline:2px solid var(--ask-orange);outline-offset:3px;border-radius:3px}
-.ask-panel button,.askp-ask button{font-family:var(--ask-ff)}
+.askp-ask{font-family:var(--ask-ff);font-feature-settings:"kern" 1;-webkit-font-smoothing:antialiased;color:var(--ask-ink)}
+.askp-ask p,.askp-ask h3{margin:0}
+.askp-ask :focus-visible{outline:2px solid var(--ask-orange);outline-offset:3px;border-radius:3px}
+.askp-ask button{font-family:var(--ask-ff)}
 .ask-small{font-size:14px;line-height:1.5;color:var(--ask-muted)}
 .ask-textbtn,.ask-link{padding:0;border:0;background:none;font:inherit;color:var(--ask-ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer;transition:text-decoration-color 180ms ease}
 .ask-textbtn:hover,.ask-link:hover{text-decoration-color:currentColor}
@@ -89,60 +79,13 @@
 .ask-stopped{margin-top:12px;font-size:14px;color:var(--ask-muted)}
 .ask-stopped .ask-textbtn{color:var(--ask-ink)}
 
-/* ---------- the corner button */
-.ask-fab{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--ask-fab-bg);color:var(--ask-fab-fg);font:600 14px/1 Inter,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 6px 22px rgba(26,23,20,.22);transition:transform 160ms var(--ask-out),box-shadow 160ms ease}
-.ask-fab:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(26,23,20,.26)}
-.ask-fab:active{transform:scale(.97)}
-.ask-fab:focus-visible{outline:2px solid var(--ask-orange);outline-offset:2px}
-.ask-fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ask-fab .ask-fab-dot{fill:var(--ask-orange);stroke:none}
-.ask-fab-shut{display:none}
-.ask.is-open .ask-fab{padding:0;width:46px;justify-content:center}
-.ask.is-open .ask-fab-open,.ask.is-open .ask-fab-label{display:none}
-.ask.is-open .ask-fab-shut{display:block}
-
-/* ---------- the panel */
-.ask-panel{position:absolute;right:0;bottom:58px;display:flex;flex-direction:column;width:min(440px,calc(100vw - 32px));height:min(700px,calc(100dvh - 120px));overflow:hidden;border:1px solid rgba(26,23,20,.12);border-radius:14px;background:var(--ask-paper);box-shadow:0 1px 1px rgba(26,23,20,.04),0 20px 50px -18px rgba(26,23,20,.3);transform-origin:100% 100%;animation:ask-in 300ms var(--ask-out)}
-.ask-panel[hidden]{display:none}
-.ask-panel.is-fresh{height:auto;max-height:calc(100dvh - 120px)}
-@keyframes ask-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.ask-head{display:flex;align-items:center;gap:10px;padding:12px 10px 4px 24px}
-.ask-frond{display:block;flex:none;width:26px;height:26px}
-.ask-head-title{font:500 17px/1.2 var(--ask-ff);letter-spacing:.002em;color:var(--ask-ink)}
-.ask-head-title:focus{outline:none}
-.ask-full{margin-left:auto;font-size:14px;color:var(--ask-ink70);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:4px}
-.ask-full:hover{color:var(--ask-ink);text-decoration-color:currentColor}
-.ask-close{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--ask-muted);cursor:pointer;transition:background-color 160ms ease,color 160ms ease}
-.ask-close:hover{background:var(--ask-soft);color:var(--ask-ink)}
-.ask-close svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.ask-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 28px 32px}
-.ask-panel.is-fresh .ask-log{flex:none}
-.ask-panel.is-asked .ask-log{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
-.ask-intro{margin:0 0 22px!important;max-width:34ch;font:400 17px/1.62 var(--ask-ff);color:var(--ask-ink70);text-wrap:pretty}
-.ask-start-form{margin-bottom:24px}
-.ask-disclose{margin-top:10px!important}
-.ask-dock{padding:8px 28px 14px;background:var(--ask-paper)}
+@keyframes ask-fade{from{opacity:0}}
 .ask-dock-row{display:flex;gap:20px;margin-top:8px!important}
 .ask-dock-row .ask-textbtn{color:var(--ask-ink70);min-height:28px}
-.ask-scrim{position:fixed;inset:0;background:rgba(26,23,20,.34);animation:ask-fade 260ms ease both}
-@keyframes ask-fade{from{opacity:0}}
-
-/* ---------- phones: a sheet from the bottom, reached from the menu */
-@media (max-width:600px){
-  .ask{right:14px;bottom:14px}
-  .ask-fab{display:none}
-  .ask-panel{position:fixed;left:0;right:0;bottom:0;top:40px;width:auto;height:auto;max-height:none;border-width:1px 0 0;border-radius:20px 20px 0 0;animation:ask-up 360ms cubic-bezier(.32,.72,0,1)}
-  .ask-panel.is-fresh{top:auto;max-height:calc(100dvh - 40px)}
-  .ask-panel::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(26,23,20,.16)}
-  .ask-head{padding:20px 8px 4px 22px}
-  .ask-log{padding:14px 22px 30px}
-  .ask-dock{padding:8px 18px calc(14px + env(safe-area-inset-bottom))}
-}
-@keyframes ask-up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
 
 @media (prefers-reduced-motion:reduce){
-  .ask-panel,.ask-scrim,.ask-after,.ask-caret{animation:none}
-  .ask-fab,.ask-send,.ask-field,.ask-textbtn{transition:none}
+  .ask-after,.ask-caret{animation:none}
+  .ask-send,.ask-field,.ask-textbtn{transition:none}
   /* a still hairline and a plain word, instead of the drawing line */
   .ask-contour{height:1px;margin:16px 0 18px;background:var(--ask-soft)}
   .ask-contour path{display:none}
@@ -150,11 +93,11 @@
 }
 
 /* ---------- held against page styles (v3.css sets h3, p and links on /ask) */
-:is(.ask-panel,.askp-ask) .ask-q{margin:0;font:350 17px/1.5 var(--ask-ff);letter-spacing:0;color:var(--ask-ink70)}
-:is(.ask-panel,.askp-ask) .ask-a p{font-family:var(--ask-ff)}
-:is(.ask-panel,.askp-ask) .ask-a .ask-lead{font-size:21px;line-height:1.42;color:var(--ask-ink)}
-:is(.ask-panel,.askp-ask) :is(.ask-link,.ask-textbtn){color:var(--ask-ink);font-weight:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
-:is(.ask-panel,.askp-ask) .ask-sources .ask-link{color:var(--ask-ink70)}
+.askp-ask .ask-q{margin:0;font:350 17px/1.5 var(--ask-ff);letter-spacing:0;color:var(--ask-ink70)}
+.askp-ask .ask-a p{font-family:var(--ask-ff)}
+.askp-ask .ask-a .ask-lead{font-size:21px;line-height:1.42;color:var(--ask-ink)}
+.askp-ask :is(.ask-link,.ask-textbtn){color:var(--ask-ink);font-weight:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
+.askp-ask .ask-sources .ask-link{color:var(--ask-ink70)}
 .ask-a .ask-next li{padding-left:0;margin:0}
 .ask-a .ask-next li::before{display:none}
 .ask-a>.ask-open{margin-bottom:14px}
@@ -163,33 +106,30 @@
    multi-turn answers): a small quiet label over each side, the question in
    the secondary ink, a hairline between turns, earlier turns a step quieter,
    and the follow-up field set apart at the bottom with a stronger line. */
-:is(.ask-panel,.askp-ask) .ask-who{margin:0 0 4px;font:500 13px/1.3 var(--ask-ff);letter-spacing:.01em;color:var(--ask-muted)}
-:is(.ask-panel,.askp-ask) .ask-rule,:is(.ask-panel,.askp-ask) .ask-contour{margin:14px 0 14px}
-:is(.ask-panel,.askp-ask) .ask-turn+.ask-turn{margin-top:28px;padding-top:24px;border-top:1px solid var(--ask-line)}
-:is(.ask-panel,.askp-ask) .ask-turn.is-earlier .ask-a .ask-lead{font-size:19px;color:var(--ask-ink70)}
-:is(.ask-panel,.askp-ask) .ask-turn.is-earlier .ask-a{color:var(--ask-muted)}
-:is(.ask-panel,.askp-ask) .ask-turn.is-earlier .ask-a strong{color:var(--ask-ink70)}
+.askp-ask .ask-who{margin:0 0 4px;font:500 13px/1.3 var(--ask-ff);letter-spacing:.01em;color:var(--ask-muted)}
+.askp-ask .ask-rule,.askp-ask .ask-contour{margin:14px 0 14px}
+.askp-ask .ask-turn+.ask-turn{margin-top:28px;padding-top:24px;border-top:1px solid var(--ask-line)}
+.askp-ask .ask-turn.is-earlier .ask-a .ask-lead{font-size:19px;color:var(--ask-ink70)}
+.askp-ask .ask-turn.is-earlier .ask-a{color:var(--ask-muted)}
+.askp-ask .ask-turn.is-earlier .ask-a strong{color:var(--ask-ink70)}
 /* the place to type next */
-.ask-dock{border-top:1px solid var(--ask-line);padding-top:12px}
 .askp-dock{border-top:1px solid var(--v3-line)}
-:is(.ask-panel,.askp-ask) .ask-field{border-bottom-color:color-mix(in srgb,var(--ask-ink) 34%,transparent)}
-:is(.ask-panel,.askp-ask) .ask-field:focus-within{border-bottom-color:var(--ask-ink);box-shadow:0 1px 0 var(--ask-ink)}
+.askp-ask .ask-field{border-bottom-color:color-mix(in srgb,var(--ask-ink) 34%,transparent)}
+.askp-ask .ask-field:focus-within{border-bottom-color:var(--ask-ink);box-shadow:0 1px 0 var(--ask-ink)}
 
 /* ---------- critic pass on the build (2026-12-06) */
-/* one close control: the corner button steps aside while the panel is open */
-.ask.is-open .ask-fab{display:none}
 /* the question reads as the visitor's: a touch heavier, in the secondary ink */
-:is(.ask-panel,.askp-ask) .ask-q{font-weight:500}
+.askp-ask .ask-q{font-weight:500}
 /* the answer keeps one colour on every turn; earlier turns only drop the lead a step */
-:is(.ask-panel,.askp-ask) .ask-turn.is-earlier .ask-a{color:var(--ask-ink70)}
-:is(.ask-panel,.askp-ask) .ask-turn.is-earlier .ask-a .ask-lead{color:var(--ask-ink)}
+.askp-ask .ask-turn.is-earlier .ask-a{color:var(--ask-ink70)}
+.askp-ask .ask-turn.is-earlier .ask-a .ask-lead{color:var(--ask-ink)}
 /* a turn ends with more room and a firmer line than the one inside it */
-:is(.ask-panel,.askp-ask) .ask-turn+.ask-turn{margin-top:34px;padding-top:28px;border-top-color:color-mix(in srgb,var(--ask-ink) 22%,transparent)}
+.askp-ask .ask-turn+.ask-turn{margin-top:34px;padding-top:28px;border-top-color:color-mix(in srgb,var(--ask-ink) 22%,transparent)}
 /* starters and next questions say they can be tapped: a quiet arrow */
 :is(.ask-starters,.ask-next ul) button{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 :is(.ask-starters,.ask-next ul) button::after{content:"→";flex:none;color:var(--ask-muted);transition:transform 180ms var(--ask-out),color 180ms ease}
 :is(.ask-starters,.ask-next ul) button:hover::after{color:var(--ask-ink);transform:translateX(2px)}
-:is(.ask-panel,.askp-ask) .ask-next button{color:var(--ask-ink70)}
+.askp-ask .ask-next button{color:var(--ask-ink70)}
 /* disabled text buttons keep their contrast */
 .ask-textbtn:disabled{opacity:1;color:var(--ask-muted);text-decoration:none}
 @media (prefers-reduced-motion:reduce){:is(.ask-starters,.ask-next ul) button::after{transition:none}}
@@ -198,16 +138,16 @@
    pinned, nothing moves by itself; "More below" when the answer runs on. */
 .ask-more{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1px solid var(--ask-line);border-radius:999px;background:var(--ask-paper);color:var(--ask-ink70);font:500 14px/1 var(--ask-ff);cursor:pointer;box-shadow:0 4px 14px rgba(26,23,20,.08);animation:ask-fade 200ms ease both}
 .ask-more:hover{color:var(--ask-ink);border-color:color-mix(in srgb,var(--ask-ink) 30%,transparent)}
-.ask-dock{position:relative}
-.ask-panel .ask-more{position:relative;left:auto;bottom:auto;transform:none;align-self:center;margin:-46px 0 10px;z-index:1}
 .askp-ask .ask-more{position:sticky;bottom:120px;align-self:center;margin:-46px 0 10px;z-index:2}
-@media (max-width:600px){
-  .ask-panel{bottom:var(--ask-kb,0px)}
-}
 @media (prefers-reduced-motion:reduce){.ask-more{animation:none}}
 
 /* ---------- Was this useful? (2026-12-06; set in the R2 type 2026-12-12):
    one quiet line under the latest answer's sources, in the small muted size,
    with the same text buttons the rest of the panel uses. */
 .ask-feedback{display:flex;align-items:center;gap:14px;min-height:28px;margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--ask-muted)}
-:is(.ask-panel,.askp-ask) .ask-feedback .ask-textbtn{min-height:28px;color:var(--ask-ink70)}
+.askp-ask .ask-feedback .ask-textbtn{min-height:28px;color:var(--ask-ink70)}
+
+/* ---------- the cost rows an answer may end with (2027-01): a short plain list here */
+.askp-ask .ask-costs{margin:14px 0 0;padding:0;list-style:none}
+.askp-ask .ask-costs li{padding:0 0 4px}
+.askp-ask .ask-costs li::before{display:none}
