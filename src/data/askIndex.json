@@ -1,16 +1,12 @@
 {
- "builtAt": "2026-11-29T04:38:18.728Z",
+ "builtAt": "2027-01-02T16:36:40.020Z",
  "entries": [
   {
    "path": "/",
    "title": "Madrona Product Studio",
    "kind": "page",
-   "line": "AI has changed how much a small team can get done.",
+   "line": "Most businesses have tried AI.",
    "sections": [
-    {
-     "id": "people-h",
-     "heading": "Always a small, senior team."
-    },
     {
      "id": "area-business-h",
      "heading": "Short on people? Give your team some of their week back."
@@ -45,7 +41,7 @@
   },
   {
    "path": "/services/ai-operations",
-   "title": "AI & automation for small businesses",
+   "title": "AI automation for small businesses",
    "kind": "service",
    "line": "Get your week back.",
    "sections": [
@@ -63,15 +59,15 @@
     },
     {
      "id": "ais-faq-h",
-     "heading": "What owners ask first."
+     "heading": "What people ask first."
     }
    ]
   },
   {
    "path": "/services/ecommerce-loyalty",
-   "title": "Ecommerce & loyalty",
+   "title": "Ecommerce & loyalty for small businesses",
    "kind": "service",
-   "line": "A Shopify store set up in about two weeks from $2,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750.",
+   "line": "A Shopify store set up in about two weeks from $3,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750.",
    "sections": [
     {
      "id": "ais-changes-h",
@@ -87,15 +83,15 @@
     },
     {
      "id": "ais-faq-h",
-     "heading": "What owners ask first."
+     "heading": "What people ask first."
     }
    ]
   },
   {
    "path": "/services/brand-website",
-   "title": "Branding & web design",
+   "title": "Branding & web design for small businesses",
    "kind": "service",
-   "line": "A clear, fast website for your small business, designed and built from $2,000 and live in one to two weeks.",
+   "line": "A clear, fast website for your small business, designed and built from $3,000 and live in one to two weeks.",
    "sections": [
     {
      "id": "ais-changes-h",
@@ -111,13 +107,13 @@
     },
     {
      "id": "ais-faq-h",
-     "heading": "What owners ask first."
+     "heading": "What people ask first."
     }
    ]
   },
   {
    "path": "/services/new-products",
-   "title": "App & product development",
+   "title": "App & product development for founders",
    "kind": "service",
    "line": "Turn a good idea into a real product without betting the business on it.",
    "sections": [
@@ -135,7 +131,7 @@
     },
     {
      "id": "ais-faq-h",
-     "heading": "What owners ask first."
+     "heading": "What people ask first."
     }
    ]
   },
@@ -172,7 +168,12 @@
    "title": "About",
    "kind": "page",
    "line": "Building changed what Charlie Koch believes product leadership is for.",
-   "sections": []
+   "sections": [
+    {
+     "id": "ab5-team-h",
+     "heading": "One principal, and the people the work calls for."
+    }
+   ]
   },
   {
    "path": "/apps",
@@ -185,7 +186,7 @@
    "path": "/resources",
    "title": "Resources",
    "kind": "page",
-   "line": "Tools and articles from Madrona Product Studio: interactive demos of the AI agents we deploy on real business workflows, and essays, guides, and artifacts on building software i…",
+   "line": "Free help for putting AI to work in a small business: a two-minute AI opportunity assessment, plain-language guides and copy-and-paste prompts, interactive demos of the AI agent…",
    "sections": [
     {
      "id": "rs-start",
@@ -194,6 +195,10 @@
     {
      "id": "rs-tools",
      "heading": "Try the AI tools we deploy."
+    },
+    {
+     "id": "rs-open",
+     "heading": "The tools we build with, free to use."
     },
     {
      "id": "rs-articles",

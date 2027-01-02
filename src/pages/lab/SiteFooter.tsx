@@ -31,8 +31,8 @@ const P = {
 // pills of three different widths.
 const STEPS = [
   { n: "01", name: "Tell us about it", terms: "Free", line: "A short note on what you need. A person replies within two business days with a clear first move." },
-  { n: "02", name: "Get a written quote", terms: "Free, and yours to keep", line: "Scope and price in writing. For AI work, an optional paid assessment can map your week first." },
-  { n: "03", name: "Start small", terms: "Paid, only if it makes sense", line: "One scoped first project with its win named up front, like a two-week AI setup." },
+  { n: "02", name: "Get a written quote", terms: "Free, and yours to keep", line: "Scope and price in writing. For AI work, an optional paid starting plan can map your week first." },
+  { n: "03", name: "Start small", terms: "Paid, only if it makes sense", line: "One scoped first project with its win named up front, like a first AI setup." },
 ];
 
 export default function SiteFooter({ cta = true }: { cta?: boolean }) {
@@ -75,7 +75,7 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
           </div>
         </div>
         <div className="m2-fc-foot-legal">
-          <span>© 2026 Madrona Product Studio</span><span>Based in the beautiful PNW</span>
+          <span>© 2027 Madrona Product Studio</span><span>Based in the beautiful PNW</span>
         </div>
       </div>
     </footer>

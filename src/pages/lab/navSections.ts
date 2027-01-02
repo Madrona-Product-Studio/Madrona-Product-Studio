@@ -20,10 +20,10 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     key: "services", label: "Services",
     items: [
-      { title: "AI & automation", desc: "Reports, finance agents, inbox triage", href: "/services/ai-operations" },
-      { title: "Branding & web design", desc: "Brands, websites, messaging", href: "/services/brand-website" },
-      { title: "Ecommerce & loyalty", desc: "Online stores, memberships, repeat orders", href: "/services/ecommerce-loyalty" },
-      { title: "App & product development", desc: "Prototype to launched product", href: "/services/new-products" },
+      { title: "AI for the routine work", desc: "Invoices, inbox, follow-up and reports", href: "/services/ai-operations" },
+      { title: "A brand and website", desc: "A site you are proud to send people to", href: "/services/brand-website" },
+      { title: "An online store", desc: "Take orders online and bring customers back", href: "/services/ecommerce-loyalty" },
+      { title: "A new app or product", desc: "From an idea to a first version people use", href: "/services/new-products" },
     ],
     all: { label: "All services", href: "/services" },
     feature: { kicker: "A first project", title: SETUP_SPRINT.name, desc: SETUP_SPRINT.promise, cta: "See what is included", href: SETUP_SPRINT.href },

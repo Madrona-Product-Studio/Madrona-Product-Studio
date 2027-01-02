@@ -22,10 +22,12 @@ const numbers = s => [...String(s).matchAll(/\$\s?(\d[\d,]*)(k\b)?/gi)].map(m =>
 
 export function packages() {
   const paths = [offer.AI_PATH, offer.PRODUCT_PATH, offer.BRAND_PATH, offer.COMMERCE_PATH];
-  const list = paths.flat().map(s => ({ name: s.name, prices: [...numbers(s.price), ...s.gets.flatMap(numbers)] }));
-  list.push({ name: offer.SETUP_SPRINT.name, prices: numbers(offer.SETUP_SPRINT.price) });
+  // Nonprofits pay half, so half of a package's price is also its own price.
+  const withHalf = ns => [...ns, ...ns.map(n => n / 2)];
+  const list = paths.flat().map(s => ({ name: s.name, prices: withHalf([...numbers(s.price), ...s.gets.flatMap(numbers)]) }));
+  list.push({ name: offer.SETUP_SPRINT.name, prices: withHalf(numbers(offer.SETUP_SPRINT.price)) });
   // Short names people (and the model) use for the same packages.
-  const alias = { "Operations Assessment": ["assessment"], "Your online store": ["Shopify store", "online store"], "A new website": ["new website"] };
+  const alias = { "A starting plan": ["starting plan"], "Keep it running, only if you want it": ["Keep it running"], "Your online store": ["Shopify store", "online store"], "A new website": ["new website"] };
   for (const [name, names] of Object.entries(alias)) {
     const p = list.find(x => x.name === name);
     if (p) for (const n of names) list.push({ name: n, prices: p.prices });
@@ -34,7 +36,9 @@ export function packages() {
 }
 
 export function publishedPrices() {
-  return new Set([...packages().flatMap(p => p.prices), ...numbers(core.FACTS)]);
+  // core.PUBLISHED_PRICES is the set the route itself checks the Costs line
+  // against; it includes the nonprofit half prices.
+  return new Set([...packages().flatMap(p => p.prices), ...numbers(core.FACTS), ...core.PUBLISHED_PRICES]);
 }
 
 const DIST = join(ROOT, "dist");

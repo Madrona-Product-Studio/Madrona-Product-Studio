@@ -7,13 +7,14 @@ import LandingPage, { type LandingConfig } from "./LandingPage";
 
 // Ecommerce & Loyalty as a landing page (Charlie, 2026-10-05). Offer and
 // prices in data/offer.ts (COMMERCE_PATH): a free review, a Shopify store
-// from $2,500 in about two weeks (loyalty from $750), growth only if wanted.
+// from $3,500 in about two weeks (loyalty from $750), the monthly plan only
+// if wanted.
 // Charlie: keep the store price near what a DIY Shopify setup costs.
 
 const CONFIG: LandingConfig = {
   slug: "ecommerce-loyalty",
   title: "Ecommerce & Loyalty · Madrona Product Studio",
-  kicker: "Ecommerce & loyalty",
+  kicker: "An online store",
   headline: <>Sell online, and turn first orders <span>into regulars.</span></>,
   lede: "We set up your Shopify store in about two weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to.",
   worksWith: ["Shopify", "PayPal", "Stripe", "QuickBooks", "Google Shopping", "Gmail"],
@@ -41,10 +42,10 @@ const CONFIG: LandingConfig = {
   },
   faq: [
     { q: "Why Shopify?", a: "It is reliable, easy to run yourself, and has the payments, shipping, and apps a small store needs. If you are on another platform that works for you, we can work with that instead." },
-    { q: "What does “from $2,500” include?", a: "A store on a proven theme, your products loaded (you supply photos and descriptions, or we help), payments, shipping or pickup, and tax set up, and an hour teaching you to run it. A large catalog or moving an existing store is quoted in writing." },
+    { q: "What does “from $3,500” include?", a: "A store on a proven theme, your products loaded (you supply photos and descriptions, or we help), payments, shipping or pickup, and tax set up, and an hour teaching you to run it. A large catalog or moving an existing store is quoted in writing." },
     { q: "What will I pay Shopify?", a: "Your Shopify plan is billed by Shopify directly, starting around $39 a month, plus card fees. We will point you to the plan that fits." },
     { q: "What do rewards cost to run?", a: "Setup is from $750. The rewards app is billed by its maker, and many have a free tier for smaller stores." },
-    { q: "Do I need the monthly growth plan?", a: "No. It is there if you want the follow-up and reviews tuned for you. Most stores start without it." },
+    { q: "Do I need the monthly plan?", a: "No. Keep it running is $250 a month, and it is there if you want someone checking the store, the follow-up, and the rewards each month. Most stores start without it." },
   ],
   final: { heading: "Let’s get your store selling.", line: "Tell us how you sell today. We reply within two business days with what a store would take." },
 };

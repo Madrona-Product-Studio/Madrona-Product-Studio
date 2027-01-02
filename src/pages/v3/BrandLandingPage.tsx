@@ -3,15 +3,15 @@ import { SitesHero, SitesWeBuild } from "./showcase/SitesWeBuild";
 import LandingPage, { type LandingConfig } from "./LandingPage";
 
 // Brand & Website as a landing page (Charlie, 2026-10-05). Offer and prices
-// in data/offer.ts (BRAND_PATH): a free review, a simple site from $2,000 in
-// one to two weeks, and care only if wanted. 2026-10-12 (Charlie): the page
+// in data/offer.ts (BRAND_PATH): a free review, a simple site from $3,000 in
+// one to two weeks, and the monthly plan only if wanted. 2026-10-12 (Charlie): the page
 // shows the kinds of sites we build (sell direct, book the work, explain
 // something new) rather than leading with "our demonstration business"; the
 // example builds are labeled quietly.
 const CONFIG: LandingConfig = {
   slug: "brand-website",
   title: "Brand & Website · Madrona Product Studio",
-  kicker: "Branding & web design",
+  kicker: "A brand and website",
   headline: <>A website you’re proud to send people to, <span>live in two weeks.</span></>,
   lede: "We design and build a clear, fast site that says what you do and proves it, and you can update it yourself. Nothing is monthly unless you want it.",
   worksWith: ["Shopify", "Squarespace", "Webflow", "Google Business Profile", "Square"],
@@ -37,9 +37,9 @@ const CONFIG: LandingConfig = {
     node: <SitesWeBuild />,
   },
   faq: [
-    { q: "What does “from $2,000” include?", a: "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts." },
-    { q: "Can I update it myself?", a: "Yes. We build on a platform you can edit, show you how, and leave a short guide. Care is there if you would rather hand changes off." },
-    { q: "Do I have to pay monthly?", a: "No. Your hosting or platform plan is paid directly to the provider. Our care plan is optional, and you can pay as you go instead." },
+    { q: "What does “from $3,000” include?", a: "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. Most sites land between $3,000 and $6,000. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts." },
+    { q: "Can I update it myself?", a: "Yes. We build on a platform you can edit, show you how, and leave a short guide. The Keep it running plan is there if you would rather hand changes off." },
+    { q: "Do I have to pay monthly?", a: "No. Your hosting or platform plan is paid directly to the provider. Our Keep it running plan is $250 a month, optional, and month to month." },
     { q: "Do you write the words?", a: "Yes, with you. Most sites need clearer words more than new design, so we start there." },
     { q: "What do I need to have ready?", a: "Your logo if you have one, a few photos, and a short note about what you do. We can help with photos and the rest." },
   ],

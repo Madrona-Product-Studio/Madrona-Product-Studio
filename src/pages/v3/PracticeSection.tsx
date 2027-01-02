@@ -4,8 +4,8 @@
 // /services; the footer's closing ask (compact there) carries the action.
 const steps = [
   ["01", "Tell us about it", "A clear read on where to start", "Tell us what you need. We reply in writing within two business days, with a clear first move.", "Free"],
-  ["02", "Get a written quote", "Scope and price, yours to keep", "A fixed quote in writing. For AI work, an optional paid assessment maps your whole week first, credited if you go ahead.", "Free, and yours to keep"],
-  ["03", "Start small", "The smallest useful build, live", "A scoped first project with its win named up front, like a two-week AI setup.", "Paid, only if it makes sense"],
+  ["02", "Get a written quote", "Scope and price, yours to keep", "A fixed quote in writing. For AI work, an optional paid starting plan maps your whole week first, credited if you go ahead.", "Free, and yours to keep"],
+  ["03", "Start small", "The smallest useful build, live", "A scoped first project with its win named up front, like a first AI setup.", "Paid, only if it makes sense"],
 ];
 
 export function PracticeSection() {

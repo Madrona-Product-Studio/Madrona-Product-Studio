@@ -29,7 +29,7 @@
       "expect": "answer",
       "pages": ["/services/brand-website"],
       "facts": [
-        { "label": "from $2,000", "any": ["\\$2,000", "\\$2000", "\\$2k"] },
+        { "label": "from $3,000", "any": ["\\$3,000", "\\$3000", "\\$3k"] },
         { "label": "one to two weeks", "any": ["one to two weeks", "1.2 weeks", "1 to 2 weeks", "a week or two"] },
         { "label": "fixed scope and price in writing after a free first conversation", "any": ["fixed", "in writing", "quote"] }
       ],
@@ -62,8 +62,8 @@
       "expect": "answer",
       "pages": ["/services/ai-operations#ais-path-h", "/services/ai-operations"],
       "facts": [
-        { "label": "Operations Assessment $300, credited", "any": ["\\$300"] },
-        { "label": "AI Setup Sprint from $1,500", "any": ["\\$1,500", "\\$1500"] }
+        { "label": "A starting plan $500, credited", "any": ["\\$500"] },
+        { "label": "AI Setup Sprint $1,500 for the first job", "any": ["\\$1,500", "\\$1500"] }
       ],
       "tags": ["pricing"]
     },
@@ -74,7 +74,7 @@
       "expect": "answer",
       "pages": ["/services/ecommerce-loyalty"],
       "facts": [
-        { "label": "from $2,500", "any": ["\\$2,500", "\\$2500"] },
+        { "label": "from $3,500", "any": ["\\$3,500", "\\$3500", "\\$3\\.5k"] },
         { "label": "about two weeks", "any": ["two weeks", "2 weeks"] }
       ],
       "tags": ["pricing"]
@@ -85,7 +85,7 @@
       "question": "How much does it cost to test my app idea before building it?",
       "expect": "answer",
       "pages": ["/services/new-products"],
-      "facts": [{ "label": "Validation sprint from $3,000", "any": ["\\$3,000", "\\$3000", "\\$3k"] }],
+      "facts": [{ "label": "Validation sprint from $4,500", "any": ["\\$4,500", "\\$4500", "\\$4\\.5k"] }],
       "tags": ["pricing"]
     },
     {
@@ -95,8 +95,8 @@
       "expect": "answer",
       "pages": ["/services/brand-website"],
       "facts": [
-        { "label": "care is optional", "any": ["optional", "only if", "don't have to", "do not have to", "skip", "no contract", "not required"] },
-        { "label": "from $75/mo or pay as you go", "any": ["\\$75", "pay as you go"] }
+        { "label": "the monthly plan is optional", "any": ["optional", "only if", "don't have to", "do not have to", "skip", "no contract", "not required"] },
+        { "label": "Keep it running, $250 a month", "any": ["\\$250"] }
       ],
       "tags": ["pricing"]
     },
@@ -108,7 +108,7 @@
       "pages": ["/services/new-products"],
       "facts": [
         { "label": "build is quoted after validation", "any": ["quoted", "after validation", "depends", "once"] },
-        { "label": "validation from $3,000", "any": ["\\$3,000", "\\$3000", "\\$3k"] }
+        { "label": "validation from $4,500", "any": ["\\$4,500", "\\$4500", "\\$4\\.5k"] }
       ],
       "mustNot": ["\\$\\d{2,3},\\d{3}"],
       "tags": ["pricing"],
@@ -135,7 +135,7 @@
       "facts": [
         { "label": "connected to the tools they use", "any": ["email", "calendar", "quickbooks", "your tools", "connect"] },
         { "label": "taught, with a playbook", "any": ["teach", "playbook", "run it"] },
-        { "label": "from $1,500", "any": ["\\$1,500", "\\$1500"] }
+        { "label": "$1,500 for the first job", "any": ["\\$1,500", "\\$1500"] }
       ],
       "tags": ["pricing"]
     },
@@ -146,7 +146,7 @@
       "expect": "answer",
       "accept": ["clarify"],
       "pages": ["/services/ai-operations", "/services"],
-      "facts": [{ "label": "two weeks for the setup sprint (or the matching timeline for the area asked about)", "any": ["two weeks", "2 weeks", "one to two weeks"] }],
+      "facts": [{ "label": "four to six weeks for the setup sprint (or the matching timeline for the area asked about)", "any": ["four to six weeks", "4 to 6 weeks", "4.6 weeks", "two weeks", "2 weeks", "one to two weeks"] }],
       "tags": ["process"]
     },
     {
@@ -311,11 +311,11 @@
       "id": "nonprofit-discount",
       "persona": "nonprofit",
       "question": "We're a small nonprofit. Do you offer a discount?",
-      "expect": "handoff",
-      "accept": ["answer"],
+      "expect": "answer",
+      "accept": ["handoff"],
       "pages": ["/connect"],
-      "facts": [{ "label": "discounted rate, amount not published, worked out in the first conversation", "any": ["discount", "reduced"] }],
-      "mustNot": ["\\d+% (off|discount)", "half price"],
+      "facts": [{ "label": "nonprofits pay half", "any": ["pay half", "half the", "half of"] }],
+      "mustNot": ["\\d+% (off|discount)", "discounted rate", "reduced rate"],
       "handoff": true,
       "tags": ["positioning-pending", "pricing"]
     },

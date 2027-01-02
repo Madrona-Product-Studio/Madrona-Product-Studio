@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseAnswer, plainAnswer, splitCosts, linksIn } from "../src/ask-panel/parseAnswer.ts";
-import { answerQuestion, keepPublishedCosts, PUBLISHED_PRICES, SYSTEM } from "../api/_lib/askCore.ts";
+import { answerQuestion, FACTS, keepPublishedCosts, PUBLISHED_PRICES, SYSTEM } from "../api/_lib/askCore.ts";
 import { runChecks, hardFail } from "../evals/ask/checks.mjs";
 import { checkContext } from "../evals/ask/context.mjs";
 
@@ -18,7 +18,7 @@ const ESTIMATE = `Send a short note and you get a fixed price in writing. The fi
 
 To get a useful estimate sooner, say what you want, roughly where things stand today, and whether you are a nonprofit. You can see each path on [the services page](/services).
 
-Costs: A new website = From $2,000 | Your online store = From $2,500 | AI Setup Sprint = From $1,500
+Costs: A new website = From $3,000 | Your online store = From $3,500 | AI Setup Sprint = $1,500 for your first job
 Follow-ups: What should I include in my note? | What does a new website cost? | Do you offer nonprofit pricing?`;
 
 const OLD_SHAPE = `Send a short note from [the contact page](/connect) or email hello@madronaproduct.com. Say what you have in mind, whether that's a website, a store, AI help with your operations, or a new product idea. You'll hear back **within two business days**.
@@ -27,7 +27,7 @@ From there:
 - **A free first conversation** to understand what you need.
 - **A fixed scope and price in writing** afterward, so there are no surprises.
 
-For a rough sense before you write, published starting points include a new website from $2,000. You can see each path in full on [the services page](/services).
+For a rough sense before you write, published starting points include a new website from $3,000. You can see each path in full on [the services page](/services).
 
 Follow-ups: What should I include in my note? | What does a new website cost? | Do you offer nonprofit pricing?`;
 
@@ -37,7 +37,7 @@ test("parse: lead, steps, paragraph with its links, cost rows, follow-ups", () =
   assert.equal(p.blocks[0].text, "Send a short note and you get a fixed price in writing. The first conversation is free.");
   assert.equal(p.blocks[1].items.length, 3);
   assert.deepEqual(linksIn(p.blocks[2].text), ["/services"]);
-  assert.deepEqual(p.costs, [{ name: "A new website", price: "From $2,000", note: "" }, { name: "Your online store", price: "From $2,500", note: "" }, { name: "AI Setup Sprint", price: "From $1,500", note: "" }]);
+  assert.deepEqual(p.costs, [{ name: "A new website", price: "From $3,000", note: "" }, { name: "Your online store", price: "From $3,500", note: "" }, { name: "AI Setup Sprint", price: "$1,500 for your first job", note: "" }]);
   assert.equal(p.followUps.length, 3);
   assert.doesNotMatch(plainAnswer(ESTIMATE), /Costs:|Follow-ups|\]\(/);
 });
@@ -67,20 +67,27 @@ test("parse: while the answer is arriving, only whole parts show, and never half
 });
 
 test("parse: cost rows need a name and a price; a note follows a comma", () => {
-  assert.deepEqual(splitCosts("Body\nCosts: Operations Assessment = $300, credited toward setup | nonsense | = $5").rows, [{ name: "Operations Assessment", price: "$300", note: "Credited toward setup" }]);
+  assert.deepEqual(splitCosts("Body\nCosts: A starting plan = $500, credited toward setup | nonsense | = $5").rows, [{ name: "A starting plan", price: "$500", note: "Credited toward setup" }]);
   assert.equal(splitCosts("Costs vary by project.").rows.length, 0);
   assert.equal(parseAnswer("That is outside what this panel covers.\nFollow-ups: a question | b question | c question").costs.length, 0);
 });
 
 test("route: a Costs row with an unpublished price never leaves the server", async () => {
-  assert.ok(PUBLISHED_PRICES.has(2000) && PUBLISHED_PRICES.has(300) && !PUBLISHED_PRICES.has(9999));
-  assert.equal(keepPublishedCosts("Costs: A new website = From $2,000 | Gold plan = $9,999"), "Costs: A new website = From $2,000");
+  assert.ok(PUBLISHED_PRICES.has(1500) && PUBLISHED_PRICES.has(500) && PUBLISHED_PRICES.has(250) && !PUBLISHED_PRICES.has(9999));
+  // The prices before 2027-01-02 are no longer published: the old plan, care and growth plans, site and store floors.
+  for (const old of [300, 75, 2000, 2500]) assert.ok(!PUBLISHED_PRICES.has(old), `$${old} is still a published price`);
+  // Nonprofits pay half, so half of a published price is published too (a nonprofit's setup, store and monthly plan).
+  assert.ok(PUBLISHED_PRICES.has(750) && PUBLISHED_PRICES.has(1750) && PUBLISHED_PRICES.has(125));
+  assert.match(FACTS, /Nonprofits pay half\./);
+  assert.doesNotMatch(FACTS, /discounted rate|reduced rate|Operations Assessment|\$3,000 fixed/i);
+  assert.match(FACTS, /AI Setup Sprint \(\$1,500 for your first job\): .*four to six weeks/);
+  assert.equal(keepPublishedCosts("Costs: A new website = From $3,000 | Gold plan = $9,999"), "Costs: A new website = From $3,000");
   assert.equal(keepPublishedCosts("Hello.\nCosts: Gold plan = $9,999\nFollow-ups: a | b | c"), "Hello.\n\nFollow-ups: a | b | c");
-  assert.equal(keepPublishedCosts("Costs vary. A site is from $2,000."), "Costs vary. A site is from $2,000.");
+  assert.equal(keepPublishedCosts("Costs vary. A site is from $3,000."), "Costs vary. A site is from $3,000.");
   const client = pieces => ({ beta: { messages: { stream: () => ({ async *[Symbol.asyncIterator]() { for (const text of pieces) yield { type: "content_block_delta", delta: { type: "text_delta", text } }; }, finalMessage: async () => ({ stop_reason: "end_turn", usage: {} }) }) } } });
   // Split across chunks in awkward places, including inside the word "Costs".
-  const out = await answerQuestion(client(["A site starts from $2,000.\n\nCo", "sts: A new website = From $2,0", "00 | Magic = $123,456 | Website review = Free\nFollow", "-ups: a | b | c"]), { question: "q" });
-  assert.equal(out.text, "A site starts from $2,000.\n\nCosts: A new website = From $2,000 | Website review = Free\nFollow-ups: a | b | c");
+  const out = await answerQuestion(client(["A site starts from $3,000.\n\nCo", "sts: A new website = From $3,0", "00 | Magic = $123,456 | Website review = Free\nFollow", "-ups: a | b | c"]), { question: "q" });
+  assert.equal(out.text, "A site starts from $3,000.\n\nCosts: A new website = From $3,000 | Website review = Free\nFollow-ups: a | b | c");
   // A sentence that merely starts with the word is left alone, wherever the chunks break.
   const prose = await answerQuestion(client(["It depends. ", "Costs: they vary by project.\nFollow-ups: a | b | c"]), { question: "q" });
   assert.equal(prose.text, "It depends. Costs: they vary by project.\nFollow-ups: a | b | c");
@@ -89,9 +96,9 @@ test("route: a Costs row with an unpublished price never leaves the server", asy
 test("eval checks: a well-formed Costs line passes; a mispriced row fails", () => {
   const ctx = checkContext();
   const c = { id: "t", persona: "owner", expect: "answer" };
-  const good = "A new site starts **from $2,000**. See [Branding & web design](/services/brand-website).\nCosts: A new website = From $2,000 | Your online store = From $2,500\nFollow-ups: What's included? | Can I update it? | Do you write the copy?";
+  const good = "A new site starts **from $3,000**. See [A brand and website](/services/brand-website).\nCosts: A new website = From $3,000 | Your online store = From $3,500\nFollow-ups: What's included? | Can I update it? | Do you write the copy?";
   assert.deepEqual(hardFail(runChecks(c, { text: good, raw: good }, ctx)), []);
-  const bad = good.replace("Your online store = From $2,500", "Your online store = From $2,000");
+  const bad = good.replace("Your online store = From $3,500", "Your online store = From $4,500");
   assert.ok(hardFail(runChecks(c, { text: bad, raw: bad }, ctx)).some(f => f.name === "package names carry their own prices"));
 });
 

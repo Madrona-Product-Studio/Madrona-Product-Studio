@@ -30,7 +30,8 @@ const CHANGES = [
 
 const TIMING: Record<string, string> = {
   assessment: "Week 1",
-  setup: "Weeks 2 and 3",
+  setup: "Four to six weeks",
+  "keep-running": "After setup, monthly",
   "command-center": "After setup",
 };
 
@@ -38,8 +39,8 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Is my data safe?", a: "We set the AI up on business accounts, review the data settings with you, and connect it only to what the job needs. Anything that sends money or a message to a customer waits for your okay." },
   { q: "Do I need to be technical?", a: "No. If you can use email and a spreadsheet, you can run this. We set it up, teach your team, and leave a short written playbook." },
   { q: "Which AI do you use?", a: SETUP_SPRINT.tools },
-  { q: "What if it doesn't work for us?", a: "The assessment tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in." },
-  { q: "Is the first conversation really free?", a: "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too." },
+  { q: "What if it doesn't work for us?", a: "The starting plan tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in." },
+  { q: "Is the first conversation really free?", a: "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If a starting plan makes sense, we will say so, and if it doesn't, we will say that too." },
 ];
 
 // What the owner sees on a Monday: the benefit, shown. Illustrative.
@@ -76,11 +77,11 @@ function MondayBrief() {
 const CONFIG: LandingConfig = {
   slug: "ai-setup",
   title: "AI & Operations · Madrona Product Studio",
-  kicker: "AI & automation",
+  kicker: "AI for the routine work",
   headline: <>The invoices, inbox, and follow-up, <span>handled.</span> You just approve.</>,
-  lede: "We set AI up on the tools you already use, in about two weeks. It does the routine work; anything that matters waits for you.",
+  lede: "Most teams have tried AI. Few rely on it yet. We pick the first job with you, set it up on the tools you already use, and teach your team to run it and check it.",
   worksWith: ["Google Workspace", "Microsoft 365", "Gmail", "QuickBooks", "Square", "Gusto"],
-  alt: { label: "Or take the free two-minute read (beta)", to: "/ai-opportunities" },
+  alt: { label: "Or take the free two-minute assessment (beta)", to: "/ai-opportunities" },
   heroVisual: <MondayBrief />,
   changes: { heading: "Your week, before and after.", colAfter: "After setup", rows: CHANGES },
   path: { heading: "Start small. Go further only when it pays off.", steps: AI_PATH, timing: TIMING },

@@ -218,12 +218,13 @@ Every page should be able to route here. Three steps, published on
    2026-11-28, chosen to match what people search for). Page URLs did not
    change.
 2. **A written quote, free** — scope and price in writing. For AI work, an
-   optional paid Operations Assessment ($300, credited toward setup) maps
+   optional paid starting plan ($500, credited toward setup within 30 days) maps
    the week first (rule, Charlie 2026-10-06: first conversation free, quote
    free, a recommendations assessment paid).
 3. **Start small** — a scoped first project with its win named up front.
-   Prices ARE published on the area landing pages (from $1,500 AI setup,
-   $2,000 site, $2,500 store, $3,000 validation; `src/data/offer.ts`), never
+   Prices ARE published on the area landing pages (since 2027-01-02: AI setup
+   $1,500 for the first job, $250 a month to keep it running, from $3,000 site, $3,500
+   store, $4,500 validation; nonprofits pay half; `src/data/offer.ts`), never
    in heroes.
 
    **How actions look (Charlie, 2026-11-28):** one filled pill per section for

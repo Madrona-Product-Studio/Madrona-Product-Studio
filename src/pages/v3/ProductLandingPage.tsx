@@ -3,12 +3,12 @@ import { ProductsHero, ProductsWeBuild } from "./showcase/ProductsWeBuild";
 import LandingPage, { type LandingConfig } from "./LandingPage";
 
 // New Products as a landing page (Charlie, 2026-10-05). Offer in
-// data/offer.ts (PRODUCT_PATH): a validation sprint from $3,000, then the
+// data/offer.ts (PRODUCT_PATH): a validation sprint from $4,500, then the
 // first release and an ongoing partnership, quoted once the idea has proof.
 const CONFIG: LandingConfig = {
   slug: "new-products",
   title: "New Products · Madrona Product Studio",
-  kicker: "App & product development",
+  kicker: "A new app or product",
   headline: <>Turn a good idea into a real product, <span>without betting the business on it.</span></>,
   lede: "We test the idea with real people first, then build the smallest version worth shipping. One senior team, from the first sketch to launch.",
   heroVisual: <ProductsHero />,

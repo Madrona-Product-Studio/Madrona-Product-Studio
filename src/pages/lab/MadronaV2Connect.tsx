@@ -33,7 +33,7 @@ function CxIcon({ name }: { name: string }) {
 
 const EMAIL = "hello@madronaproduct.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TOPICS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Not sure yet"];
+const TOPICS = ["AI for the routine work", "A brand and website", "An online store", "A new app or product", "Nonprofit", "Not sure yet"];
 
 // What happens next, the same three steps as the site's contact section.
 const NEXT = [
@@ -104,7 +104,7 @@ export default function MadronaV2Connect() {
   const [topics, setTopics] = useState<string[]>(() => {
     const preset = new URLSearchParams(search).get("topic") ?? "";
     if (TOPICS.includes(preset)) return [preset];
-    return (handoff.from && handoff.from !== "ask") || handoff.read ? ["AI & automation"] : [];
+    return (handoff.from && handoff.from !== "ask") || handoff.read ? ["AI for the routine work"] : [];
   });
   const [notes, setNotes] = useState(() => seedNotes(handoff));
   const [fromAsk] = useState(() => Boolean(askBrief(handoff)));
