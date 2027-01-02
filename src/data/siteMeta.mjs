@@ -304,6 +304,14 @@ export const pages = {
     body: "An internal rehearsal surface for Charlie Koch's positioning. The public version lives at /charlie.",
     noindex: true,
   },
+  // TEMP (2026-12-06): Ask design options lab. Remove before merging.
+  "/lab/ask-options": {
+    title: "Ask options (temp lab)",
+    description: "Temporary design lab for the Ask Madrona assistant. Not linked, not indexed.",
+    h1: "Four ways the assistant could look and feel.",
+    body: "A temporary design lab comparing options for the Ask Madrona assistant, with mocked answers.",
+    noindex: true,
+  },
   "/lab/madrona-system": {
     title: "Madrona V2 System Lab",
     description: "The Madrona design-system study: tokens, type, and components in one place.",
