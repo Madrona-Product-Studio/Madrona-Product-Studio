@@ -36,7 +36,7 @@ export type AskConversationOptions = {
 };
 
 export const ASK_ERRORS: AskErrors = {
-  offline: "Ask isn't answering right now. Your question is still here.",
+  offline: "Ask Madrona isn't answering right now. Your question is still here.",
   network: "Nothing is wrong with your question, and it is still here.",
   empty: "No answer came back. Your question is still here.",
 };

@@ -102,7 +102,8 @@ const starts = (text: string, w: string) => (` ${text}`).replace(/[^a-z0-9$']+/g
 
 function suggest(value: string, pool: string[], base: string[], count: number): string[] {
   const low = value.toLowerCase(), ws = wordsOf(value);
-  const score = (b: string) => ws.reduce((s, w) => s + (starts(b.toLowerCase(), w) ? 2 : 0), 0) + (b.toLowerCase().startsWith(low) ? 3 : 0);
+  // The visitor's words, and the run of them as typed ("not use" has no word worth matching alone).
+  const score = (b: string) => ws.reduce((s, w) => s + (starts(b.toLowerCase(), w) ? 2 : 0), 0) + (low.length > 2 && b.toLowerCase().includes(low) ? 3 : 0) + (b.toLowerCase().startsWith(low) ? 1 : 0);
   const list = pool.filter(b => b.toLowerCase() !== low).map((b, i) => ({ b, s: score(b), i })).filter(x => x.s > 0).sort((x, y) => y.s - x.s || x.i - y.i).map(x => x.b).slice(0, count);
   // Always the same number of rows, so nothing under the field jumps.
   for (const b of base) if (list.length < count && !list.includes(b) && b.toLowerCase() !== low) list.push(b);
@@ -123,7 +124,10 @@ function findPlaces(value: string, places: AskPlace[], max: number): AskPlace[] 
 // The visitor's own words, marked inside a suggestion.
 function Marked({ text, value }: { text: string; value: string }) {
   const ws = wordsOf(value);
-  if (!ws.length) return <>{text}</>;
+  if (!ws.length) {
+    const at = value.length > 2 ? text.toLowerCase().indexOf(value.toLowerCase()) : -1;
+    return at < 0 ? <>{text}</> : <>{text.slice(0, at)}<mark>{text.slice(at, at + value.length)}</mark>{text.slice(at + value.length)}</>;
+  }
   return <>{text.split(/([A-Za-z0-9$'-]+)/).map((part, i) => (i % 2 && ws.some(w => part.toLowerCase().startsWith(stem(w))) ? <mark key={i}>{part}</mark> : part))}</>;
 }
 
@@ -469,7 +473,7 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
         <button className="ak-tap" type="button" onClick={hide} aria-label={copy.close}><Icon name="x" /></button>
       </header>
       <div className="ak-start"><h2 className="ak-hello" ref={hello}>{copy.greeting}</h2></div>
-      <div className="ak-log" ref={log} role="log" aria-live="off" aria-label={copy.logLabel} tabIndex={-1}>
+      <div className="ak-log" ref={log} onScroll={e => e.currentTarget.classList.toggle("is-scrolled", e.currentTarget.scrollTop > 6)} role="log" aria-live="off" aria-label={copy.logLabel} tabIndex={-1}>
         <div ref={inner}>
           {pairs.map(({ q, a, index }, n) => {
             const isLast = n === pairs.length - 1, writing = busy && isLast;

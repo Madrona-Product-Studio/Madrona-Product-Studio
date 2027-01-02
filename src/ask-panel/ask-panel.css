@@ -102,9 +102,11 @@
 .ak-panel.is-asked .ak-sugs{display:none}
 
 /* ---------- the reading column */
-.ak-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px var(--ak-pad) 28px;
+.ak-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px var(--ak-pad) 40px;
   /* what runs under the field's rule fades out, so a row is never sliced */
-  -webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+/* Scrolled: lines leave under a soft edge at the top too, never a hard cut. */
+.ak-log.is-scrolled{-webkit-mask-image:linear-gradient(transparent,#000 28px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(transparent,#000 28px,#000 calc(100% - 44px),transparent)}
 .ak-log:focus{outline:none}
 .ak-panel:not(.is-asked) .ak-log{display:none}
 .ak-turn{position:relative}
@@ -183,7 +185,7 @@
   .ak-start{padding-top:10px}
   .ak-hello{font-size:24px}
   .ak-q{font-size:21px}
-  .ak-log{padding-bottom:22px}
+  .ak-log{padding-bottom:36px}
   .ak-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
   .ak-panel.is-asked .ak-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom) + var(--ak-kb))}
   .ak-panel:not(.is-asked) .ak-foot{padding-bottom:calc(20px + env(safe-area-inset-bottom))}

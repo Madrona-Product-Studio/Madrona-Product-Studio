@@ -62,7 +62,7 @@ export function placesIn(text: string): Place[] {
 
 // Plain wording for every failure; never setup or provider language.
 export const ASK_PAGE_ERRORS = {
-  offline: "Ask isn't answering right now. Your question is saved.",
+  offline: "Ask Madrona isn't answering right now. Your question is saved.",
   network: "That one didn't come through. Your question is saved.",
   empty: "No answer came back. Your question is saved.",
 };

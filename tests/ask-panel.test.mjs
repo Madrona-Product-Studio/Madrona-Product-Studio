@@ -62,6 +62,8 @@ test("parse: while the answer is arriving, only whole parts show, and never half
   }
   assert.equal(parseAnswer("One whole paragraph.\n\nHalf of the sec", { done: false }).blocks.length, 1);
   assert.equal(parseAnswer("One whole paragraph.\n\nHalf of the sec", { done: true }).blocks.length, 2);
+  // Stopped inside a list: the bare marker that was left is dropped.
+  assert.deepEqual(parseAnswer("A fair general answer:\n\n- **", { done: true }).blocks.map(b => b.kind), ["lead"]);
 });
 
 test("parse: cost rows need a name and a price; a note follows a comma", () => {

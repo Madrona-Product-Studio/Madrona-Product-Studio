@@ -36,7 +36,8 @@ export type ParsedAnswer = {
 };
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
-const LEAD_MAX = 160;
+// The lead is the answer's first sentence. Past this length it reads as a paragraph, not a lead.
+const LEAD_MAX = 230;
 
 /** Split off the trailing "Follow-ups: a | b | c" line; while streaming, hide a partial start of it. */
 export function splitFollowUps(text: string): { body: string; next: string[] } {
@@ -107,7 +108,8 @@ export function parseAnswer(text: string, opts: { done?: boolean } = {}): Parsed
     else blocks.push({ kind: "para", text: lines.join(" ") });
   };
   for (const chunk of whole) {
-    const lines = chunk.split("\n").map(l => l.trim()).filter(Boolean);
+    // A stopped answer can end on a bare list marker; it is not a line.
+    const lines = chunk.split("\n").map(l => l.trim()).filter(l => l && !/^(?:[-*•]|\d+[.)])$/.test(l));
     // "From there:" followed by a list is a paragraph, then the list.
     const first = lines.findIndex(isItem);
     if (first > 0 && lines.slice(first).every(isItem)) { push(lines.slice(0, first)); push(lines.slice(first)); }
@@ -118,7 +120,8 @@ export function parseAnswer(text: string, opts: { done?: boolean } = {}): Parsed
   const head = blocks[0];
   if (head && head.kind === "para") {
     const para = head.text;
-    if (para.replace(LINK, "$1").length <= LEAD_MAX - 20) blocks[0] = { kind: "lead", text: para };
+    const single = !/[.?!](?:\*\*)?\s+\S/.test(para);
+    if (para.replace(LINK, "$1").length <= (single ? LEAD_MAX : 150)) blocks[0] = { kind: "lead", text: para };
     else {
       const m = para.match(/^(.{12,}?[.?!](?:\*\*)?)\s+(\S.*)$/s);
       const sentence = m ? m[1] : "";

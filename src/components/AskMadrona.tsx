@@ -23,7 +23,8 @@ const COPY: Partial<AskCopy> = {
 // the panel's words: a short name and a one-word kind. A link to a section
 // names its page.
 const NAME: Record<string, string> = { "/": "Home", "/connect": "Contact", "/ask": "Ask Madrona" };
-const kindOf = (path: string, kind: string) => (path.startsWith("/tools/") ? "Demo" : kind === "tool" ? "Tool" : kind === "service" ? "Service" : kind === "guide" ? "Guide" : "Page");
+// "/services" is the list of services, so it reads as a page ("Services  Page", not "Services  Service").
+const kindOf = (path: string, kind: string) => (path.startsWith("/tools/") ? "Demo" : kind === "tool" ? "Tool" : kind === "service" && path !== "/services" ? "Service" : kind === "guide" ? "Guide" : "Page");
 // Not offered while typing: the page you would leave the panel for is the panel itself, or the home page.
 const NOT_SUGGESTED = new Set(["/", "/ask"]);
 const PLACES: AskPlace[] = ENTRIES.flatMap(e => {
@@ -35,7 +36,6 @@ const PLACES: AskPlace[] = ENTRIES.flatMap(e => {
 });
 
 const FROND = <img src="/brand/madrona-frond-only.svg" alt="" width={9} height={17} />;
-const pointsToPerson = (answer: string) => classifyAnswer(answer) === "handoff";
 
 export default function AskMadrona() {
   const { pathname } = useLocation();
@@ -66,5 +66,5 @@ export default function AskMadrona() {
   }, [navigate]);
 
   return <AskPanel ref={panel} endpoint={ASK_ENDPOINT} storageKey={KEY} page={pathname} starters={STARTERS} places={PLACES} copy={COPY} mark={FROND}
-    onEvent={askEvent} classify={classifyAnswer} suggestPerson={pointsToPerson} onHandOff={person} onNavigate={go} disabled={off} />;
+    onEvent={askEvent} classify={classifyAnswer} onHandOff={person} onNavigate={go} disabled={off} />;
 }

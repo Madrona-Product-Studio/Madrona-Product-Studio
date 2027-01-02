@@ -2318,6 +2318,8 @@ html[data-theme="night"] .fc-steps li p, html[data-theme="dusk"] .fc-steps li p 
    footer carries the same door for phones. */
 .m2-nav .m2-nav-ask { background: var(--v3-bg, var(--paper)); border: 0; border-radius: 999px; box-shadow: 0 0 12px 8px var(--v3-bg, var(--paper)); color: inherit; cursor: pointer; font: inherit; font-weight: 600; letter-spacing: inherit; padding: 10px 4px; white-space: nowrap; }
 .m2-nav .m2-nav-ask:hover { color: var(--bark-dark); }
+/* Just above the menu breakpoint the extra link crowds the logo: close the gaps up. */
+@media (min-width: 1051px) and (max-width: 1180px) { .m2-nav nav { gap: 18px; } }
 .m2-fc-nav .m2-fc-ask { align-items: center; background: none; border: 0; color: var(--ink); cursor: pointer; display: inline-flex; font: inherit; font-size: .92rem; font-weight: 500; padding: 0; }
 .m2-fc-nav .m2-fc-ask:hover { color: var(--bark-dark); }
 @media (max-width: 900px) { .m2-fc-nav .m2-fc-ask { min-height: 44px; } }
