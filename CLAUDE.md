@@ -135,11 +135,14 @@ the sky picks the ground.**
 - **Sans (everything else):** Inter — `h2`–`h4` (weight 600, tight tracking),
   body copy, buttons, UI labels, meta text. **Nav:** Figtree.
 
-**Ask Madrona (the panel and /ask) is set in Atkinson Hyperlegible Next**
-(Charlie's pick, 2026-12-06): self-hosted in `public/fonts/ask/`, declared in
-`src/components/ask-madrona.css`, used on the Ask surfaces only. Scale there:
-the answer's opening line 21px, reading text 17px, small 14px; weights 350,
-400, 500, 600. The rest of the site keeps the families below.
+**The /ask page is set in Atkinson Hyperlegible Next** (Charlie's pick,
+2026-12-06): self-hosted in `public/fonts/ask/`, declared in
+`src/components/ask-madrona.css`, used on /ask only. Scale there: the answer's
+opening line 21px, reading text 17px, small 14px; weights 350, 400, 500, 600.
+**The site-wide Ask panel (concept E, 2027-01) is set in Hanken Grotesk**, the
+display voice carried through one surface: 26 greeting, 22 question, 17
+reading, 14 notes (`src/ask-panel/ask-panel.css`). The rest of the site keeps
+the families below.
 
 This is a hybrid: the `h1` carries the Hanken display voice while `h2`–`h4`
 stay tight, near-solid-leading Inter (the swiss move). Don't swap in
@@ -373,6 +376,12 @@ sensibility over depiction, as always.
 - Titles: about 60 characters, the searchable name first ("AI automation for
   small businesses · Madrona Product Studio").
 
+
+## Ask Madrona: the panel
+
+There is no floating button. The panel (`src/ask-panel/`, a self-contained component with its own README; the site's wiring is `src/components/AskMadrona.tsx`) opens from controls on the page through `openAsk()` in `src/lib/ask.ts`: "Ask a question" in the nav, the phone menu, the home hero and the footer, "Ask about this service" on the four service pages, and the `/` key. A new page template gets a way in for free from the nav and footer; add an in-page one with `openAsk(undefined, { source })` where it helps. `/ask` is the same conversation as a page and keeps its own layout (`AskThread.tsx`).
+
+The answer's shape comes from the prompt and the parser together: whole paragraphs, numbered steps only for a process, a `Costs:` line only for cost questions (checked against published prices on the server), a `Follow-ups:` line last. `src/ask-panel/parseAnswer.ts` maps it; `tests/ask-panel.test.mjs` covers it.
 
 ## Ask Madrona: the eval gate
 

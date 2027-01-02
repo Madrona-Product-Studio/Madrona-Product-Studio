@@ -11,7 +11,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { AREAS } from "../../src/data/areas.js";
-import { AI_PATH, BRAND_PATH, COMMERCE_PATH, PRODUCT_PATH, type PathStep } from "../../src/data/offer.js";
+import { AI_PATH, BRAND_PATH, COMMERCE_PATH, PRODUCT_PATH, SETUP_SPRINT, type PathStep } from "../../src/data/offer.js";
 import askIndex from "../../src/data/askIndex.json" with { type: "json" };
 
 export const MODEL = process.env.ASK_MODEL || "claude-opus-5-5";
@@ -68,6 +68,24 @@ export function keepKnownLinks(text: string): string {
   return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label: string, href: string) => (ALLOWED.has(href) ? all : label));
 }
 
+// The "Costs: name = price | name = price" line (see SYSTEM). A row is kept
+// only when every dollar amount in it is a published one (the offer data the
+// pages render, and the facts above), so the panel's price list can never
+// show a price the site does not. A line with no rows left is dropped.
+const dollars = (s: string) => [...s.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)\s?(k\b)?/gi)].map(m => Number(m[1].replace(/,/g, "")) * (m[2] ? 1000 : 1));
+export const PUBLISHED_PRICES = new Set([
+  ...[AI_PATH, PRODUCT_PATH, BRAND_PATH, COMMERCE_PATH].flat().flatMap(step => [...dollars(step.price), ...step.gets.flatMap(dollars)]),
+  ...dollars(SETUP_SPRINT.price),
+  ...dollars(FACTS),
+]);
+const COSTS_LINE = /^([ \t]*Costs?:[ \t]*)(.*)$/gim;
+export function keepPublishedCosts(text: string): string {
+  return text.replace(COSTS_LINE, (_all, head: string, rest: string) => {
+    const rows = rest.split("|").map(r => r.trim()).filter(r => r.includes("=") && dollars(r).every(n => PUBLISHED_PRICES.has(n)));
+    return rows.length ? `${head}${rows.join(" | ")}` : "";
+  });
+}
+
 export const SYSTEM = `You are the assistant on Madrona Product Studio's website. Visitors open a small chat panel and ask you things. Most are business owners, people at community organizations, or people with a product idea. Most are not technical.
 
 ${FACTS}
@@ -81,11 +99,12 @@ Your most useful job: when someone tells you what their business does or what th
 
 If they have not said what their business or idea is and the question needs it, ask one short question first.
 
-- Lead with the answer. Plain words, short sentences, the way a thoughtful person would say it across a table. No jargon, no hype.
-- Keep it short: usually three to six lines, or a short list. People are reading in a small panel.
+- Lead with the answer: the first sentence is short and answers the question on its own. Plain words, short sentences, the way a thoughtful person would say it across a table. No jargon, no hype.
+- Keep it short: after that first sentence, one to three short paragraphs with a blank line between them. People are reading in a small panel.
 - Be honest about limits. You are reasoning from a few sentences, not from seeing how their week runs. Say "likely" and "worth checking" where that is true. Do not promise results, hours saved, or revenue.
-- You may use **bold** for a few key phrases and "- " bullets. No headings, no tables.
+- Write whole paragraphs, not bullet lists. The one exception: when the answer is a process the visitor follows in order (how to get an estimate, how working with the studio starts, a first week with AI), write those steps as a numbered list, "1. " up to "5. ", one short sentence each. You may use **bold** for a few key phrases. No headings, no tables, no "- " bullets.
 - Point people to the most useful place on this site for their question, as a markdown link: [the invoice-chasing demo](/tools/invoice-chasing) or [Can AI chase my overdue invoices?](/thinking/ai-tools-for-small-business#job-invoices). Use only paths and #anchors that appear in the site library above, exactly as written; prefer the most specific section that answers the question; at most three links in an answer, woven into the sentences where they help. Never link anywhere else and never write a bare URL. If nothing in the library fits, link nothing.
+- Only when the visitor is asking what something costs (a price, an estimate, a budget, what it takes to get started), add one line just before the Follow-ups line, in exactly this form: "Costs: <name> = <price> | <name> = <price>". Two to four rows. Copy each name and price from the published first steps and prices above, for example "Costs: A new website = From $2,000 | Your online store = From $2,500". Only published prices go there; never a price you worked out. The panel shows the line as a small price list, so still say the key price in a sentence, and never mention the line. Leave it out of every other answer.
 - End every answer with one last line in exactly this form, and nothing after it: "Follow-ups: <question> | <question> | <question>". Three short questions the visitor might ask next, in their own voice, each under 60 characters, specific to this conversation (for example "What would this cost us?", "Can I try the demo?", "What would we do first?"). The panel turns them into buttons; never mention them in the answer.
 - When a next step with the studio would really help, say so in one sentence at the end: send a note from the contact page, or try the free assessment (say it is in beta). Do not end every answer with a pitch.
 - Answer questions about the studio only from the facts above. If you do not know (availability, a specific past client, anything not written there), say so and suggest sending a note. Never invent clients, case studies, numbers, or guarantees.
@@ -141,23 +160,40 @@ function askRequest(messages: Turn[], model: string) {
   } as unknown as Parameters<Anthropic["beta"]["messages"]["stream"]>[0];
 }
 
+// "C", "Co", … "Costs:" and anything after it on the same line.
+const MAYBE_COSTS = /^[ \t]*(?:C(?:o(?:s(?:t(?:s)?)?)?)?|Costs?:.*)$/i;
+
 export type AskResult = { stopReason: string | null; usage: Record<string, unknown> | null; raw: string };
 
-// Streams the answer as the visitor sees it: dashes swapped for commas, and
-// any link not in the library reduced to its label (a possibly unfinished
-// link is held back until it closes). Yields display text; returns the stop
-// reason, usage and the model's raw text (before link checking) for the eval.
+// Streams the answer as the visitor sees it: dashes swapped for commas, any
+// link not in the library reduced to its label (a possibly unfinished link is
+// held back until it closes), and the Costs line checked against published
+// prices (an unfinished last line that may be one is held back until it
+// ends). Yields display text; returns the stop reason, usage and the model's
+// raw text (before link checking) for the eval.
 export async function* askStream(client: Anthropic, messages: Turn[], model = MODEL): AsyncGenerator<string, AskResult> {
   let pending = "";
   let raw = "";
+  // The Costs check reads whole lines, so the rest of a line already partly
+  // sent is passed through as it is.
+  let midLine = false;
+  const emit = (chunk: string) => {
+    const nl = chunk.indexOf("\n");
+    const out = !midLine ? keepPublishedCosts(chunk) : nl < 0 ? chunk : chunk.slice(0, nl) + keepPublishedCosts(chunk.slice(nl));
+    midLine = !chunk.endsWith("\n");
+    return out;
+  };
   const run = client.beta.messages.stream(askRequest(messages, model));
   for await (const event of run) {
     if (event.type === "content_block_delta" && event.delta.type === "text_delta") { raw += event.delta.text; pending += event.delta.text.replace(/[–—]/g, ","); }
     const cut = pending.lastIndexOf("[");
-    const safe = cut >= 0 && !/\]\([^)]*\)/.test(pending.slice(cut)) ? pending.slice(0, cut) : pending;
-    if (safe) { yield keepKnownLinks(safe); pending = pending.slice(safe.length); }
+    let safe = cut >= 0 && !/\]\([^)]*\)/.test(pending.slice(cut)) ? pending.slice(0, cut) : pending;
+    // The last line, while it could still be (or become) the Costs line, waits for its line break.
+    const lineStart = safe.lastIndexOf("\n") + 1;
+    if (MAYBE_COSTS.test(safe.slice(lineStart))) safe = safe.slice(0, lineStart);
+    if (safe) { yield emit(keepKnownLinks(safe)); pending = pending.slice(safe.length); }
   }
-  if (pending) yield keepKnownLinks(pending);
+  if (pending) yield emit(keepKnownLinks(pending));
   const final = await run.finalMessage();
   if (final.stop_reason === "refusal") yield REFUSAL_NOTE;
   return { stopReason: final.stop_reason ?? null, usage: (final.usage as unknown as Record<string, unknown>) ?? null, raw };

@@ -2313,6 +2313,16 @@ html[data-theme="night"] .fc-steps li p, html[data-theme="dusk"] .fc-steps li p 
 /* Services is a <button>, so the generic `.m2 button` reset kept it at 400
    while the other nav links are 600. */
 .m2-nav .m2-nav-dd-trigger { font-weight: 600; }
+/* "Ask a question" (2027-01): the way into the Ask panel on every page, now
+   that the corner button is gone. A <button> set like its neighbours; the
+   footer carries the same door for phones. */
+.m2-nav .m2-nav-ask { background: var(--v3-bg, var(--paper)); border: 0; border-radius: 999px; box-shadow: 0 0 12px 8px var(--v3-bg, var(--paper)); color: inherit; cursor: pointer; font: inherit; font-weight: 600; letter-spacing: inherit; padding: 10px 4px; white-space: nowrap; }
+.m2-nav .m2-nav-ask:hover { color: var(--bark-dark); }
+/* Just above the menu breakpoint the extra link crowds the logo: close the gaps up. */
+@media (min-width: 1051px) and (max-width: 1180px) { .m2-nav nav { gap: 18px; } }
+.m2-fc-nav .m2-fc-ask { align-items: center; background: none; border: 0; color: var(--ink); cursor: pointer; display: inline-flex; font: inherit; font-size: .92rem; font-weight: 500; padding: 0; }
+.m2-fc-nav .m2-fc-ask:hover { color: var(--bark-dark); }
+@media (max-width: 900px) { .m2-fc-nav .m2-fc-ask { min-height: 44px; } }
 /* Footer box actions (2026-10-06): book first, message second. */
 .fc-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 14px 24px; }
 .fc-alt { color: rgba(247, 237, 228, .82); font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(247, 237, 228, .35); text-underline-offset: 3px; }

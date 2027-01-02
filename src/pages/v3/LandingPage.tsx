@@ -6,6 +6,7 @@ import SiteFooter from "../lab/SiteFooter";
 import Reveal from "./Reveal";
 import type { PathStep } from "../../data/offer";
 import { ctaClick, track } from "../../lib/analytics";
+import { openAsk } from "../../lib/ask";
 import { CONTACT_EMAIL, CONTACT_PATH } from "../../data/contact";
 import { brandPath } from "../lab/connectorMarks";
 import "../lab/madrona-v2.css";
@@ -71,6 +72,7 @@ export default function LandingPage({ c }: { c: LandingConfig }) {
           <div className="ais-actions">
             <NoteButton source={`${c.slug}-hero`} />
             <EmailLink source={`${c.slug}-hero`} />
+            <button type="button" className="ais-email ais-ask" onClick={() => openAsk(undefined, { source: `${c.slug}-hero`, about: c.kicker })}>Ask about this service</button>
             {c.alt && <Link className="ais-alt" to={c.alt.to} onClick={ctaClick(c.alt.label, c.alt.to, `${c.slug}-hero`)}>{c.alt.label} <span aria-hidden="true">→</span></Link>}
           </div>
           <ul className="ais-trust"><li>Free to ask</li><li>Fixed price, in writing</li><li>Yours to keep, no lock-in</li></ul>

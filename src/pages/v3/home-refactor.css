@@ -250,6 +250,8 @@ html[data-theme="night"] .ais-hero,html[data-theme="dusk"] .ais-hero,html[data-t
 /* The ask, by note or email (2026-10-12: booking removed). */
 .v3 .ais-email{color:rgba(247,237,228,.82);font-size:14.5px;font-weight:600;text-decoration:underline;text-decoration-color:rgba(247,237,228,.35);text-underline-offset:3px}
 .v3 .ais-email:hover,.v3 .ais-email:focus-visible{color:#F7EDE4}
+/* "Ask about this service" opens the Ask panel (2027-01); a button set as the email link beside it */
+.v3 .ais-ask{min-height:44px;padding:0;border:0;background:none;font-family:inherit;cursor:pointer}
 .ais-final-actions{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 @media(max-width:900px){.ais-final-actions{grid-column:1;grid-row:auto}}
 @media(max-width:900px){.ais-final-inner{row-gap:14px}.ais-final-actions{margin-top:18px}}

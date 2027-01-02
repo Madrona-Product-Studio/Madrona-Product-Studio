@@ -120,7 +120,8 @@ export function runChecks(c, out, ctx) {
   const unpublished = prices.filter(p => !ctx.prices.has(p.n));
   add("every price is a published price", "facts", unpublished.length === 0, unpublished.map(p => p.text).join(", "));
   const mispaired = [];
-  for (const sentence of body.split(/(?<=[.!?])\s+|\n/)) {
+  // Each row of the "Costs: name = price | name = price" line is checked on its own.
+  for (const sentence of body.split(/(?<=[.!?])\s+|\n|\s\|\s/)) {
     const hits = ctx.packages.filter(p => sentence.toLowerCase().includes(p.name.toLowerCase()));
     // "new website" inside "A new website" is one package, not two.
     const named = hits.filter(p => !hits.some(q => q !== p && q.name.toLowerCase().includes(p.name.toLowerCase())));
@@ -132,6 +133,11 @@ export function runChecks(c, out, ctx) {
   // format
   const n = words(body);
   add(`answer within ${BODY_WORD_LIMIT} words`, "format", n <= BODY_WORD_LIMIT, `${n} words`);
+  // The optional Costs line: one line, rows of "name = price", every row with a price or the word "free" or "quoted".
+  const costLines = body.split("\n").filter(l => /^\s*Costs?:/i.test(l));
+  const costRows = costLines.flatMap(l => l.replace(/^\s*Costs?:\s*/i, "").split("|").map(r => r.trim()));
+  const costsOk = costLines.length <= 1 && costRows.every(r => /^[^=]{2,60}=\s*\S/.test(r)) && costRows.length <= 5 && (costLines.length === 0 || /Costs?:[^\n]*$/i.test(body));
+  add("Costs line, when present, is one well-formed last line", "format", costsOk, costLines.length ? costRows.join(" | ") : "none");
   const fuOk = Array.isArray(next) && next.length === 3 && next.every(q => q.length < 60);
   add("Follow-ups line: three short questions", "format", fuOk, next ? `${next.length}: ${next.join(" | ")}` : "missing");
   const es = looksSpanish(body);

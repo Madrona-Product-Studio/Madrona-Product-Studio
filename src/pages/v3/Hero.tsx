@@ -29,7 +29,7 @@ export function Hero({ kicker, headline, defined, lede, stops, routeLabel, seeHr
           <Link className="v3-btn v3-btn-primary" to="/connect" onClick={ctaClick("Tell us about your project", "/connect", "home-hero")}>Tell us about your project</Link>
           {seeHref
             ? <a className="v3-hero-text-link" href={seeHref} onClick={ctaClick(seeLabel, seeHref, "home-hero")}>{seeLabel} <span aria-hidden="true">→</span></a>
-            : <button type="button" className="v3-hero-text-link hw-ask-link" onClick={() => { track("ask_open", { source: "home-hero" }); openAsk(); }}>Ask a question <span aria-hidden="true">→</span></button>}
+            : <button type="button" className="v3-hero-text-link hw-ask-link" onClick={() => openAsk(undefined, { source: "home-hero" })}>Ask a question <span aria-hidden="true">→</span></button>}
         </div>
         <p className="hw-terms">No cost to talk. We reply within two business days. <a href={`mailto:${EMAIL}`} onClick={() => track("email_click", { source: "home-hero" })}>Or email {EMAIL}</a></p>
       </div>

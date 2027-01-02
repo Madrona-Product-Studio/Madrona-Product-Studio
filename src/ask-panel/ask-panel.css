@@ -1,0 +1,197 @@
+/* Ask panel (concept E, 2027-01): a question, answered.
+   A warm reading panel whose top edge never moves: a card near the top of a
+   desk screen, a top sheet on a phone. On send the visitor's words become the
+   heading; the answer arrives in whole paragraphs, each with its source
+   beneath it. Later questions append under a hairline.
+
+   Everything is scoped under .ak and every class starts with ak-, so the
+   panel can sit on any page. Retheme it by setting the --ak-* properties on
+   .ak (see README.md). Type: 26 greeting, 22 question, 17 reading, 14 notes,
+   one family. The one accent is the small node that breathes while waiting. */
+.ak{
+  --ak-ff:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ak-ground:#FAF4EC;--ak-well:#FFFDF9;
+  --ak-fg:#1a1714;--ak-fg2:#403a33;--ak-mute:#766d62;
+  --ak-line:rgba(26,23,20,.14);--ak-soft:rgba(26,23,20,.06);
+  --ak-act:#2F3135;--ak-act-fg:#F7EDE4;--ak-accent:#E55728;
+  --ak-scrim:rgba(24,25,28,.4);
+  --ak-out:cubic-bezier(.23,1,.32,1);
+  --ak-pad:28px;--ak-kb:0px;--ak-z:80;
+}
+.ak,.ak *,.ak *::before,.ak *::after{box-sizing:border-box}
+.ak-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.ak [hidden]{display:none!important}
+
+.ak-scrim{position:fixed;inset:0;z-index:var(--ak-z);background:var(--ak-scrim);opacity:0;pointer-events:none;transition:opacity 320ms ease}
+.ak.is-open .ak-scrim{opacity:1;pointer-events:auto}
+
+/* ---------- the panel */
+.ak-panel{
+  position:fixed;top:12vh;left:50%;z-index:calc(var(--ak-z) + 1);width:640px;max-width:calc(100vw - 32px);margin:0;max-height:80vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--ak-ground);color:var(--ak-fg);border-radius:18px;
+  box-shadow:0 0 0 1px rgba(26,23,20,.08),0 24px 60px -24px rgba(0,0,0,.6);
+  font:400 17px/1.6 var(--ak-ff);letter-spacing:0;text-align:left;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  opacity:0;visibility:hidden;transform:translateX(-50%) scale(.985);transform-origin:50% 0;
+  transition:opacity 150ms ease,transform 150ms ease,visibility 0s 150ms;
+}
+.ak.is-open .ak-panel{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity 220ms ease,transform 340ms var(--ak-out)}
+.ak-panel.is-asked{height:var(--ak-h,400px)}
+.ak-panel :is(h2,h3,p,ul,ol,dl,dd,dt,button,textarea,a){font-family:var(--ak-ff);letter-spacing:0;text-transform:none}
+.ak-panel :focus-visible{outline:2px solid var(--ak-accent);outline-offset:3px;border-radius:4px}
+.ak-panel textarea:focus-visible{outline:none}
+
+.ak-top{flex:none;display:flex;align-items:center;gap:9px;height:52px;padding:0 6px 0 var(--ak-pad)}
+.ak-mark{display:flex;flex:none}
+.ak-mark :is(img,svg){display:block;width:auto;height:17px}
+.ak-name{margin:0;font:600 14px/1 var(--ak-ff);color:var(--ak-fg2)}
+.ak-sp{flex:1}
+.ak-top .ak-textbtn{min-height:44px;padding:0 10px;font-size:14px;line-height:1.5;color:var(--ak-mute)}
+.ak-top .ak-textbtn:hover{color:var(--ak-fg)}
+.ak-tap{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:999px;background:none;color:var(--ak-mute);cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ak-out)}
+.ak-tap:hover{background:var(--ak-soft);color:var(--ak-fg)}
+.ak-tap:active{transform:scale(.96)}
+.ak-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ak-icon .ak-solid{fill:currentColor;stroke:none}
+.ak-textbtn{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);transition:text-decoration-color 160ms ease}
+.ak-textbtn:hover{text-decoration-color:currentColor}
+
+.ak-start{flex:none;padding:12px var(--ak-pad) 0}
+.ak-hello{margin:0 0 20px;font:560 26px/1.2 var(--ak-ff);letter-spacing:-.016em;color:var(--ak-fg);text-wrap:balance}
+.ak-panel.is-asked .ak-start{display:none}
+
+/* ---------- one generous field */
+.ak-composer{flex:none;margin:0;padding:0 var(--ak-pad)}
+.ak-well{display:grid;grid-template-columns:1fr auto;align-items:end;border-radius:14px;background:var(--ak-well);box-shadow:inset 0 0 0 1px rgba(26,23,20,.18);transition:box-shadow 160ms ease}
+.ak-well:focus-within{box-shadow:inset 0 0 0 1.5px rgba(26,23,20,.7)}
+.ak-well textarea{display:block;width:100%;height:60px;margin:0;padding:17px 0 17px 20px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ak-fg);font:500 17px/26px var(--ak-ff);resize:none;overflow:hidden;-webkit-appearance:none;appearance:none}
+.ak-well textarea::placeholder{color:var(--ak-mute);opacity:1;font-weight:400;transition:color 220ms ease}
+.ak-well.is-hush textarea::placeholder{color:transparent;transition:none}
+.ak-send{display:grid;place-items:center;width:44px;height:44px;flex:none;margin:8px;padding:0;border:0;background:none;cursor:pointer;color:var(--ak-mute)}
+.ak-send span{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;transition:background-color 180ms ease,color 180ms ease,transform 160ms var(--ak-out)}
+.ak-send.is-ready span,.ak-send.is-stop span{background:var(--ak-act);color:var(--ak-act-fg)}
+.ak-send:active span{transform:scale(.94)}
+.ak-send:focus-visible{outline:none}
+.ak-send:focus-visible span{outline:2px solid var(--ak-accent);outline-offset:3px}
+.ak-panel.is-asked .ak-composer{padding-top:12px;border-top:1px solid var(--ak-line)}
+.ak-panel.is-asked .ak-well textarea{height:52px;padding:13px 0 13px 18px;font-weight:400}
+.ak-panel.is-asked .ak-send{margin:4px}
+
+.ak-context{display:flex;align-items:center;gap:2px;margin:10px 0 -4px;font-size:14px;line-height:20px;color:var(--ak-mute)}
+.ak-context b{font-weight:500;color:var(--ak-fg2)}
+.ak-context button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;color:var(--ak-mute);cursor:pointer;position:relative}
+.ak-context button::after{content:"";position:absolute;inset:-10px}
+.ak-context button:hover{color:var(--ak-fg)}
+.ak-context .ak-icon{width:11px;height:11px}
+.ak-panel.is-asked .ak-context{display:none}
+
+/* ---------- rows: example questions, the pages that join them while typing, the next question */
+.ak-rows{margin:0;padding:0;list-style:none}
+.ak-rows li{margin:0;padding:0;list-style:none}
+.ak-row{display:flex;align-items:baseline;gap:12px;width:100%;min-height:44px;margin:0;padding:11px 0;border:0;border-radius:0;background:none;color:var(--ak-fg2);font:400 17px/1.4 var(--ak-ff);text-align:left;text-decoration:none;cursor:pointer}
+.ak-row:hover{color:var(--ak-fg)}
+.ak-row .ak-t{flex:1;min-width:0;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color 160ms ease;text-wrap:pretty}
+.ak-row:hover .ak-t{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.ak-row .ak-k{flex:none;font-size:14px;color:var(--ak-mute)}
+.ak-sugs{flex:none;padding:10px var(--ak-pad) 0}
+.ak-sugs li+li .ak-row{border-top:1px solid var(--ak-line)}
+.ak-sugs mark{background:none;color:var(--ak-fg);font-weight:560}
+.ak-pwrap{height:0;overflow:hidden;transition:height 240ms var(--ak-out)}
+.ak-pwrap .ak-row{border-top:1px solid var(--ak-line)}
+.ak-panel.is-asked .ak-sugs{display:none}
+
+/* ---------- the reading column */
+.ak-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px var(--ak-pad) 40px;
+  /* what runs under the field's rule fades out, so a row is never sliced */
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+/* Scrolled: lines leave under a soft edge at the top too, never a hard cut. */
+.ak-log.is-scrolled{-webkit-mask-image:linear-gradient(transparent,#000 28px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(transparent,#000 28px,#000 calc(100% - 44px),transparent)}
+.ak-log:focus{outline:none}
+.ak-panel:not(.is-asked) .ak-log{display:none}
+.ak-turn{position:relative}
+.ak-turn+.ak-turn{margin-top:36px;padding-top:28px;border-top:1px solid var(--ak-line)}
+.ak-q{margin:0 0 12px;font:560 22px/1.3 var(--ak-ff);letter-spacing:-.012em;color:var(--ak-fg);text-wrap:pretty;overflow-wrap:anywhere;transform-origin:0 0}
+.ak-status{display:flex;align-items:center;gap:10px;margin:0;min-height:27px;color:var(--ak-fg2)}
+.ak-status.is-more{margin-top:10px}
+/* the node marker, breathing while the answer is on its way */
+.ak-node{position:relative;display:inline-block;width:14px;height:14px;flex:none}
+.ak-node::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ak-accent)}
+.ak-node::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--ak-accent);opacity:.55;animation:ak-breathe 1.6s ease-in-out infinite}
+@keyframes ak-breathe{0%,100%{transform:scale(.72);opacity:.2}50%{transform:scale(1);opacity:.7}}
+
+.ak-ans{color:var(--ak-fg2);overflow-wrap:anywhere}
+.ak-ans p{margin:0;font-size:17px;line-height:1.6;color:inherit}
+.ak-open{margin:0 0 .9em}
+.ak-ans .ak-lead{margin:0;color:var(--ak-fg);font-weight:520}
+.ak-ans strong{font-weight:620;color:var(--ak-fg);font-variant-numeric:tabular-nums}
+.ak-ans a{color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color 160ms ease}
+.ak-ans a:hover{text-decoration-color:currentColor}
+.ak-para{margin:0 0 1.1em}
+.ak-ans>:last-child{margin-bottom:0}
+.ak-ans .ak-src{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ak-mute)}
+.ak-src a{color:var(--ak-fg2);text-decoration-color:color-mix(in srgb,currentColor 32%,transparent);position:relative}
+.ak-src a::after{content:"";position:absolute;inset:-13px -4px}
+.ak-src>span{margin-left:8px}
+.ak-src>span+a{margin-left:14px}
+.ak-steps,.ak-points{margin:0 0 1.1em;padding:0;list-style:none;display:grid;gap:8px}
+.ak-steps{counter-reset:ak-n}
+.ak-steps li,.ak-points li{position:relative;margin:0;padding:0 0 0 28px;text-wrap:pretty}
+.ak-steps li{counter-increment:ak-n}
+.ak-steps li::before{content:counter(ak-n);position:absolute;left:0;color:var(--ak-mute);font-variant-numeric:tabular-nums}
+.ak-points li::before{content:"";position:absolute;left:2px;top:.8em;width:10px;height:1px;background:var(--ak-mute)}
+.ak-steps a,.ak-points a{position:relative}
+.ak-steps a::after,.ak-points a::after{content:"";position:absolute;inset:-11px -3px}
+.ak-takes{margin:1.3em 0 0;padding:14px 0 0;border-top:1px solid var(--ak-line)}
+.ak-takes-h{margin:0 0 6px;font:400 14px/1.5 var(--ak-ff);color:var(--ak-mute)}
+.ak-takes dl{margin:0}
+.ak-takes dl div{display:grid;grid-template-columns:1fr auto;gap:0 20px;align-items:baseline;padding:6px 0}
+.ak-takes dt{margin:0;font-weight:400;color:var(--ak-fg)}
+.ak-takes dd{margin:0;font-weight:600;color:var(--ak-fg);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ak-takes small{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--ak-mute)}
+.ak-takes .ak-src{margin-top:8px}
+.ak-nextq{margin-top:18px;border-top:1px solid var(--ak-line);padding-top:4px}
+.ak-nextq .ak-row{align-items:center}
+.ak-nextq .ak-row .ak-icon{flex:none;color:var(--ak-mute)}
+.ak-nextq .ak-row+.ak-row{border-top:1px solid var(--ak-line)}
+.ak-settle{animation:ak-settle 420ms var(--ak-out) both}
+@keyframes ak-settle{from{opacity:0;transform:translateY(5px)}}
+
+/* error and stopped */
+.ak-notice{padding-top:2px;color:var(--ak-fg2)}
+.ak-notice p{margin:0 0 12px}
+.ak-notice p:first-child{color:var(--ak-fg);font-weight:520}
+.ak-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;padding:0 20px;border:0;border-radius:999px;background:var(--ak-act);color:var(--ak-act-fg);font:600 15px/1 var(--ak-ff);cursor:pointer;transition:transform 140ms var(--ak-out)}
+.ak-pill:active{transform:scale(.97)}
+.ak-stopped{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--ak-mute)}
+.ak-stopped .ak-textbtn{color:var(--ak-fg2);position:relative}
+.ak-stopped .ak-textbtn::after{content:"";position:absolute;inset:-12px -6px}
+
+.ak-foot{flex:none;margin:auto 0 0;padding:12px var(--ak-pad) 16px;font-size:14px;line-height:1.5;color:var(--ak-mute)}
+.ak-panel:not(.is-asked) .ak-foot{padding-top:16px;padding-bottom:20px}
+.ak-foot .ak-textbtn{color:var(--ak-fg2);position:relative}
+.ak-foot .ak-textbtn::after{content:"";position:absolute;inset:-12px -6px}
+
+/* motion: a copy of something that is leaving the layout, so it can let go gently */
+.ak-ghost{position:absolute;margin:0;pointer-events:none;z-index:3}
+
+@media (max-width:700px){
+  /* a top sheet: as tall as what it holds, then the whole screen once there is an answer to read */
+  .ak{--ak-pad:20px}
+  .ak-panel{top:0;left:0;width:100vw;max-width:none;max-height:100dvh;border-radius:0 0 20px 20px;padding-top:env(safe-area-inset-top);transform:scale(.985)}
+  .ak.is-open .ak-panel{transform:none}
+  .ak-panel.is-asked{height:100dvh;border-radius:0}
+  .ak-top{height:56px}
+  .ak-start{padding-top:10px}
+  .ak-hello{font-size:24px}
+  .ak-q{font-size:21px}
+  .ak-log{padding-bottom:36px}
+  .ak-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .ak-panel.is-asked .ak-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom) + var(--ak-kb))}
+  .ak-panel:not(.is-asked) .ak-foot{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ak *,.ak *::before,.ak *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .ak-node::after{animation:none;opacity:.55;transform:none}
+}

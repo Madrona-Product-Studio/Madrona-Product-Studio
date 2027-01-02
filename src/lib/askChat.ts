@@ -1,28 +1,37 @@
-// The Ask conversation, shared by the corner panel (components/AskMadrona.tsx)
-// and the full page (/ask, pages/v3/AskPage.tsx), 2026-11-28. One
-// conversation per tab, kept in sessionStorage, so starting in the panel and
-// opening /ask carries on where you were.
+// The Ask conversation on this site, shared by the panel
+// (components/AskMadrona.tsx, on the reusable src/ask-panel) and the full page
+// (/ask, pages/v3/AskPage.tsx). One conversation per tab, kept in
+// sessionStorage, so starting in the panel and opening /ask carries on where
+// you were.
 //
-// 2026-12-06 (R2): Stop and Try again; a stream counts as finished only when
-// the server sends "done"; plain error wording; and the short brief that
-// "Talk to a person" carries to /connect.
-import { useCallback, useEffect, useRef, useState } from "react";
+// The streaming request itself lives in src/ask-panel/useAskConversation.ts
+// (2027-01: moved there so the panel can be lifted into the shared engine);
+// this file supplies what is the site's own: the starters, the pages an answer
+// may cite, the analytics sink and the hand-off brief.
 import askIndex from "../data/askIndex.json";
 import { track } from "./analytics";
-import { classifyAnswer, linkCount } from "./askSignals";
+import { classifyAnswer } from "./askSignals";
+import { splitCosts, splitFollowUps } from "../ask-panel/parseAnswer";
+import { useAskConversation, type AskTurn } from "../ask-panel/useAskConversation";
 
+export { splitCosts, splitFollowUps };
 // `stopped`: the visitor pressed Stop, or the stream ended early; the text so
 // far is kept and marked incomplete. `error`: nothing usable came back.
-export type Turn = { role: "user" | "assistant"; content: string; error?: boolean; stopped?: boolean };
+export type Turn = AskTurn;
 
-const KEY = "ask-madrona";
+export const KEY = "ask-madrona";
 export const BRIEF_KEY = "ask-brief";
 
-// Owners' own words (2026-12-06). The panel shows three; /ask shows two per door.
+// The panel's example questions (Charlie's pick and order, 2027-01-01). The
+// first three show in the empty panel; all six are suggested while typing.
+// /ask keeps its own grouped starters below.
 export const STARTERS = [
-  "I spend Friday nights chasing invoices. Can AI do that?",
-  "Our website is five years old. Is it worth redoing?",
-  "I have an app idea and no developer. Where do I start?",
+  "What is Madrona?",
+  "How do I get started with AI?",
+  "Where could AI help a small service business?",
+  "What should I not use AI for?",
+  "I have an idea for an app. What should I build first?",
+  "How does working with Madrona start?",
 ];
 export const STARTER_GROUPS: { door: string; questions: string[] }[] = [
   { door: "AI & automation", questions: ["I spend Friday nights chasing invoices. Can AI do that?", "What should I not use AI for?"] },
@@ -51,118 +60,30 @@ export function placesIn(text: string): Place[] {
   return out.slice(0, 3);
 }
 
-// The model ends each answer with "Follow-ups: a | b | c" (api/ask.ts). Split it
-// off; while streaming, hide any partial start of that line too.
-export function splitFollowUps(text: string): { body: string; next: string[] } {
-  const m = text.match(/\n?\s*Follow-ups?:\s*(.*)$/i);
-  if (m) return { body: text.slice(0, m.index).trimEnd(), next: m[1].split("|").map(q => q.trim().replace(/^["“]|["”]$/g, "")).filter(q => q.length > 2 && q.length < 90).slice(0, 3) };
-  const partial = text.match(/\n\s*F(o(l(l(o(w(-(u(p(s)?)?)?)?)?)?)?)?)?$/i);
-  return { body: partial ? text.slice(0, partial.index).trimEnd() : text, next: [] };
-}
-
 // Plain wording for every failure; never setup or provider language.
-const ERR = {
-  offline: "Ask isn't answering right now. Your question is saved.",
+export const ASK_PAGE_ERRORS = {
+  offline: "Ask Madrona isn't answering right now. Your question is saved.",
   network: "That one didn't come through. Your question is saved.",
   empty: "No answer came back. Your question is saved.",
 };
+export const ASK_ENDPOINT = "/api/ask";
+// Analytics for both surfaces: labels and counts only (lib/askSignals.ts).
+export const askEvent = (name: string, data: Record<string, string | number>) => track(name, data);
 
-function load(): Turn[] {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(KEY) || "[]");
-    return Array.isArray(saved)
-      ? saved.filter(t => t && typeof t.content === "string" && (t.role === "user" || t.role === "assistant")).map(t => ({ role: t.role, content: t.content, stopped: Boolean(t.stopped) }))
-      : [];
-  } catch { return []; }
-}
-
+// The /ask page's conversation (the panel makes its own with the same key).
 export function useAskChat(pathname: string) {
-  const [turns, setTurns] = useState<Turn[]>(load);
-  const [busy, setBusy] = useState(false);
-  const turnsRef = useRef(turns);
-  const abort = useRef<AbortController | null>(null);
-  useEffect(() => { turnsRef.current = turns; }, [turns]);
-
-  useEffect(() => {
-    try { sessionStorage.setItem(KEY, JSON.stringify(turns.filter(t => !t.error).slice(-12))); } catch { /* private mode */ }
-  }, [turns]);
-
-  // Ask a question. With `retry`, the last question and its failed or stopped
-  // answer are replaced rather than repeated.
-  const run = useCallback(async (raw: string, retry = false) => {
-    const question = raw.trim();
-    if (!question || abort.current) return;
-    const base = retry ? turnsRef.current.slice(0, -2) : turnsRef.current;
-    const history = base.filter(t => !t.error && !t.stopped).slice(-8).map(({ role, content }) => ({ role, content }));
-    const controller = new AbortController();
-    abort.current = controller;
-    setBusy(true);
-    setTurns([...base, { role: "user", content: question }, { role: "assistant", content: "" }]);
-    track("ask_question", { page: pathname });
-    const setReply = (content: string, flags: { error?: boolean; stopped?: boolean } = {}) => setTurns(t => [...t.slice(0, -1), { role: "assistant", content, ...flags }]);
-    let text = "";
-    let done = false;
-    try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, history, page: pathname }), signal: controller.signal });
-      if (!res.ok || !res.body || !(res.headers.get("content-type") ?? "").includes("text/event-stream")) {
-        const body = await res.json().catch(() => ({}));
-        // The route's own words for limits and too-long questions are plain; anything else gets ours.
-        throw new Error((res.status === 429 || res.status === 400) && typeof body.error === "string" ? body.error : ERR.offline);
-      }
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      for (;;) {
-        const { value, done: end } = await reader.read();
-        if (end) break;
-        buffer += decoder.decode(value, { stream: true });
-        let cut: number;
-        while ((cut = buffer.indexOf("\n\n")) >= 0) {
-          const line = buffer.slice(0, cut).trim();
-          buffer = buffer.slice(cut + 2);
-          if (!line.startsWith("data: ")) continue;
-          const event = JSON.parse(line.slice(6));
-          if (event.type === "text") { text += event.text; setReply(text); }
-          else if (event.type === "done") done = true;
-          else if (event.type === "error") throw new Error(ERR.network);
-        }
-      }
-      if (!text) throw new Error(ERR.empty);
-      // A stream that ends without "done" was cut off: keep the text, mark it.
-      if (!done) setReply(text, { stopped: true });
-      // What the answer did, as a label only: no question or answer text.
-      // A stream that was cut off counts as an error, not as an answer.
-      track("ask_answer", { page: pathname, outcome: done ? classifyAnswer(text) : "error", links: done ? linkCount(text) : 0 });
-    } catch (error) {
-      // The visitor pressing Stop is their choice, not a failure: no event.
-      if (!controller.signal.aborted) track("ask_answer", { page: pathname, outcome: "error", links: 0 });
-      if (text) setReply(text, { stopped: true });
-      else if (controller.signal.aborted) setTurns(t => t.slice(0, -1).concat({ role: "assistant", content: "", stopped: true }));
-      else setReply(error instanceof Error && error.message ? error.message : ERR.network, { error: true });
-    } finally {
-      abort.current = null;
-      setBusy(false);
-    }
-  }, [pathname]);
-
-  const ask = useCallback((q: string) => { void run(q); }, [run]);
-  const stop = useCallback(() => { abort.current?.abort(); }, []);
-  const retry = useCallback(() => {
-    const last = [...turnsRef.current].reverse().find(t => t.role === "user");
-    if (last) void run(last.content, true);
-  }, [run]);
-  const clear = useCallback(() => setTurns([]), []);
-  const lastQuestion = useCallback(() => [...turnsRef.current].reverse().find(t => t.role === "user")?.content ?? "", []);
-  return { turns, busy, ask, stop, retry, clear, lastQuestion };
+  return useAskConversation({ endpoint: ASK_ENDPOINT, page: pathname, storageKey: KEY, onEvent: askEvent, classify: classifyAnswer, errors: ASK_PAGE_ERRORS });
 }
 
 // "Talk to a person": the conversation as a short brief the visitor reads and
 // can edit on /connect before anything is sent. Kept in this tab only
 // (sessionStorage), so none of it travels in a URL.
-export function handOff(turns: Turn[]) {
+export function handOff(turns: Turn[], draft = "") {
   const questions = turns.filter(t => t.role === "user").map(t => t.content.trim()).slice(-4);
+  // Nothing asked yet, but something typed: carry that instead.
+  if (!questions.length && draft.trim()) questions.push(draft.trim().slice(0, 600));
   const lastAnswer = [...turns].reverse().find(t => t.role === "assistant" && !t.error && t.content)?.content ?? "";
-  const gist = splitFollowUps(lastAnswer).body.replace(LINK, "$1").replace(/\*\*/g, "").split(/\n+/).map(s => s.replace(/^\s*(-|\*|\d+\.)\s+/, "").trim()).find(Boolean) ?? "";
+  const gist = splitCosts(splitFollowUps(lastAnswer).body).body.replace(LINK, "$1").replace(/\*\*/g, "").split(/\n+/).map(s => s.replace(/^\s*(-|\*|\d+\.)\s+/, "").trim()).find(Boolean) ?? "";
   const brief = [
     questions.length ? `From my Ask Madrona conversation:\n${questions.map(q => `- ${q}`).join("\n")}` : "",
     gist ? `The answer began: "${gist.length > 280 ? `${gist.slice(0, 280).trimEnd()}…` : gist}"` : "",
