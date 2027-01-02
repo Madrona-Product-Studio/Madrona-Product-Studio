@@ -903,6 +903,22 @@
     },
     {
      "t": "h3",
+     "x": "A first look at your idea"
+    },
+    {
+     "t": "li",
+     "x": "A conversation about the idea and who it is for"
+    },
+    {
+     "t": "li",
+     "x": "A look at what already exists"
+    },
+    {
+     "t": "li",
+     "x": "A written proposal"
+    },
+    {
+     "t": "h3",
      "x": "Validation sprint"
     },
     {

@@ -142,19 +142,26 @@ export const COMMERCE_PATH: PathStep[] = [
 
 // New Products offer (Charlie, 2026-10-05): prove the idea cheaply first;
 // the build and the ongoing partnership are quoted once the idea has proof.
+// 2027-01-02 (Charlie): founders get a light first step, free: about two
+// hours on the idea, ending in a written proposal.
 export const PRODUCT_PATH: PathStep[] = [
   {
-    id: "validate", n: "01", name: "Validation sprint", price: "From $4,500",
+    id: "first-look", n: "01", name: "A first look at your idea", price: "Free",
+    line: "About two hours on your idea, ending in a written proposal.",
+    gets: ["A conversation about the idea and who it is for", "A look at what already exists", "A written proposal: what to test first, and what it would cost"],
+  },
+  {
+    id: "validate", n: "02", name: "Validation sprint", price: "From $4,500",
     line: "Test the idea with real people before you commit a real budget.",
     gets: ["A clickable prototype of the core idea", "Sessions with the people it is for", "A written go, change, or stop, with what the first version should be"],
   },
   {
-    id: "build", n: "02", name: "Prototype to first release", price: "Quoted after validation",
+    id: "build", n: "03", name: "Prototype to first release", price: "Quoted after validation",
     line: "The smallest version worth shipping, in real hands.",
     gets: ["Design and engineering from one senior team", "AI features where they genuinely help", "Launched, with the measures that matter set up from day one", "The code and accounts are yours"],
   },
   {
-    id: "partner", n: "03", name: "Product partner", price: "Monthly, quoted",
+    id: "partner", n: "04", name: "Product partner", price: "Monthly, quoted",
     line: "A senior product lead in your corner after launch.",
     gets: ["What to build next, decided from real usage", "Ongoing design and engineering as needed", "Month to month"],
   },

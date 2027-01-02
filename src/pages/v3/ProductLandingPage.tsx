@@ -26,7 +26,7 @@ const CONFIG: LandingConfig = {
   path: {
     heading: "Prove it before you pay to build it.",
     steps: PRODUCT_PATH,
-    timing: { validate: "Weeks 1 to 4", build: "Months 2 and 3", partner: "After launch" },
+    timing: { "first-look": "First", validate: "Weeks 1 to 4", build: "Months 2 and 3", partner: "After launch" },
   },
   showcase: {
     kicker: "Products we build",
