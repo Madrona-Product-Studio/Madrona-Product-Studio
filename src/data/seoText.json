@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30",
+ "generated": "2027-01-02",
  "pages": {
   "/ai-opportunities": {
    "blocks": [
@@ -33,23 +33,23 @@
     },
     {
      "t": "p",
-     "x": "Pick the one that sounds like what you need. Every engagement starts the same way: one free conversation."
+     "x": "Pick the one that sounds like what you need. Every project starts the same way: a free first look, ending in a written proposal."
     },
     {
      "t": "li",
-     "x": "01AI & automationThe invoices, inbox, and follow-up, handled.Practical AI and tools built on your real workflows, with a person checking anything that matters."
+     "x": "01AI for the routine workThe invoices, inbox, and follow-up, handled.Practical AI and tools built on your real workflows, with a person checking anything that matters."
     },
     {
      "t": "li",
-     "x": "02Branding & web designA website you’re proud to send people to.Brands and websites, designed and built to a high bar."
+     "x": "02A brand and websiteA website you’re proud to send people to.Brands and websites, designed and built to a high bar."
     },
     {
      "t": "li",
-     "x": "03Ecommerce & loyaltySell online, and turn first orders into regulars.Online stores that make buying easy, and the memberships, rewards, and follow-up that turn first orders into regulars."
+     "x": "03An online storeSell online, and turn first orders into regulars.Online stores that make buying easy, and the memberships, rewards, and follow-up that turn first orders into regulars."
     },
     {
      "t": "li",
-     "x": "04App & product developmentTurn a good idea into a real product.From prototype to launched product. We build and run our own, so we know what launching takes."
+     "x": "04A new app or productTurn a good idea into a real product.From prototype to launched product. We build and run our own, so we know what launching takes."
     },
     {
      "t": "p",
@@ -69,7 +69,7 @@
     },
     {
      "t": "h3",
-     "x": "Scope and price, yours to keep"
+     "x": "A written proposal, yours to keep"
     },
     {
      "t": "h3",
@@ -81,7 +81,7 @@
    "blocks": [
     {
      "t": "p",
-     "x": "AI & automation"
+     "x": "AI for the routine work"
     },
     {
      "t": "h1",
@@ -89,7 +89,7 @@
     },
     {
      "t": "p",
-     "x": "We set AI up on the tools you already use, in about two weeks. It does the routine work; anything that matters waits for you."
+     "x": "Most teams have tried AI. Few rely on it yet. We pick the first job with you, set it up on the tools you already use, and teach your team to run it and check it."
     },
     {
      "t": "li",
@@ -181,7 +181,7 @@
     },
     {
      "t": "h3",
-     "x": "Operations Assessment"
+     "x": "A first look"
     },
     {
      "t": "li",
@@ -189,11 +189,11 @@
     },
     {
      "t": "li",
-     "x": "The three to five best opportunities, ranked by time saved and effort"
+     "x": "The few jobs worth handing over, ranked by time saved and effort"
     },
     {
      "t": "li",
-     "x": "A written plan"
+     "x": "A written proposal"
     },
     {
      "t": "h3",
@@ -205,11 +205,39 @@
     },
     {
      "t": "li",
-     "x": "Your top jobs, end to end"
+     "x": "One named job, end to end"
     },
     {
      "t": "li",
      "x": "Your team can run it"
+    },
+    {
+     "t": "li",
+     "x": "30 days of check-ins"
+    },
+    {
+     "t": "li",
+     "x": "Each further job from $1,500"
+    },
+    {
+     "t": "h3",
+     "x": "Keep it running, only if you want it"
+    },
+    {
+     "t": "li",
+     "x": "A monthly check that each job still does what it should"
+    },
+    {
+     "t": "li",
+     "x": "Fixes when a tool or an account changes"
+    },
+    {
+     "t": "li",
+     "x": "One small improvement a month"
+    },
+    {
+     "t": "li",
+     "x": "Cancel any time"
     },
     {
      "t": "h3",
@@ -228,12 +256,16 @@
      "x": "You own the code and the accounts, with hosting billed to you directly"
     },
     {
+     "t": "li",
+     "x": "Optional support if you want new jobs added later"
+    },
+    {
      "t": "p",
      "x": "Fair questions"
     },
     {
      "t": "h2",
-     "x": "What owners ask first."
+     "x": "What people ask first."
     },
     {
      "t": "h3",
@@ -265,15 +297,15 @@
     },
     {
      "t": "p",
-     "x": "The assessment tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
+     "x": "The first look tells you before you spend anything, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
     },
     {
      "t": "h3",
-     "x": "Is the first conversation really free?"
+     "x": "Is the first look really free?"
     },
     {
      "t": "p",
-     "x": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too."
+     "x": "Yes. Send a note about what eats your week and we reply within two business days. Then we spend about two hours looking at your week together, and you get a written proposal with a fixed scope and price. If AI is not the right tool, we will say so."
     },
     {
      "t": "p",
@@ -303,11 +335,11 @@
     },
     {
      "q": "What if it doesn't work for us?",
-     "a": "The assessment tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
+     "a": "The first look tells you before you spend anything, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
     },
     {
-     "q": "Is the first conversation really free?",
-     "a": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If an assessment makes sense, we will say so, and if it doesn't, we will say that too."
+     "q": "Is the first look really free?",
+     "a": "Yes. Send a note about what eats your week and we reply within two business days. Then we spend about two hours looking at your week together, and you get a written proposal with a fixed scope and price. If AI is not the right tool, we will say so."
     }
    ]
   },
@@ -315,7 +347,7 @@
    "blocks": [
     {
      "t": "p",
-     "x": "Ecommerce & loyalty"
+     "x": "An online store"
     },
     {
      "t": "h1",
@@ -323,7 +355,7 @@
     },
     {
      "t": "p",
-     "x": "We set up your Shopify store in about two weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to."
+     "x": "We set up your Shopify store in four to six weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to."
     },
     {
      "t": "li",
@@ -415,7 +447,7 @@
     },
     {
      "t": "h3",
-     "x": "Store review"
+     "x": "A first look"
     },
     {
      "t": "li",
@@ -427,7 +459,7 @@
     },
     {
      "t": "li",
-     "x": "A fixed quote for the build"
+     "x": "A written proposal with a fixed price"
     },
     {
      "t": "h3",
@@ -446,16 +478,24 @@
      "x": "Taught to run it yourself"
     },
     {
+     "t": "li",
+     "x": "Rewards and reorder reminders added from $750"
+    },
+    {
      "t": "h3",
-     "x": "Growth, only if you want it"
+     "x": "Keep it running, only if you want it"
     },
     {
      "t": "li",
-     "x": "Win-back and review requests running and improving"
+     "x": "A monthly check on orders, follow-up, reviews, and rewards"
     },
     {
      "t": "li",
-     "x": "A short monthly read on what sold and what to try"
+     "x": "Fixes when Shopify or an app changes"
+    },
+    {
+     "t": "li",
+     "x": "One small improvement a month"
     },
     {
      "t": "li",
@@ -467,7 +507,7 @@
     },
     {
      "t": "h2",
-     "x": "What owners ask first."
+     "x": "What people ask first."
     },
     {
      "t": "h3",
@@ -479,7 +519,15 @@
     },
     {
      "t": "h3",
-     "x": "What does “from $2,500” include?"
+     "x": "How does it start?"
+    },
+    {
+     "t": "p",
+     "x": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
+    },
+    {
+     "t": "h3",
+     "x": "What does “from $3,500” include?"
     },
     {
      "t": "p",
@@ -503,11 +551,11 @@
     },
     {
      "t": "h3",
-     "x": "Do I need the monthly growth plan?"
+     "x": "Do I need the monthly plan?"
     },
     {
      "t": "p",
-     "x": "No. It is there if you want the follow-up and reviews tuned for you. Most stores start without it."
+     "x": "No. Keep it running is $250 a month, and it is there if you want someone checking the store, the follow-up, and the rewards each month. Most stores start without it."
     },
     {
      "t": "h2",
@@ -524,7 +572,11 @@
      "a": "It is reliable, easy to run yourself, and has the payments, shipping, and apps a small store needs. If you are on another platform that works for you, we can work with that instead."
     },
     {
-     "q": "What does “from $2,500” include?",
+     "q": "How does it start?",
+     "a": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
+    },
+    {
+     "q": "What does “from $3,500” include?",
      "a": "A store on a proven theme, your products loaded (you supply photos and descriptions, or we help), payments, shipping or pickup, and tax set up, and an hour teaching you to run it. A large catalog or moving an existing store is quoted in writing."
     },
     {
@@ -536,8 +588,8 @@
      "a": "Setup is from $750. The rewards app is billed by its maker, and many have a free tier for smaller stores."
     },
     {
-     "q": "Do I need the monthly growth plan?",
-     "a": "No. It is there if you want the follow-up and reviews tuned for you. Most stores start without it."
+     "q": "Do I need the monthly plan?",
+     "a": "No. Keep it running is $250 a month, and it is there if you want someone checking the store, the follow-up, and the rewards each month. Most stores start without it."
     }
    ]
   },
@@ -545,11 +597,11 @@
    "blocks": [
     {
      "t": "p",
-     "x": "Branding & web design"
+     "x": "A brand and website"
     },
     {
      "t": "h1",
-     "x": "A website you’re proud to send people to, live in two weeks."
+     "x": "A website you’re proud to send people to, live in four to six weeks."
     },
     {
      "t": "p",
@@ -641,7 +693,7 @@
     },
     {
      "t": "h3",
-     "x": "Website review"
+     "x": "A first look"
     },
     {
      "t": "li",
@@ -653,7 +705,7 @@
     },
     {
      "t": "li",
-     "x": "A fixed quote if a new site makes sense"
+     "x": "A written proposal with a fixed price"
     },
     {
      "t": "h3",
@@ -672,8 +724,16 @@
      "x": "A site you can update yourself"
     },
     {
+     "t": "li",
+     "x": "Most sites land between $3,000 and $6,000"
+    },
+    {
+     "t": "li",
+     "x": "Bigger sites, or brand and site together, quoted in writing"
+    },
+    {
      "t": "h3",
-     "x": "Care, only if you want it"
+     "x": "Keep it running, only if you want it"
     },
     {
      "t": "li",
@@ -681,7 +741,11 @@
     },
     {
      "t": "li",
-     "x": "No contract"
+     "x": "One small improvement a month"
+    },
+    {
+     "t": "li",
+     "x": "Cancel any time"
     },
     {
      "t": "li",
@@ -693,15 +757,23 @@
     },
     {
      "t": "h2",
-     "x": "What owners ask first."
+     "x": "What people ask first."
     },
     {
      "t": "h3",
-     "x": "What does “from $2,000” include?"
+     "x": "What does “from $3,000” include?"
     },
     {
      "t": "p",
-     "x": "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts."
+     "x": "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. Most sites land between $3,000 and $6,000. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts."
+    },
+    {
+     "t": "h3",
+     "x": "How does it start?"
+    },
+    {
+     "t": "p",
+     "x": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
     },
     {
      "t": "h3",
@@ -709,7 +781,7 @@
     },
     {
      "t": "p",
-     "x": "Yes. We build on a platform you can edit, show you how, and leave a short guide. Care is there if you would rather hand changes off."
+     "x": "Yes. We build on a platform you can edit, show you how, and leave a short guide. The Keep it running plan is there if you would rather hand changes off."
     },
     {
      "t": "h3",
@@ -717,7 +789,7 @@
     },
     {
      "t": "p",
-     "x": "No. Your hosting or platform plan is paid directly to the provider. Our care plan is optional, and you can pay as you go instead."
+     "x": "No. Your hosting or platform plan is paid directly to the provider. Our Keep it running plan is $250 a month, optional, and month to month."
     },
     {
      "t": "h3",
@@ -746,16 +818,20 @@
    ],
    "faq": [
     {
-     "q": "What does “from $2,000” include?",
-     "a": "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts."
+     "q": "What does “from $3,000” include?",
+     "a": "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. Most sites land between $3,000 and $6,000. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts."
+    },
+    {
+     "q": "How does it start?",
+     "a": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
     },
     {
      "q": "Can I update it myself?",
-     "a": "Yes. We build on a platform you can edit, show you how, and leave a short guide. Care is there if you would rather hand changes off."
+     "a": "Yes. We build on a platform you can edit, show you how, and leave a short guide. The Keep it running plan is there if you would rather hand changes off."
     },
     {
      "q": "Do I have to pay monthly?",
-     "a": "No. Your hosting or platform plan is paid directly to the provider. Our care plan is optional, and you can pay as you go instead."
+     "a": "No. Your hosting or platform plan is paid directly to the provider. Our Keep it running plan is $250 a month, optional, and month to month."
     },
     {
      "q": "Do you write the words?",
@@ -771,7 +847,7 @@
    "blocks": [
     {
      "t": "p",
-     "x": "App & product development"
+     "x": "A new app or product"
     },
     {
      "t": "h1",
@@ -847,6 +923,22 @@
     },
     {
      "t": "h3",
+     "x": "A first look"
+    },
+    {
+     "t": "li",
+     "x": "A conversation about the idea and who it is for"
+    },
+    {
+     "t": "li",
+     "x": "A look at what already exists"
+    },
+    {
+     "t": "li",
+     "x": "A written proposal"
+    },
+    {
+     "t": "h3",
      "x": "Validation sprint"
     },
     {
@@ -878,6 +970,10 @@
      "x": "Launched, with the measures that matter set up from day one"
     },
     {
+     "t": "li",
+     "x": "The code and accounts are yours"
+    },
+    {
      "t": "h3",
      "x": "Product partner"
     },
@@ -899,7 +995,7 @@
     },
     {
      "t": "h2",
-     "x": "What owners ask first."
+     "x": "What people ask first."
     },
     {
      "t": "h3",
@@ -908,6 +1004,14 @@
     {
      "t": "p",
      "x": "A few weeks to make the idea concrete and put it in front of the people it is for: a clickable prototype, real sessions, and a written go, change, or stop. It is the cheapest way to find out before you spend more."
+    },
+    {
+     "t": "h3",
+     "x": "How does it start?"
+    },
+    {
+     "t": "p",
+     "x": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
     },
     {
      "t": "h3",
@@ -956,6 +1060,10 @@
      "a": "A few weeks to make the idea concrete and put it in front of the people it is for: a clickable prototype, real sessions, and a written go, change, or stop. It is the cheapest way to find out before you spend more."
     },
     {
+     "q": "How does it start?",
+     "a": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
+    },
+    {
      "q": "What does the build cost?",
      "a": "It depends on what validation shows the first version needs, so we quote it in writing after the sprint, before anything starts."
     },
@@ -976,28 +1084,100 @@
   "/about": {
    "blocks": [
     {
-     "t": "h1",
+     "t": "p",
      "x": "About"
     },
     {
-     "t": "p",
-     "x": "A small, senior studio in the Pacific Northwest."
+     "t": "h1",
+     "x": "A small, senior product studio in the Pacific Northwest."
     },
     {
      "t": "p",
-     "x": "We design websites and brands, build new products, and put AI to work inside your business: in your inbox, your paperwork, and your customer follow-up."
+     "x": "We design and build websites, online stores, new products, and AI tools for owner-run businesses, nonprofits, and founders."
     },
     {
-     "t": "p",
-     "x": "Every engagement is led by Charlie Koch, with trusted senior designers, engineers, and researchers brought in as the work needs them."
+     "t": "h2",
+     "x": "What we do"
     },
     {
      "t": "li",
-     "x": "Senior team from the startSenior from the first conversation, with the right specialists brought in as the work needs them."
+     "x": "AI for the routine work"
     },
     {
      "t": "li",
-     "x": "Principal-ledDirect partnership from first conversation to delivery."
+     "x": "A brand and website"
+    },
+    {
+     "t": "li",
+     "x": "An online store"
+    },
+    {
+     "t": "li",
+     "x": "A new app or product"
+    },
+    {
+     "t": "h2",
+     "x": "Who we serve"
+    },
+    {
+     "t": "li",
+     "x": "Owner-run businessesSmall teams with more to do than people to do it."
+    },
+    {
+     "t": "li",
+     "x": "NonprofitsNonprofits pay half."
+    },
+    {
+     "t": "li",
+     "x": "FoundersAnyone with an idea worth building."
+    },
+    {
+     "t": "h2",
+     "x": "Where"
+    },
+    {
+     "t": "li",
+     "x": "Bellingham, WashingtonWorking with teams across the Pacific Northwest and beyond."
+    },
+    {
+     "t": "p",
+     "x": "Who you work with"
+    },
+    {
+     "t": "h2",
+     "x": "One principal, and the people the work calls for."
+    },
+    {
+     "t": "p",
+     "x": "Leads every project, from the first conversation to delivery. Former product leader at Microsoft, REI, and Healthline."
+    },
+    {
+     "t": "p",
+     "x": "Senior specialists who join when the work needs them"
+    },
+    {
+     "t": "li",
+     "x": "01DesignersProduct, UX/UI, Visual"
+    },
+    {
+     "t": "li",
+     "x": "02ResearchersUser, Market, Strategy"
+    },
+    {
+     "t": "li",
+     "x": "03Data & AnalyticsInsights, Metrics"
+    },
+    {
+     "t": "li",
+     "x": "04EngineersWeb, Mobile, Integrations"
+    },
+    {
+     "t": "li",
+     "x": "05MarketersGo-to-market, Growth"
+    },
+    {
+     "t": "li",
+     "x": "06Content & BrandMessaging, Copy, Brand voice"
     },
     {
      "t": "p",
@@ -1593,7 +1773,7 @@
     },
     {
      "t": "p",
-     "x": "AI & automation"
+     "x": "AI for the routine work"
     },
     {
      "t": "li",
@@ -1605,7 +1785,7 @@
     },
     {
      "t": "p",
-     "x": "Branding & web design"
+     "x": "A brand and website"
     },
     {
      "t": "li",
@@ -1617,7 +1797,7 @@
     },
     {
      "t": "p",
-     "x": "Ecommerce & loyalty"
+     "x": "An online store"
     },
     {
      "t": "li",
@@ -1629,7 +1809,7 @@
     },
     {
      "t": "p",
-     "x": "App & product development"
+     "x": "A new app or product"
     },
     {
      "t": "li",
@@ -1737,19 +1917,19 @@
     },
     {
      "t": "li",
-     "x": "ServiceAI & automation for small businessesGet your week back."
+     "x": "ServiceAI automation for small businessesGet your week back."
     },
     {
      "t": "li",
-     "x": "ServiceEcommerce & loyaltyA Shopify store set up in about two weeks from $2,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750."
+     "x": "ServiceEcommerce & loyalty for small businessesA Shopify store set up in four to six weeks from $3,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750."
     },
     {
      "t": "li",
-     "x": "ServiceBranding & web designA clear, fast website for your small business, designed and built from $2,000 and live in one to two weeks."
+     "x": "ServiceBranding & web design for small businessesA clear, fast website for your small business, designed and built from $3,000 and live in four to six weeks."
     },
     {
      "t": "li",
-     "x": "ServiceApp & product developmentTurn a good idea into a real product without betting the business on it."
+     "x": "ServiceApp & product development for foundersTurn a good idea into a real product without betting the business on it."
     },
     {
      "t": "p",
@@ -1769,7 +1949,7 @@
     },
     {
      "t": "li",
-     "x": "PageResourcesTools and articles from Madrona Product Studio: interactive demos of the AI agents we deploy on real business workflows, and essays, guides, and artifacts on building software i…"
+     "x": "PageResourcesFree help for putting AI to work in a small business: a two-minute AI opportunity assessment, plain-language guides and copy-and-paste prompts, interactive demos of the AI agent…"
     },
     {
      "t": "li",
@@ -1881,7 +2061,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -1985,7 +2165,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your books, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where this would actually help on your books, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2089,7 +2269,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether an industry agent would earn its keep in your trade, and what its base file should watch."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing whether an industry agent would earn its keep in your trade, and what its base file should watch."
     },
     {
      "t": "p",
@@ -2209,7 +2389,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your inbox, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where this would actually help on your inbox, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2313,7 +2493,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your books, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where an agent like this would actually help on your books, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2417,7 +2597,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2521,7 +2701,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help with your customers, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where this would actually help with your customers, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2625,7 +2805,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your reviews, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where this would actually help on your reviews, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2729,7 +2909,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether a best-customers agent would earn its keep on your operation, and what it should watch for."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing whether a best-customers agent would earn its keep on your operation, and what it should watch for."
     },
     {
      "t": "p",
@@ -2849,7 +3029,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether a contract agent would earn its keep in your operation, and what it should watch for."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing whether a contract agent would earn its keep in your operation, and what it should watch for."
     },
     {
      "t": "p",

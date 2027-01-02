@@ -472,7 +472,7 @@ function ResultStage({ report, answers, code, permalink, onRetake }: {
     <div className="wts-next">
       <div className="wts-next-col">
         <p className="wts-rail-label">Send it to us</p>
-        <p className="wts-next-line">Send us this report with a short note and we reply within two business days.{count > 0 && <> The {SETUP_SPRINT.name} gets step 1 running in two weeks, at a fixed price.</>}</p>
+        <p className="wts-next-line">Send us this report with a short note and we reply within two business days.{count > 0 && <> The {SETUP_SPRINT.name} gets step 1 running in four to six weeks, at a fixed price.</>}</p>
         <Link className="sa-primary" to={connectHref(report, answers)} onClick={() => track("wts_cta_click", { read: report.title, to: "/connect" })}>
           Send us this report <span aria-hidden="true">→</span>
         </Link>

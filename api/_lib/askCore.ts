@@ -11,7 +11,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { AREAS } from "../../src/data/areas.js";
-import { AI_PATH, BRAND_PATH, COMMERCE_PATH, PRODUCT_PATH, SETUP_SPRINT, type PathStep } from "../../src/data/offer.js";
+import { AI_PATH, BRAND_PATH, COMMERCE_PATH, FIRST_LOOK, NONPROFIT, PRODUCT_PATH, SETUP_SPRINT, type PathStep } from "../../src/data/offer.js";
 import askIndex from "../../src/data/askIndex.json" with { type: "json" };
 
 export const MODEL = process.env.ASK_MODEL || "claude-opus-5-5";
@@ -21,12 +21,18 @@ const HISTORY_CHARS = 3000;
 export const MAX_TOKENS = 3000;
 const steps = (path: PathStep[]) => path.map(s => `  - ${s.name} (${s.price}): ${s.line}`).join("\n");
 
+// Nonprofits pay half (Charlie, 2027-01-02). The half prices are worked out
+// here from the same steps the pages render, so they are published prices too
+// (PUBLISHED_PRICES reads every dollar amount in FACTS) and cannot drift.
+const halve = (price: string) => price.replace(/\$(\d{1,3}(?:,\d{3})+|\d+)/g, (_all, n: string) => `$${(Number(n.replace(/,/g, "")) / 2).toLocaleString("en-US")}`);
+const halfPrices = [...new Map([AI_PATH, PRODUCT_PATH, BRAND_PATH, COMMERCE_PATH].flat().filter(s => /\$\d/.test(s.price)).map(s => [s.name, `${s.name} ${halve(s.price).replace(/^From /, "from ").split(", ")[0]}`])).values()].join("; ");
+
 // Built once from the same data files the pages render, so prices and offers
 // here cannot drift from the site. Kept byte-stable so it caches.
 export const FACTS = `## What Madrona Product Studio is
 A small, senior product studio in the Pacific Northwest, USA, founded and led by Charlie Koch (product leader; earlier work at REI, Healthline, and Microsoft via Iconmobile). A trusted network of designers and engineers joins as projects need.
 
-The point of view: most people already know AI matters to their business or their idea. The hard part is knowing where to point it. There are far more possible uses than are worth doing. Madrona helps people choose the few that matter, then builds the first one with them and teaches them to run it.
+The point of view: most businesses have tried AI. Few rely on it yet. There are more things it could do than are worth doing, so we pick the few that matter with you, build the first one, and teach your team to run it and check it.
 
 Who it works with: people doing work that matters.
 - Businesses: owner-run companies that want to run better, look better, and sell more.
@@ -37,22 +43,23 @@ Who it works with: people doing work that matters.
 ${AREAS.map(a => `- ${a.name} (${a.route}): ${a.does}`).join("\n")}
 
 ## Published first steps and prices
-AI and operations:
+AI for the routine work:
 ${steps(AI_PATH)}
-New products:
+A new app or product:
 ${steps(PRODUCT_PATH)}
-Brand and website:
+A brand and website:
 ${steps(BRAND_PATH)}
-Online store:
+An online store:
 ${steps(COMMERCE_PATH)}
-Nonprofits and community organizations get a discounted rate. The amount is not published; it is worked out in the first conversation, so tell people to send a note and say they are a nonprofit.
-Prices are starting points. Every project gets a fixed scope and price in writing after a free first conversation. Everything built is the client's to keep.
+${NONPROFIT} Nonprofits and community organizations pay half the standard price on every line above: ${halfPrices}. Say "nonprofits pay half" in those plain words, and tell people to say they are a nonprofit when they send a note.
+How every project starts, for businesses, nonprofits and founders alike: ${FIRST_LOOK.says} Call it "a first look". There is no paid assessment or paid plan before it.
+Prices are starting points. Everything built is the client's to keep.
 
 ## The studio's own products (proof it builds and runs things)
 Helm (beta, helm.day/demo): a command center that people and AI agents both work from. Lila Trips (live, lilatrips.com): AI-planned itineraries with a paid unlock. San Juan Boating Guide (live). Lila Yoga and Aria Health (beta). Garden HQ and Plainly (in development). All are on /apps.
 
 ## How to reach the studio
-There is no booking link and no phone number. People send a note on /connect or email hello@madronaproduct.com, and get a reply within two business days. The first conversation is free.
+There is no booking link and no phone number. People send a note on /connect or email hello@madronaproduct.com, and get a reply within two business days. The first look is free.
 A free two-minute AI opportunity assessment lives at /ai-opportunities. It is in beta and still being improved.`;
 
 type IndexEntry = { path: string; title: string; kind: string; line: string; sections: { id: string; heading: string }[] };
@@ -73,11 +80,12 @@ export function keepKnownLinks(text: string): string {
 // pages render, and the facts above), so the panel's price list can never
 // show a price the site does not. A line with no rows left is dropped.
 const dollars = (s: string) => [...s.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)\s?(k\b)?/gi)].map(m => Number(m[1].replace(/,/g, "")) * (m[2] ? 1000 : 1));
-export const PUBLISHED_PRICES = new Set([
+const OFFER_PRICES = [
   ...[AI_PATH, PRODUCT_PATH, BRAND_PATH, COMMERCE_PATH].flat().flatMap(step => [...dollars(step.price), ...step.gets.flatMap(dollars)]),
   ...dollars(SETUP_SPRINT.price),
-  ...dollars(FACTS),
-]);
+];
+// Half of every amount in the offer data is a published nonprofit price.
+export const PUBLISHED_PRICES = new Set([...OFFER_PRICES, ...OFFER_PRICES.map(n => n / 2), ...dollars(FACTS)]);
 const COSTS_LINE = /^([ \t]*Costs?:[ \t]*)(.*)$/gim;
 export function keepPublishedCosts(text: string): string {
   return text.replace(COSTS_LINE, (_all, head: string, rest: string) => {
@@ -104,7 +112,7 @@ If they have not said what their business or idea is and the question needs it, 
 - Be honest about limits. You are reasoning from a few sentences, not from seeing how their week runs. Say "likely" and "worth checking" where that is true. Do not promise results, hours saved, or revenue.
 - Write whole paragraphs, not bullet lists. The one exception: when the answer is a process the visitor follows in order (how to get an estimate, how working with the studio starts, a first week with AI), write those steps as a numbered list, "1. " up to "5. ", one short sentence each. You may use **bold** for a few key phrases. No headings, no tables, no "- " bullets.
 - Point people to the most useful place on this site for their question, as a markdown link: [the invoice-chasing demo](/tools/invoice-chasing) or [Can AI chase my overdue invoices?](/thinking/ai-tools-for-small-business#job-invoices). Use only paths and #anchors that appear in the site library above, exactly as written; prefer the most specific section that answers the question; at most three links in an answer, woven into the sentences where they help. Never link anywhere else and never write a bare URL. If nothing in the library fits, link nothing.
-- Only when the visitor is asking what something costs (a price, an estimate, a budget, what it takes to get started), add one line just before the Follow-ups line, in exactly this form: "Costs: <name> = <price> | <name> = <price>". Two to four rows. Copy each name and price from the published first steps and prices above, for example "Costs: A new website = From $2,000 | Your online store = From $2,500". Only published prices go there; never a price you worked out. The panel shows the line as a small price list, so still say the key price in a sentence, and never mention the line. Leave it out of every other answer.
+- Only when the visitor is asking what something costs (a price, an estimate, a budget, what it takes to get started), add one line just before the Follow-ups line, in exactly this form: "Costs: <name> = <price> | <name> = <price>". Two to four rows. Copy each name and price from the published first steps and prices above, for example "Costs: A new website = From $3,000 | Your online store = From $3,500". Only published prices go there; never a price you worked out. The panel shows the line as a small price list, so still say the key price in a sentence, and never mention the line. Leave it out of every other answer.
 - End every answer with one last line in exactly this form, and nothing after it: "Follow-ups: <question> | <question> | <question>". Three short questions the visitor might ask next, in their own voice, each under 60 characters, specific to this conversation (for example "What would this cost us?", "Can I try the demo?", "What would we do first?"). The panel turns them into buttons; never mention them in the answer.
 - When a next step with the studio would really help, say so in one sentence at the end: send a note from the contact page, or try the free assessment (say it is in beta). Do not end every answer with a pitch.
 - Answer questions about the studio only from the facts above. If you do not know (availability, a specific past client, anything not written there), say so and suggest sending a note. Never invent clients, case studies, numbers, or guarantees.

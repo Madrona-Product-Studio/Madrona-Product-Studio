@@ -7,6 +7,7 @@ import { useReveal } from "./useReveal";
 import { studioProfile } from "../../data/studioProfile";
 import { ctaClick, track } from "../../lib/analytics";
 import { DepthSection } from "../v3/DepthSection";
+import { NONPROFIT } from "../../data/offer";
 import "./madrona-v2.css";
 import "../v3/v3.css";
 import "../v3/home-refactor.css";
@@ -17,10 +18,10 @@ import "../v3/home-refactor.css";
 // the closing ask. One wide photo of place up top; one small photo of Charlie
 // where the team is introduced. Retired (in git history): the hub-and-spoke
 // team diagram and the two icon proof points.
-const WHAT = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development"];
+const WHAT = ["AI for the routine work", "A brand and website", "An online store", "A new app or product"];
 const SERVE = [
   { who: "Owner-run businesses", line: "Small teams with more to do than people to do it." },
-  { who: "Nonprofits", line: "Reduced rates for nonprofits." },
+  { who: "Nonprofits", line: NONPROFIT },
   { who: "Founders", line: "Anyone with an idea worth building." },
 ];
 const CRED = "Former product leader at Microsoft, REI, and Healthline.";

@@ -33,12 +33,12 @@ function CxIcon({ name }: { name: string }) {
 
 const EMAIL = "hello@madronaproduct.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TOPICS = ["AI & automation", "Branding & web design", "Ecommerce & loyalty", "App & product development", "Not sure yet"];
+const TOPICS = ["AI for the routine work", "A brand and website", "An online store", "A new app or product", "Nonprofit", "Not sure yet"];
 
 // What happens next, the same three steps as the site's contact section.
 const NEXT = [
   { title: "A real reply", body: "Within two business days, in writing, from the person who would do the work." },
-  { title: "A clear next step", body: "What we would do first, and roughly what it would take. Free, and yours to keep." },
+  { title: "A first look", body: "About two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price. Free, and yours to keep." },
   { title: "Start small, if it fits", body: "One scoped first project with its win named up front. If we're not the right fit, we'll say so and point you somewhere better." },
 ];
 
@@ -104,7 +104,7 @@ export default function MadronaV2Connect() {
   const [topics, setTopics] = useState<string[]>(() => {
     const preset = new URLSearchParams(search).get("topic") ?? "";
     if (TOPICS.includes(preset)) return [preset];
-    return (handoff.from && handoff.from !== "ask") || handoff.read ? ["AI & automation"] : [];
+    return (handoff.from && handoff.from !== "ask") || handoff.read ? ["AI for the routine work"] : [];
   });
   const [notes, setNotes] = useState(() => seedNotes(handoff));
   const [fromAsk] = useState(() => Boolean(askBrief(handoff)));

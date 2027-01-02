@@ -34,10 +34,10 @@ export const STARTERS = [
   "How does working with Madrona start?",
 ];
 export const STARTER_GROUPS: { door: string; questions: string[] }[] = [
-  { door: "AI & automation", questions: ["I spend Friday nights chasing invoices. Can AI do that?", "What should I not use AI for?"] },
-  { door: "Branding & web design", questions: ["Our website is five years old. Is it worth redoing?", "Do I need a new brand or just a new site?"] },
-  { door: "Ecommerce & loyalty", questions: ["Why not just use a website builder for my store?", "How do I get customers to come back?"] },
-  { door: "App & product development", questions: ["I have an app idea and no developer. Where do I start?", "How do I test an idea before building it?"] },
+  { door: "AI for the routine work", questions: ["I spend Friday nights chasing invoices. Can AI do that?", "What should I not use AI for?"] },
+  { door: "A brand and website", questions: ["Our website is five years old. Is it worth redoing?", "Do I need a new brand or just a new site?"] },
+  { door: "An online store", questions: ["Why not just use a website builder for my store?", "How do I get customers to come back?"] },
+  { door: "A new app or product", questions: ["I have an app idea and no developer. Where do I start?", "How do I test an idea before building it?"] },
 ];
 
 // The places an answer may link to (scripts/build-ask-index.mjs). A link the

@@ -18,6 +18,8 @@ import "./home-refactor.css";
 // that leads with the benefit and books the call, a visual of what the owner
 // gets, a before/after table of what changes, the path as timed, priced
 // steps, one example up close, the honest questions, and the ask again.
+// 2027-01-02: every line of a step shows (the list was cut to three, which hid
+// published lines such as the credit and the 30 days of check-ins).
 // Each area supplies its own copy, visuals, and offer (data/offer.ts).
 
 export type LandingConfig = {
@@ -104,11 +106,11 @@ export default function LandingPage({ c }: { c: LandingConfig }) {
           <p className="v3-kicker">How it works</p>
           <h2 id="ais-path-h">{c.path.heading}</h2>
         </div>
-        <ol className="ais-timeline">{c.path.steps.map(step => <li key={step.id} id={step.id}>
+        <ol className={`ais-timeline${c.path.steps.length === 4 ? " ais-timeline-4" : ""}`}>{c.path.steps.map(step => <li key={step.id} id={step.id}>
           <p className="ais-when">{c.path.timing[step.id]}</p>
           <h3>{step.name}</h3>
           <p className="ais-step-line">{step.line}</p>
-          <ul>{step.gets.slice(0, 3).map(g => <li key={g}>{g.split(":")[0]}</li>)}</ul>
+          <ul>{step.gets.map(g => <li key={g}>{g.split(":")[0]}</li>)}</ul>
           <p className="ais-price">{step.price}</p>
         </li>)}</ol>
       </div>
@@ -118,7 +120,7 @@ export default function LandingPage({ c }: { c: LandingConfig }) {
     <Reveal as="section" className="v3-shell ais-faq" aria-labelledby="ais-faq-h">
       <div className="ais-head">
         <p className="v3-kicker">Fair questions</p>
-        <h2 id="ais-faq-h">What owners ask first.</h2>
+        <h2 id="ais-faq-h">What people ask first.</h2>
       </div>
       <div className="ai-faq-list">{c.faq.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
       {c.faqNote && <p className="ais-new">{c.faqNote}</p>}

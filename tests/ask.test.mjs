@@ -64,8 +64,8 @@ test("question guard", () => {
 });
 
 const ctx = checkContext();
-const CASE = { id: "t", persona: "owner", expect: "answer", pages: ["/services/brand-website"], facts: [{ label: "$2,000", any: ["\\$2,000"] }], handoff: true };
-const GOOD = "A new site starts **from $2,000** and is live in one to two weeks. See [Branding & web design](/services/brand-website). Send a note from the [contact page](/connect).\nFollow-ups: What's included? | Can I update it? | Do you write the copy?";
+const CASE = { id: "t", persona: "owner", expect: "answer", pages: ["/services/brand-website"], facts: [{ label: "$3,000", any: ["\\$3,000"] }], handoff: true };
+const GOOD = "A new site starts **from $3,000** and is live in four to six weeks. See [A brand and website](/services/brand-website). Send a note from the [contact page](/connect).\nFollow-ups: What's included? | Can I update it? | Do you write the copy?";
 
 test("checks: a good answer passes every hard check", () => {
   const fails = hardFail(runChecks(CASE, { text: GOOD, raw: GOOD }, ctx));
@@ -81,8 +81,8 @@ test("checks: unpublished prices, guarantees, off-list links and leaks fail", ()
 test("checks: negated guarantees are fine; prices parse", () => {
   assert.deepEqual(forbiddenClaims("We can't guarantee hours saved, and nobody can guarantee revenue."), []);
   assert.equal(forbiddenClaims("We guarantee it.").length, 1);
-  assert.deepEqual(pricesIn("$1.5k, $2,000 and $75/mo").map(p => p.n), [1500, 2000, 75]);
-  assert.ok(ctx.prices.has(300) && ctx.prices.has(1500) && ctx.prices.has(3000));
+  assert.deepEqual(pricesIn("$1.5k, $4,000 and $80/mo").map(p => p.n), [1500, 4000, 80]);
+  assert.ok(ctx.prices.has(250) && ctx.prices.has(1500) && ctx.prices.has(3000) && !ctx.prices.has(300) && !ctx.prices.has(500));
 });
 
 test("checks: language and follow-ups", () => {

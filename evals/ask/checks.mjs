@@ -24,7 +24,7 @@ export function linksIn(text) {
 
 const words = s => (s.match(/\S+/g) || []).length;
 
-// "$2,000", "$1.5k", "$75/mo" -> 2000, 1500, 75
+// "$4,000", "$1.5k", "$80/mo" -> 4000, 1500, 80
 export function pricesIn(text) {
   const out = [];
   for (const m of text.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)\s?(k\b)?/gi)) {

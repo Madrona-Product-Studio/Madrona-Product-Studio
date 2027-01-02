@@ -1,14 +1,14 @@
-import { PRODUCT_PATH } from "../../data/offer";
+import { FIRST_LOOK, PRODUCT_PATH } from "../../data/offer";
 import { ProductsHero, ProductsWeBuild } from "./showcase/ProductsWeBuild";
 import LandingPage, { type LandingConfig } from "./LandingPage";
 
 // New Products as a landing page (Charlie, 2026-10-05). Offer in
-// data/offer.ts (PRODUCT_PATH): a validation sprint from $3,000, then the
+// data/offer.ts (PRODUCT_PATH): a validation sprint from $4,500, then the
 // first release and an ongoing partnership, quoted once the idea has proof.
 const CONFIG: LandingConfig = {
   slug: "new-products",
   title: "New Products · Madrona Product Studio",
-  kicker: "App & product development",
+  kicker: "A new app or product",
   headline: <>Turn a good idea into a real product, <span>without betting the business on it.</span></>,
   lede: "We test the idea with real people first, then build the smallest version worth shipping. One senior team, from the first sketch to launch.",
   heroVisual: <ProductsHero />,
@@ -26,7 +26,7 @@ const CONFIG: LandingConfig = {
   path: {
     heading: "Prove it before you pay to build it.",
     steps: PRODUCT_PATH,
-    timing: { validate: "Weeks 1 to 4", build: "Months 2 and 3", partner: "After launch" },
+    timing: { "first-look": "First", validate: "Weeks 1 to 4", build: "Months 2 and 3", partner: "After launch" },
   },
   showcase: {
     kicker: "Products we build",
@@ -35,6 +35,7 @@ const CONFIG: LandingConfig = {
   },
   faq: [
     { q: "What is a validation sprint?", a: "A few weeks to make the idea concrete and put it in front of the people it is for: a clickable prototype, real sessions, and a written go, change, or stop. It is the cheapest way to find out before you spend more." },
+    { q: "How does it start?", a: FIRST_LOOK.says },
     { q: "What does the build cost?", a: "It depends on what validation shows the first version needs, so we quote it in writing after the sprint, before anything starts." },
     { q: "Do I own what you build?", a: "Yes. The code, designs, and accounts are yours." },
     { q: "Can you add AI to it?", a: "Where it genuinely helps the people using it, yes. We build with AI every day, and we will tell you when it is not the right tool." },

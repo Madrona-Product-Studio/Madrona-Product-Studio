@@ -31,13 +31,18 @@ import "./home-refactor.css";
 // website, ecommerce and customer loyalty, new products and tools. Each stop
 // lands on its door below, and each door ends in its own call to action.
 const STOPS = [
-  { id: "business", name: "AI & automation", words: "AI tools that give your team time back" },
-  { id: "brand", name: "Branding & web design", words: "A brand and website, built in weeks" },
-  { id: "store", name: "Ecommerce & loyalty", words: "Online stores that bring customers back" },
-  { id: "idea", name: "App & product development", words: "From an idea to a first version, fast" },
+  { id: "business", name: "AI for the routine work", words: "AI tools that give your team time back" },
+  { id: "brand", name: "A brand and website", words: "A site you are proud to send people to" },
+  { id: "store", name: "An online store", words: "Take orders online and bring customers back" },
+  { id: "idea", name: "A new app or product", words: "From an idea to a first version, fast" },
 ];
 
-const LEDE = "For small teams with more to do than people to do it. Based in the beautiful PNW, working with teams across the PNW and beyond.";
+// The lead message (Charlie, 2027-01-02: "I love the thesis line!"), whole,
+// under the unchanged headline: its first two sentences are the bold
+// statement and the rest is the lede. The last sentence keeps the other three
+// services in the hero.
+const DEFINED = "Most businesses have tried AI. Few rely on it yet.";
+const LEDE = "There are more things it could do than are worth doing, so we pick the few that matter with you, build the first one, and teach your team to run it and check it. We also build websites, online stores, and new products.";
 
 // A door's call to action opens the note form with that door already chosen
 // (`?topic=` is read by MadronaV2Connect; the names match its TOPICS).
@@ -81,8 +86,10 @@ type You = { lines: string[]; active: number; onChange: (index: number) => void 
 // The end of every door: its own call to action (the note form, opened on this
 // door), then the quieter way to read more. No prices on the home page
 // (Charlie, 2026-11-28); they live on each service page.
-function Door({ cta, more, topic, route, source, extra }: { cta: string; more: string; topic: string; route: string; source: string; extra?: ReactNode }) {
-  const to = noteFor(topic);
+// `to` sends the main button somewhere other than the contact form (2027-01-02:
+// "Find your three worth doing" opens the free assessment, which is what it says).
+function Door({ cta, more, topic, route, source, extra, to: dest }: { cta: string; more: string; topic: string; route: string; source: string; extra?: ReactNode; to?: string }) {
+  const to = dest ?? noteFor(topic);
   return <div className="hw-door">
     <Link className="v3-btn v3-btn-primary hw-door-cta" to={to} onClick={ctaClick(cta, to, source)}>{cta}</Link>
     <Link className="v3-practice-link" to={route} onClick={ctaClick(more, route, source)}>{more} <span aria-hidden="true">→</span></Link>
@@ -114,7 +121,7 @@ export default function HomeV3() {
     <main id="main">
     <Hero
       headline={<>So much is possible now with AI. <span>Let’s get your best work moving.</span></>}
-      defined="We design and build websites, online stores, new products, and AI tools."
+      defined={DEFINED}
       lede={LEDE}
       stops={STOPS}
       routeLabel="Where we help"
@@ -136,39 +143,39 @@ export default function HomeV3() {
           2026-11-28): short on people, pick the few jobs worth handing over,
           then they run every week and a person approves what matters. The
           window is the same story: the sort, then the week it produces. */}
-      <Spread id="business" n="01" kicker="AI & automation"
+      <Spread id="business" n="01" kicker="AI for the routine work"
         headline="Short on people? Give your team some of their week back."
         body="We look at your week with you and pick the few jobs AI should take on. We set them up on the tools you already use and show your team how to run them. A person still approves anything that matters."
         makes={AI_STEPS} makesLabel="How it goes"
-        links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI & automation" route={ai.route} source="home-business" />}
+        links={<Door cta="Find your three worth doing" more="How the AI work goes" topic="AI for the routine work" route={ai.route} source="home-business" to="/ai-opportunities" />}
         show={<Replayable door="ai">{run => <AiWindow key={run} />}</Replayable>} />
 
       {/* Door 02 · Brand and website, as one story (Charlie, 2026-11-28):
           land the brand, then build the site on it. */}
-      <Spread id="brand" n="02" kicker="Branding & web design" light flip
+      <Spread id="brand" n="02" kicker="A brand and website" light flip
         headline="A brand that is yours, and a website built on it."
         body="We start with who you are and who you are for, try a few directions, and pick one together. Then we build the site on it, so every page looks and sounds like you. Weeks, not a season."
         makes={BRAND_STEPS} makesLabel="How it goes"
-        links={<Door cta="Send us your site, get a first read" more="How a new site comes together" topic="Branding & web design" route={brand.route} source="home-brand" />}
+        links={<Door cta="Send us your site, get a first read" more="How a new site comes together" topic="A brand and website" route={brand.route} source="home-brand" />}
         show={<Replayable door="brand">{run => <TidewaterStory key={run} />}</Replayable>} />
 
       {/* Door 03 · Ecommerce and customer loyalty (Charlie, 2026-11-28): the
           store, then the lifecycle follow-up that brings people back. */}
-      <Spread id="store" n="03" kicker="Ecommerce & loyalty"
+      <Spread id="store" n="03" kicker="An online store"
         headline="Anyone can open a store. We build one that brings people back."
         body="A website builder gets you a storefront in an afternoon. What makes it pay is everything around it: products shown and written to sell, checkout and pickup that just work, and the follow-up that turns a first order into a regular. We set all of it up, then teach you to run it."
         makes={STORE_STEPS} makesLabel="What a template leaves to you"
-        links={<Door cta="Tell us what you sell" more="How a store gets built" topic="Ecommerce & loyalty" route={store.route} source="home-store" />}
+        links={<Door cta="Tell us what you sell" more="How a store gets built" topic="An online store" route={store.route} source="home-store" />}
         show={<Replayable door="store">{run => <StoreWindow key={run} />}</Replayable>} />
 
       {/* Door 04 · New products and tools (Charlie, 2026-11-28): plain steps,
           and the studio's own projects as the proof, in place of the
           five-step tabs and the separate "Our own products" section. */}
-      <Spread id="idea" n="04" kicker="App & product development" light flip
+      <Spread id="idea" n="04" kicker="A new app or product" light flip
         headline="Have an idea? Let’s get it into people’s hands."
         body="For founders, and anyone with an idea worth building. We work out who it is for and what already exists, build a first version in weeks, and put it in front of real people. Then we learn and keep going."
         makes={IDEA_STEPS} makesLabel="How it goes"
-        links={<Door cta="Tell us the idea" more="How an idea gets built" topic="App & product development" route="/services/new-products" source="home-idea" />}
+        links={<Door cta="Tell us the idea" more="How an idea gets built" topic="A new app or product" route="/services/new-products" source="home-idea" />}
         show={<Replayable door="idea">{run => <IdeaWindow key={run} />}</Replayable>} />
     </div>
     </main>
