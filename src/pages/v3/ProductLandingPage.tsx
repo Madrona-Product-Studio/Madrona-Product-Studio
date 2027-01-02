@@ -1,4 +1,4 @@
-import { PRODUCT_PATH } from "../../data/offer";
+import { FIRST_LOOK, PRODUCT_PATH } from "../../data/offer";
 import { ProductsHero, ProductsWeBuild } from "./showcase/ProductsWeBuild";
 import LandingPage, { type LandingConfig } from "./LandingPage";
 
@@ -35,6 +35,7 @@ const CONFIG: LandingConfig = {
   },
   faq: [
     { q: "What is a validation sprint?", a: "A few weeks to make the idea concrete and put it in front of the people it is for: a clickable prototype, real sessions, and a written go, change, or stop. It is the cheapest way to find out before you spend more." },
+    { q: "How does it start?", a: FIRST_LOOK.says },
     { q: "What does the build cost?", a: "It depends on what validation shows the first version needs, so we quote it in writing after the sprint, before anything starts." },
     { q: "Do I own what you build?", a: "Yes. The code, designs, and accounts are yours." },
     { q: "Can you add AI to it?", a: "Where it genuinely helps the people using it, yes. We build with AI every day, and we will tell you when it is not the right tool." },

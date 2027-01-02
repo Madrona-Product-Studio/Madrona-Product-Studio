@@ -205,7 +205,7 @@ Before shipping any animation or transition, run its REVIEW.md bar.
 Every page should be able to route here. Three steps, published on
 `/how-it-works`:
 
-1. **A free first conversation, by note or email** — reply within two
+1. **A note or email first** — reply within two
    business days. Every button and link that opens the note form, nav
    included, says "Tell us about your project" → `/connect` (Charlie,
    2026-11-28: it replaced "Start a conversation", which read too close to
@@ -213,14 +213,18 @@ Every page should be able to route here. Three steps, published on
    there is one, is "Ask a question" (the Ask panel). Under the buttons: "No
    cost to talk. We reply within two business days." with the email beside
    it. (No booking since 2026-10-12.)
-   The four areas are named, everywhere: AI & automation · Branding & web
-   design · Ecommerce & loyalty · App & product development (Charlie,
-   2026-11-28, chosen to match what people search for). Page URLs did not
-   change.
-2. **A written quote, free** — scope and price in writing. For AI work, an
-   optional paid starting plan ($500, credited toward setup within 30 days) maps
-   the week first (rule, Charlie 2026-10-06: first conversation free, quote
-   free, a recommendations assessment paid).
+   The four areas are named, on every label a visitor reads: AI for the
+   routine work · A brand and website · An online store · A new app or
+   product (Charlie, 2027-01-02; they replaced AI & automation · Branding &
+   web design · Ecommerce & loyalty · App & product development, which stay
+   in page titles, descriptions and structured data for search). Page URLs
+   did not change.
+2. **A first look, free** — about two hours looking at the situation or idea
+   together, ending in a written proposal with a fixed scope and price. The
+   same for businesses, nonprofits and founders (Charlie, 2027-01-02: "free
+   first step for all and non-profits"). There is no paid assessment or plan
+   before it; the name is always "A first look" (`FIRST_LOOK` in
+   `src/data/offer.ts`), never "assessment", which is the free online tool.
 3. **Start small** — a scoped first project with its win named up front.
    Prices ARE published on the area landing pages (since 2027-01-02: AI setup
    $1,500 for the first job, $250 a month to keep it running, from $3,000 site, $3,500

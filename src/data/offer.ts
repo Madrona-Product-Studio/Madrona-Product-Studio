@@ -1,8 +1,8 @@
 // Prices here were reset on 2027-01-02 (Charlie adopted the pricing review's
 // list, with one amendment the same day: the AI setup keeps a $1,500 entry
-// price, now for one named job): a starting plan at $500, credited if setup
-// starts within 30 days; AI setup at $1,500 for the first job, fixed, and
-// each further job from $1,500;
+// price, now for one named job; and the paid starting plan was dropped when
+// the free first look became the first step for everyone): AI setup at
+// $1,500 for the first job, fixed, and each further job from $1,500;
 // one monthly plan, "Keep it running", at $250; a website from $3,000; a
 // Shopify store from $3,500; the validation sprint from $4,500. Nonprofits
 // pay half on every line (NONPROFIT below). The AI setup is promised in four
@@ -23,20 +23,20 @@ export const SETUP_SPRINT = {
   href: "/services/ai-operations#setup",
   scope: [
     { name: "Connected to what you use", line: "Email, calendar, documents, and your books (Google Workspace or Microsoft 365, QuickBooks), set up securely." },
-    { name: "One named job, end to end", line: "The job your plan ranked highest, like invoice chasing, the inbox, or month-end, running for real." },
+    { name: "One named job, end to end", line: "The job we picked together in the first look, like invoice chasing, the inbox, or month-end, running for real." },
     { name: "Your team can run it", line: "We teach it, and leave a short written playbook." },
     { name: "30 days of check-ins", line: "We tune it once it is doing real work." },
     { name: "Each further job from $1,500", line: "Added when you are ready, at a fixed price." },
   ],
-  terms: "Fixed price and scope, in writing, after a free first conversation.",
+  terms: "Fixed price and scope, in writing, after a free first look.",
   tools: "We set it up on Claude by default, or on the AI already built into the tools you use.",
   after: "Everything we set up is yours. Want more added later? Each further job is from $1,500.",
 };
 
 // The AI operations path (Charlie, 2026-10-05): the steps on the AI &
 // Operations landing page (/services/ai-operations; /ai-setup redirects).
-// Four steps, each saying what the owner walks away with. The starting plan
-// is a small paid step, credited in full toward setup; "Keep it running" is
+// Four steps, each saying what the owner walks away with. The first look is
+// free (FIRST_LOOK below); "Keep it running" is
 // the one optional monthly plan (2027-01-02); the command center is a
 // one-time custom build the client owns (Charlie, 2026-10-06; Helm is the
 // example, not the product sold), with support optional.
@@ -51,20 +51,24 @@ export const NONPROFIT = "Nonprofits pay half.";
 // store growth at $300. Optional on every page it appears.
 const KEEP_RUNNING = { name: "Keep it running, only if you want it", price: "$250 a month, month to month" };
 
+// How every project starts (Charlie, 2027-01-02: "free first step for all and
+// non-profits"): one name, one price, one promise, the same for businesses,
+// nonprofits and founders. Each page adds its own three lines.
+export const FIRST_LOOK = {
+  id: "first-look",
+  n: "01",
+  name: "A first look",
+  price: "Free",
+  says: "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price.",
+};
+const firstLook = (line: string, gets: string[]): PathStep => ({ id: FIRST_LOOK.id, n: FIRST_LOOK.n, name: FIRST_LOOK.name, price: FIRST_LOOK.price, line, gets });
+
 export const AI_PATH: PathStep[] = [
-  {
-    id: "assessment",
-    n: "01",
-    name: "A starting plan",
-    price: "$500, credited toward setup",
-    line: "A working session on how your week actually runs, then a plan you keep.",
-    gets: [
-      "A map of where your hours go",
-      "The three to five best opportunities, ranked by time saved and effort",
-      "A written plan: what each would take, and what it would change",
-      "The full $500 credited if setup starts within 30 days",
-    ],
-  },
+  firstLook("About two hours looking at how your week runs, ending in a written proposal with a fixed scope and price.", [
+    "A map of where your hours go",
+    "The few jobs worth handing over, ranked by time saved and effort",
+    "A written proposal: the first job, what it would take, and the price",
+  ]),
   {
     id: "setup",
     n: "02",
@@ -103,16 +107,12 @@ export const AI_PATH: PathStep[] = [
 // Brand & Website and Ecommerce & Loyalty offers (Charlie, 2026-10-05, after
 // a market check: freelance 5-page sites run $1.5-5k, Shopify setups with a
 // freelancer or small studio $2-10k, care plans $50-150/mo). The first step is
-// free inside the first conversation; ongoing help is optional.
+// the free first look; ongoing help is optional.
 export const BRAND_PATH: PathStep[] = [
-  {
-    id: "review", n: "01", name: "Website review", price: "Free, in the first conversation",
-    line: "What your site does well, what it costs you, and what to fix first.",
-    gets: ["An honest read on your current site", "What to keep, what to change, and what it would take", "A fixed quote if a new site makes sense"],
-  },
+  firstLook("About two hours on your current site and what you need, ending in a written proposal with a fixed scope and price.", ["An honest read on your current site", "What to keep, what to change, and what it would take", "A written proposal with a fixed price"]),
   {
     id: "site", n: "02", name: "A new website", price: "From $3,000",
-    line: "A clear, fast site for your business, live in one to two weeks.",
+    line: "A clear, fast site for your business, live in four to six weeks.",
     gets: ["A few well-built pages that say what you do and prove it", "Works on every screen, built so search engines can read it", "A site you can update yourself", "Most sites land between $3,000 and $6,000", "Bigger sites, or brand and site together, quoted in writing"],
   },
   {
@@ -123,14 +123,10 @@ export const BRAND_PATH: PathStep[] = [
 ];
 
 export const COMMERCE_PATH: PathStep[] = [
-  {
-    id: "review", n: "01", name: "Store review", price: "Free, in the first conversation",
-    line: "Where buyers drop off today, and what a store would take.",
-    gets: ["A look at how you sell now: phone, DMs, or an existing store", "What to set up first for the most sales", "A fixed quote for the build"],
-  },
+  firstLook("About two hours on how you sell today, ending in a written proposal with a fixed scope and price.", ["A look at how you sell now: phone, DMs, or an existing store", "What to set up first for the most sales", "A written proposal with a fixed price"]),
   {
     id: "store", n: "02", name: "Your online store", price: "From $3,500",
-    line: "A Shopify store taking orders and payments in about two weeks.",
+    line: "A Shopify store taking orders and payments in four to six weeks.",
     gets: ["A store on a proven theme, with your products loaded", "Payments, shipping or pickup, and tax set up", "Taught to run it yourself", "Rewards and reorder reminders added from $750"],
   },
   {
@@ -142,14 +138,8 @@ export const COMMERCE_PATH: PathStep[] = [
 
 // New Products offer (Charlie, 2026-10-05): prove the idea cheaply first;
 // the build and the ongoing partnership are quoted once the idea has proof.
-// 2027-01-02 (Charlie): founders get a light first step, free: about two
-// hours on the idea, ending in a written proposal.
 export const PRODUCT_PATH: PathStep[] = [
-  {
-    id: "first-look", n: "01", name: "A first look at your idea", price: "Free",
-    line: "About two hours on your idea, ending in a written proposal.",
-    gets: ["A conversation about the idea and who it is for", "A look at what already exists", "A written proposal: what to test first, and what it would cost"],
-  },
+  firstLook("About two hours on your idea, ending in a written proposal with a fixed scope and price.", ["A conversation about the idea and who it is for", "A look at what already exists", "A written proposal: what to test first, and what it would cost"]),
   {
     id: "validate", n: "02", name: "Validation sprint", price: "From $4,500",
     line: "Test the idea with real people before you commit a real budget.",

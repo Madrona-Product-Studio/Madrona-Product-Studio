@@ -33,7 +33,7 @@
     },
     {
      "t": "p",
-     "x": "Pick the one that sounds like what you need. Every engagement starts the same way: one free conversation."
+     "x": "Pick the one that sounds like what you need. Every project starts the same way: a free first look, ending in a written proposal."
     },
     {
      "t": "li",
@@ -69,7 +69,7 @@
     },
     {
      "t": "h3",
-     "x": "Scope and price, yours to keep"
+     "x": "A written proposal, yours to keep"
     },
     {
      "t": "h3",
@@ -181,7 +181,7 @@
     },
     {
      "t": "h3",
-     "x": "A starting plan"
+     "x": "A first look"
     },
     {
      "t": "li",
@@ -189,15 +189,11 @@
     },
     {
      "t": "li",
-     "x": "The three to five best opportunities, ranked by time saved and effort"
+     "x": "The few jobs worth handing over, ranked by time saved and effort"
     },
     {
      "t": "li",
-     "x": "A written plan"
-    },
-    {
-     "t": "li",
-     "x": "The full $500 credited if setup starts within 30 days"
+     "x": "A written proposal"
     },
     {
      "t": "h3",
@@ -301,15 +297,15 @@
     },
     {
      "t": "p",
-     "x": "The starting plan tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
+     "x": "The first look tells you before you spend anything, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
     },
     {
      "t": "h3",
-     "x": "Is the first conversation really free?"
+     "x": "Is the first look really free?"
     },
     {
      "t": "p",
-     "x": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If a starting plan makes sense, we will say so, and if it doesn't, we will say that too."
+     "x": "Yes. Send a note about what eats your week and we reply within two business days. Then we spend about two hours looking at your week together, and you get a written proposal with a fixed scope and price. If AI is not the right tool, we will say so."
     },
     {
      "t": "p",
@@ -339,11 +335,11 @@
     },
     {
      "q": "What if it doesn't work for us?",
-     "a": "The starting plan tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
+     "a": "The first look tells you before you spend anything, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in."
     },
     {
-     "q": "Is the first conversation really free?",
-     "a": "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If a starting plan makes sense, we will say so, and if it doesn't, we will say that too."
+     "q": "Is the first look really free?",
+     "a": "Yes. Send a note about what eats your week and we reply within two business days. Then we spend about two hours looking at your week together, and you get a written proposal with a fixed scope and price. If AI is not the right tool, we will say so."
     }
    ]
   },
@@ -359,7 +355,7 @@
     },
     {
      "t": "p",
-     "x": "We set up your Shopify store in about two weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to."
+     "x": "We set up your Shopify store in four to six weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to."
     },
     {
      "t": "li",
@@ -451,7 +447,7 @@
     },
     {
      "t": "h3",
-     "x": "Store review"
+     "x": "A first look"
     },
     {
      "t": "li",
@@ -463,7 +459,7 @@
     },
     {
      "t": "li",
-     "x": "A fixed quote for the build"
+     "x": "A written proposal with a fixed price"
     },
     {
      "t": "h3",
@@ -523,6 +519,14 @@
     },
     {
      "t": "h3",
+     "x": "How does it start?"
+    },
+    {
+     "t": "p",
+     "x": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
+    },
+    {
+     "t": "h3",
      "x": "What does “from $3,500” include?"
     },
     {
@@ -568,6 +572,10 @@
      "a": "It is reliable, easy to run yourself, and has the payments, shipping, and apps a small store needs. If you are on another platform that works for you, we can work with that instead."
     },
     {
+     "q": "How does it start?",
+     "a": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
+    },
+    {
      "q": "What does “from $3,500” include?",
      "a": "A store on a proven theme, your products loaded (you supply photos and descriptions, or we help), payments, shipping or pickup, and tax set up, and an hour teaching you to run it. A large catalog or moving an existing store is quoted in writing."
     },
@@ -593,7 +601,7 @@
     },
     {
      "t": "h1",
-     "x": "A website you’re proud to send people to, live in two weeks."
+     "x": "A website you’re proud to send people to, live in four to six weeks."
     },
     {
      "t": "p",
@@ -685,7 +693,7 @@
     },
     {
      "t": "h3",
-     "x": "Website review"
+     "x": "A first look"
     },
     {
      "t": "li",
@@ -697,7 +705,7 @@
     },
     {
      "t": "li",
-     "x": "A fixed quote if a new site makes sense"
+     "x": "A written proposal with a fixed price"
     },
     {
      "t": "h3",
@@ -761,6 +769,14 @@
     },
     {
      "t": "h3",
+     "x": "How does it start?"
+    },
+    {
+     "t": "p",
+     "x": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
+    },
+    {
+     "t": "h3",
      "x": "Can I update it myself?"
     },
     {
@@ -804,6 +820,10 @@
     {
      "q": "What does “from $3,000” include?",
      "a": "A few well-built pages, designed and written with you, working on every screen, and set up so search engines can read it. Most sites land between $3,000 and $6,000. If you need more pages, a store, or a new brand too, we quote it in writing before anything starts."
+    },
+    {
+     "q": "How does it start?",
+     "a": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
     },
     {
      "q": "Can I update it myself?",
@@ -903,7 +923,7 @@
     },
     {
      "t": "h3",
-     "x": "A first look at your idea"
+     "x": "A first look"
     },
     {
      "t": "li",
@@ -987,6 +1007,14 @@
     },
     {
      "t": "h3",
+     "x": "How does it start?"
+    },
+    {
+     "t": "p",
+     "x": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
+    },
+    {
+     "t": "h3",
      "x": "What does the build cost?"
     },
     {
@@ -1030,6 +1058,10 @@
     {
      "q": "What is a validation sprint?",
      "a": "A few weeks to make the idea concrete and put it in front of the people it is for: a clickable prototype, real sessions, and a written go, change, or stop. It is the cheapest way to find out before you spend more."
+    },
+    {
+     "q": "How does it start?",
+     "a": "A first look is free: about two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price."
     },
     {
      "q": "What does the build cost?",
@@ -1889,11 +1921,11 @@
     },
     {
      "t": "li",
-     "x": "ServiceEcommerce & loyalty for small businessesA Shopify store set up in about two weeks from $3,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750."
+     "x": "ServiceEcommerce & loyalty for small businessesA Shopify store set up in four to six weeks from $3,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750."
     },
     {
      "t": "li",
-     "x": "ServiceBranding & web design for small businessesA clear, fast website for your small business, designed and built from $3,000 and live in one to two weeks."
+     "x": "ServiceBranding & web design for small businessesA clear, fast website for your small business, designed and built from $3,000 and live in four to six weeks."
     },
     {
      "t": "li",
@@ -2029,7 +2061,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2133,7 +2165,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your books, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where this would actually help on your books, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2237,7 +2269,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether an industry agent would earn its keep in your trade, and what its base file should watch."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing whether an industry agent would earn its keep in your trade, and what its base file should watch."
     },
     {
      "t": "p",
@@ -2357,7 +2389,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your inbox, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where this would actually help on your inbox, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2461,7 +2493,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your books, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where an agent like this would actually help on your books, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2565,7 +2597,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where an agent like this would actually help on your operation, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2669,7 +2701,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help with your customers, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where this would actually help with your customers, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2773,7 +2805,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing where this would actually help on your reviews, and where it wouldn’t."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing where this would actually help on your reviews, and where it wouldn’t."
     },
     {
      "t": "p",
@@ -2877,7 +2909,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether a best-customers agent would earn its keep on your operation, and what it should watch for."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing whether a best-customers agent would earn its keep on your operation, and what it should watch for."
     },
     {
      "t": "p",
@@ -2997,7 +3029,7 @@
     },
     {
      "t": "p",
-     "x": "It starts with a short note, and the first conversation is free. We’ll tell you in writing whether a contract agent would earn its keep in your operation, and what it should watch for."
+     "x": "It starts with a short note, and a first look is free. We’ll tell you in writing whether a contract agent would earn its keep in your operation, and what it should watch for."
     },
     {
      "t": "p",

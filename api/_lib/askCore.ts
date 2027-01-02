@@ -11,7 +11,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { AREAS } from "../../src/data/areas.js";
-import { AI_PATH, BRAND_PATH, COMMERCE_PATH, NONPROFIT, PRODUCT_PATH, SETUP_SPRINT, type PathStep } from "../../src/data/offer.js";
+import { AI_PATH, BRAND_PATH, COMMERCE_PATH, FIRST_LOOK, NONPROFIT, PRODUCT_PATH, SETUP_SPRINT, type PathStep } from "../../src/data/offer.js";
 import askIndex from "../../src/data/askIndex.json" with { type: "json" };
 
 export const MODEL = process.env.ASK_MODEL || "claude-opus-5-5";
@@ -52,13 +52,14 @@ ${steps(BRAND_PATH)}
 An online store:
 ${steps(COMMERCE_PATH)}
 ${NONPROFIT} Nonprofits and community organizations pay half the standard price on every line above: ${halfPrices}. Say "nonprofits pay half" in those plain words, and tell people to say they are a nonprofit when they send a note.
-Prices are starting points. Every project gets a fixed scope and price in writing after a free first conversation. Everything built is the client's to keep.
+How every project starts, for businesses, nonprofits and founders alike: ${FIRST_LOOK.says} Call it "a first look". There is no paid assessment or paid plan before it.
+Prices are starting points. Everything built is the client's to keep.
 
 ## The studio's own products (proof it builds and runs things)
 Helm (beta, helm.day/demo): a command center that people and AI agents both work from. Lila Trips (live, lilatrips.com): AI-planned itineraries with a paid unlock. San Juan Boating Guide (live). Lila Yoga and Aria Health (beta). Garden HQ and Plainly (in development). All are on /apps.
 
 ## How to reach the studio
-There is no booking link and no phone number. People send a note on /connect or email hello@madronaproduct.com, and get a reply within two business days. The first conversation is free.
+There is no booking link and no phone number. People send a note on /connect or email hello@madronaproduct.com, and get a reply within two business days. The first look is free.
 A free two-minute AI opportunity assessment lives at /ai-opportunities. It is in beta and still being improved.`;
 
 type IndexEntry = { path: string; title: string; kind: string; line: string; sections: { id: string; heading: string }[] };

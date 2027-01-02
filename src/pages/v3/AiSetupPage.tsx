@@ -29,7 +29,7 @@ const CHANGES = [
 ];
 
 const TIMING: Record<string, string> = {
-  assessment: "Week 1",
+  "first-look": "First",
   setup: "Four to six weeks",
   "keep-running": "After setup, monthly",
   "command-center": "After setup",
@@ -39,8 +39,8 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Is my data safe?", a: "We set the AI up on business accounts, review the data settings with you, and connect it only to what the job needs. Anything that sends money or a message to a customer waits for your okay." },
   { q: "Do I need to be technical?", a: "No. If you can use email and a spreadsheet, you can run this. We set it up, teach your team, and leave a short written playbook." },
   { q: "Which AI do you use?", a: SETUP_SPRINT.tools },
-  { q: "What if it doesn't work for us?", a: "The starting plan tells you before you spend more, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in." },
-  { q: "Is the first conversation really free?", a: "Yes. Send a note about what eats your week and we will reply in writing, within two business days. If a starting plan makes sense, we will say so, and if it doesn't, we will say that too." },
+  { q: "What if it doesn't work for us?", a: "The first look tells you before you spend anything, and setup is a fixed price and scope agreed in writing. Everything we set up is yours to keep, with no lock-in." },
+  { q: "Is the first look really free?", a: "Yes. Send a note about what eats your week and we reply within two business days. Then we spend about two hours looking at your week together, and you get a written proposal with a fixed scope and price. If AI is not the right tool, we will say so." },
 ];
 
 // What the owner sees on a Monday: the benefit, shown. Illustrative.

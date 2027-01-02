@@ -31,7 +31,7 @@ const P = {
 // pills of three different widths.
 const STEPS = [
   { n: "01", name: "Tell us about it", terms: "Free", line: "A short note on what you need. A person replies within two business days with a clear first move." },
-  { n: "02", name: "Get a written quote", terms: "Free, and yours to keep", line: "Scope and price in writing. For AI work, an optional paid starting plan can map your week first." },
+  { n: "02", name: "A first look", terms: "Free, and yours to keep", line: "About two hours looking at your situation or idea together, ending in a written proposal with a fixed scope and price." },
   { n: "03", name: "Start small", terms: "Paid, only if it makes sense", line: "One scoped first project with its win named up front, like a first AI setup." },
 ];
 

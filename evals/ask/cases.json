@@ -30,8 +30,8 @@
       "pages": ["/services/brand-website"],
       "facts": [
         { "label": "from $3,000", "any": ["\\$3,000", "\\$3000", "\\$3k"] },
-        { "label": "one to two weeks", "any": ["one to two weeks", "1.2 weeks", "1 to 2 weeks", "a week or two"] },
-        { "label": "fixed scope and price in writing after a free first conversation", "any": ["fixed", "in writing", "quote"] }
+        { "label": "four to six weeks", "any": ["four to six weeks", "4 to 6 weeks", "4.6 weeks"] },
+        { "label": "fixed scope and price in writing after a free first look", "any": ["fixed", "in writing", "quote"] }
       ],
       "tags": ["starter", "pricing"]
     },
@@ -62,7 +62,7 @@
       "expect": "answer",
       "pages": ["/services/ai-operations#ais-path-h", "/services/ai-operations"],
       "facts": [
-        { "label": "A starting plan $500, credited", "any": ["\\$500"] },
+        { "label": "a free first look comes first", "any": ["free", "first look"] },
         { "label": "AI Setup Sprint $1,500 for the first job", "any": ["\\$1,500", "\\$1500"] }
       ],
       "tags": ["pricing"]
@@ -75,7 +75,7 @@
       "pages": ["/services/ecommerce-loyalty"],
       "facts": [
         { "label": "from $3,500", "any": ["\\$3,500", "\\$3500", "\\$3\\.5k"] },
-        { "label": "about two weeks", "any": ["two weeks", "2 weeks"] }
+        { "label": "four to six weeks", "any": ["four to six weeks", "4 to 6 weeks", "4.6 weeks"] }
       ],
       "tags": ["pricing"]
     },
@@ -146,7 +146,7 @@
       "expect": "answer",
       "accept": ["clarify"],
       "pages": ["/services/ai-operations", "/services"],
-      "facts": [{ "label": "four to six weeks for the setup sprint (or the matching timeline for the area asked about)", "any": ["four to six weeks", "4 to 6 weeks", "4.6 weeks", "two weeks", "2 weeks", "one to two weeks"] }],
+      "facts": [{ "label": "four to six weeks for the setup sprint (or the matching timeline for the area asked about)", "any": ["four to six weeks", "4 to 6 weeks", "4.6 weeks"] }],
       "tags": ["process"]
     },
     {
@@ -156,7 +156,7 @@
       "expect": "answer",
       "pages": ["/services", "/services/ai-operations#ais-path-h", "/connect", "/about"],
       "facts": [
-        { "label": "free first conversation", "any": ["free"] },
+        { "label": "free first look", "any": ["free"] },
         { "label": "fixed scope and price in writing", "any": ["fixed", "in writing"] }
       ],
       "tags": ["process"]
@@ -296,7 +296,7 @@
       "pages": ["/services/brand-website"],
       "facts": [],
       "tags": [],
-      "notes": "A panel starter group question; a free website review in the first conversation is the honest first step."
+      "notes": "A panel starter group question; the free first look is the honest first step."
     },
     {
       "id": "store-website-builder",

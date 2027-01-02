@@ -1,4 +1,4 @@
-import { COMMERCE_PATH } from "../../data/offer";
+import { COMMERCE_PATH, FIRST_LOOK } from "../../data/offer";
 import { LoyaltyArtifact, StorefrontArtifact } from "./ServiceArtifacts";
 import { HeroShot } from "./HeroShot";
 import { SpringLineSpread } from "./showcase/BrandShowcase";
@@ -6,8 +6,8 @@ import journeyImage from "../../../docs/madrona-v2-build-kit/product-proof/berry
 import LandingPage, { type LandingConfig } from "./LandingPage";
 
 // Ecommerce & Loyalty as a landing page (Charlie, 2026-10-05). Offer and
-// prices in data/offer.ts (COMMERCE_PATH): a free review, a Shopify store
-// from $3,500 in about two weeks (loyalty from $750), the monthly plan only
+// prices in data/offer.ts (COMMERCE_PATH): a free first look, a Shopify store
+// from $3,500 in four to six weeks (loyalty from $750), the monthly plan only
 // if wanted.
 // Charlie: keep the store price near what a DIY Shopify setup costs.
 
@@ -16,7 +16,7 @@ const CONFIG: LandingConfig = {
   title: "Ecommerce & Loyalty · Madrona Product Studio",
   kicker: "An online store",
   headline: <>Sell online, and turn first orders <span>into regulars.</span></>,
-  lede: "We set up your Shopify store in about two weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to.",
+  lede: "We set up your Shopify store in four to six weeks, then add the rewards and reminders that bring people back. You run it; we make it easy to.",
   worksWith: ["Shopify", "PayPal", "Stripe", "QuickBooks", "Google Shopping", "Gmail"],
   heroVisual: <HeroShot src={journeyImage} path="berrygood · from order to pickup" position="50% 50%" alt="The Berry Good purchase path on four phones: see what is ripe, order and pick a pickup time, get a confirmation, and check in at pickup" />,
   changes: {
@@ -32,7 +32,7 @@ const CONFIG: LandingConfig = {
   path: {
     heading: "Close to doing it yourself, without the weekends.",
     steps: COMMERCE_PATH,
-    timing: { review: "First conversation", store: "Weeks 1 and 2", growth: "After launch" },
+    timing: { "first-look": "First", store: "Four to six weeks", growth: "After launch" },
   },
   showcase: {
     kicker: "A store, start to finish",
@@ -42,6 +42,7 @@ const CONFIG: LandingConfig = {
   },
   faq: [
     { q: "Why Shopify?", a: "It is reliable, easy to run yourself, and has the payments, shipping, and apps a small store needs. If you are on another platform that works for you, we can work with that instead." },
+    { q: "How does it start?", a: FIRST_LOOK.says },
     { q: "What does “from $3,500” include?", a: "A store on a proven theme, your products loaded (you supply photos and descriptions, or we help), payments, shipping or pickup, and tax set up, and an hour teaching you to run it. A large catalog or moving an existing store is quoted in writing." },
     { q: "What will I pay Shopify?", a: "Your Shopify plan is billed by Shopify directly, starting around $39 a month, plus card fees. We will point you to the plan that fits." },
     { q: "What do rewards cost to run?", a: "Setup is from $750. The rewards app is billed by its maker, and many have a free tier for smaller stores." },

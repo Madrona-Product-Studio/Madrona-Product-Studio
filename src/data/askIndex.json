@@ -1,5 +1,5 @@
 {
- "builtAt": "2027-01-02T16:43:21.785Z",
+ "builtAt": "2027-01-02T16:54:41.521Z",
  "entries": [
   {
    "path": "/",
@@ -67,7 +67,7 @@
    "path": "/services/ecommerce-loyalty",
    "title": "Ecommerce & loyalty for small businesses",
    "kind": "service",
-   "line": "A Shopify store set up in about two weeks from $3,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750.",
+   "line": "A Shopify store set up in four to six weeks from $3,500, with your products loaded and payments and shipping ready, plus rewards and reorder reminders from $750.",
    "sections": [
     {
      "id": "ais-changes-h",
@@ -91,7 +91,7 @@
    "path": "/services/brand-website",
    "title": "Branding & web design for small businesses",
    "kind": "service",
-   "line": "A clear, fast website for your small business, designed and built from $3,000 and live in one to two weeks.",
+   "line": "A clear, fast website for your small business, designed and built from $3,000 and live in four to six weeks.",
    "sections": [
     {
      "id": "ais-changes-h",

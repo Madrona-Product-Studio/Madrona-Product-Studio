@@ -23,7 +23,7 @@ export default function ServicesV3() {
     <section className="v3-shell sv-hero">
       <p className="v3-kicker">Services</p>
       <h1>Four areas. <span>One senior team.</span></h1>
-      <p className="v3-lede">Pick the one that sounds like what you need. Every engagement starts the same way: one free conversation.</p>
+      <p className="v3-lede">Pick the one that sounds like what you need. Every project starts the same way: a free first look, ending in a written proposal.</p>
     </section>
 
     <Reveal as="section" className="v3-shell sv-index" aria-label="The four areas">
