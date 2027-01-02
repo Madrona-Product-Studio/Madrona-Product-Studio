@@ -45,8 +45,9 @@ export type AskPanelHandle = { open: (options?: AskOpenOptions) => void; close: 
 export type AskPanelProps = {
   /** Where questions are posted (see useAskConversation.ts for the contract). */
   endpoint: string;
-  /** Example questions. The first `startersShown` show in the empty panel; all of them are suggested while typing. */
+  /** Example questions. The first `startersShown` (default 3) show in the empty panel; all of them are suggested while typing. */
   starters: string[];
+  /** How many show before anything is typed. When it covers every starter the rows keep their order while typing; only the visitor's words are marked. */
   startersShown?: number;
   /** The pages an answer may cite, and that join the suggestions while typing. */
   places?: AskPlace[];
@@ -190,6 +191,7 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
   const panel = useRef<HTMLElement>(null), log = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLFormElement>(null), field = useRef<HTMLTextAreaElement>(null), foot = useRef<HTMLParagraphElement>(null);
   const hello = useRef<HTMLHeadingElement>(null), rows = useRef<HTMLUListElement>(null), pagesList = useRef<HTMLUListElement>(null);
+  const sugs = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const openRef = useRef(false);
   const height = useRef(0); // the asked panel's settled height on a wide screen
@@ -288,7 +290,7 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
       pre.hello = ghostOf(hello.current);
       pre.rows = Array.from(rows.current?.querySelectorAll(".ak-t") ?? []).map(n => ghostOf(n)).filter((g): g is HTMLDivElement => g !== null);
     }
-    if (first && !phone()) { height.current = Math.max(400, Math.min(Math.round(pre.p0.height), 520)); P.style.setProperty("--ak-h", `${height.current}px`); }
+    if (first && !phone()) { height.current = Math.max(400, Math.min(Math.round(pre.p0.height), 560)); P.style.setProperty("--ak-h", `${height.current}px`); }
     flushSync(() => { setDraft(""); chat.ask(text); });
     placeLatest();
     if (!move) return;
@@ -395,6 +397,12 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
     return () => document.removeEventListener("keydown", onKey);
   }, [disabled, hide, shortcut, show]);
 
+  // On a short screen (or above a phone's keyboard) the example questions scroll
+  // under the field; the last one showing fades out instead of being cut.
+  const edge = useCallback(() => {
+    const el = sugs.current;
+    if (el) el.classList.toggle("is-over", el.scrollHeight - el.clientHeight - el.scrollTop > 6);
+  }, []);
   // The page behind does not scroll while the panel is open.
   useEffect(() => {
     if (!open) return;
@@ -408,11 +416,12 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
   useEffect(() => {
     const vv = window.visualViewport, el = panel.current;
     if (!open || !vv || !el) return;
-    const fit = () => el.style.setProperty("--ak-kb", `${Math.max(0, window.innerHeight - vv.height - vv.offsetTop)}px`);
+    // With the keyboard up the small print steps aside, so more of the example questions show above it.
+    const fit = () => { const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); el.style.setProperty("--ak-kb", `${kb}px`); el.toggleAttribute("data-kb", kb > 120); edge(); };
     fit();
-    vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit);
-    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); el.style.removeProperty("--ak-kb"); };
-  }, [open]);
+    vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); window.addEventListener("resize", edge);
+    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); window.removeEventListener("resize", edge); el.style.removeProperty("--ak-kb"); el.removeAttribute("data-kb"); };
+  }, [open, edge]);
 
   // ---------- what the controls do
   const go = useCallback<Go>((href, event) => {
@@ -449,7 +458,8 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
   // ---------- the rows under the field
   const value = draft.trim();
   const base = starters.slice(0, startersShown);
-  const list = value ? suggest(value, starters, base, startersShown) : base;
+  // Every starter already on show: the rows stay where they are while typing (nothing to bring in, so nothing jumps).
+  const list = value && base.length < starters.length ? suggest(value, starters, base, startersShown) : base;
   const found = value.length > 2 && places ? findPlaces(value, places, 2) : [];
   // The pages ease in under the questions, and ease away again (so the last ones stay while they leave).
   const pagesWrap = useRef<HTMLDivElement>(null);
@@ -457,6 +467,7 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
   const foundKey = found.map(p => p.href).join("|");
   if (found.length && pagesShown.map(p => p.href).join("|") !== foundKey) setPagesShown(found);
   useLayoutEffect(() => { if (pagesWrap.current) pagesWrap.current.style.height = `${foundKey ? pagesList.current?.offsetHeight ?? 0 : 0}px`; }, [foundKey, open]);
+  useEffect(() => { if (!open) return; edge(); const t = window.setTimeout(edge, 280); return () => window.clearTimeout(t); }, [open, asked, foundKey, list.length, edge]);
 
   const last = turns[turns.length - 1];
   const status = busy ? `${copy.reading}.` : !last || last.role !== "assistant" ? "" : last.error ? `${copy.errorTitle} ${last.content}` : last.stopped ? copy.stopped : `${copy.answerReady} ${plainAnswer(last.content)}`;
@@ -516,7 +527,7 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
         </div>
         {about && !asked && <p className="ak-context"><span>{copy.about}&nbsp;</span><b>{about}</b><button type="button" aria-label={copy.aboutClear} onClick={() => { setPageOff(true); setAbout(""); field.current?.focus(); }}><Icon name="x" /></button></p>}
       </form>
-      <div className="ak-sugs" onMouseDown={e => e.preventDefault()}>
+      <div className="ak-sugs" ref={sugs} onScroll={edge} onMouseDown={e => e.preventDefault()}>
         <ul className="ak-rows" ref={rows}>
           {list.map(s => <li key={s}><button className="ak-row" type="button" onClick={e => { onEvent?.("ask_starter", { page, from: value ? "typing" : "starters" }); send(s, e.currentTarget.querySelector(".ak-t")); }}><span className="ak-t">{value ? <Marked text={s} value={value} /> : s}</span></button></li>)}
         </ul>

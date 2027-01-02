@@ -43,7 +43,8 @@ Mount it once, near the root. It renders nothing visible until it is opened.
 | Prop | Needed | What it does |
 |---|---|---|
 | `endpoint` | yes | Where questions are posted (contract below). |
-| `starters` | yes | Example questions. The first `startersShown` (default 3) show in the empty panel; all of them are suggested while the visitor types. |
+| `starters` | yes | Example questions. The first `startersShown` show in the empty panel; all of them are suggested while the visitor types. |
+| `startersShown` | no | How many example questions show before anything is typed. Default 3. Set it to the number of starters to show them all; the rows then keep their order while the visitor types, and only the typed words are marked. |
 | `places` | no | The pages an answer may name as a source: `{ href, title, kind, line? }`. A source is shown only when the answer links to an `href` in this list, so a source can never be invented. Entries with a `line` also join the suggestions while typing. List a page's sections as their own entries (`/guide#costs`) with the page's title. |
 | `page` | no | The current path, sent with each question. |
 | `copy` | no | Any of the panel's words (`copy.ts`). |
@@ -104,7 +105,7 @@ The text is plain, with a little markdown. The panel maps it like this:
 ## Behaviour worth knowing
 
 - **Motion ("Travel").** On send, the words leave the field (or the row that was tapped), cross the panel and land as the heading; the field slides to the bottom. The panel's top edge never moves; it only grows downward, and never shrinks while a conversation is open. Every animation is finished at once if the visitor acts again. Under `prefers-reduced-motion` nothing animates.
-- **Layout.** About 640px wide, centred near the top on a wide screen. At 700px and under it is a top sheet as tall as its content, and full height once a question is sent.
+- **Layout.** About 640px wide, centred near the top on a wide screen. At 700px and under it is a top sheet as tall as its content, and full height once a question is sent. The example questions give way before the field does: on a short screen, or above a phone's keyboard, they scroll under the field and the last one showing fades out (with the keyboard up the small print steps aside).
 - **Accessibility.** A modal dialog: focus moves to the field on open, Tab stays inside, Esc closes and returns focus to the control that opened it. One polite status line announces "Reading …" and then the finished answer as plain words; the stream itself is never read out. Controls are 44px targets with a visible focus ring.
 - **Theming.** Set the `--ak-*` custom properties on `.ak` (ground, ink, line, action, accent, font). The default face is Hanken Grotesk, falling back to the system face; the panel loads no fonts.
 - **What it never does.** It never renders HTML from the endpoint, never shows a source that is not in `places`, and never makes up a cost row.
