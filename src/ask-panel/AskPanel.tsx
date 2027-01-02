@@ -316,8 +316,8 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
     settle();
     const first = !asked, move = !still() && openRef.current;
     // Where everything is now: the words are in the field, or in the row that was tapped.
-    const pre = { p0: P.getBoundingClientRect(), c0: composer.current!.getBoundingClientRect(), f0: foot.current!.getBoundingClientRect(), s0: L.scrollTop, from: null as null | { x: number; y: number; size: number }, hello: null as HTMLElement | null, rows: [] as HTMLElement[] };
-    if (from) { const r = from.getBoundingClientRect(); pre.from = { x: r.left, y: r.top, size: fontSize(from) }; }
+    const pre = { p0: P.getBoundingClientRect(), c0: composer.current!.getBoundingClientRect(), f0: foot.current!.getBoundingClientRect(), s0: L.scrollTop, from: null as null | { x: number; y: number; size: number; h?: number }, hello: null as HTMLElement | null, rows: [] as HTMLElement[] };
+    if (from) { const r = from.getBoundingClientRect(); pre.from = { x: r.left, y: r.top, size: fontSize(from), h: r.height }; }
     else if (T.value.trim() === text && openRef.current) { const r = T.getBoundingClientRect(), cs = getComputedStyle(T); pre.from = { x: r.left + parseFloat(cs.paddingLeft), y: r.top + parseFloat(cs.paddingTop), size: parseFloat(cs.fontSize) }; }
     if (move && first) {
       pre.hello = ghostOf(hello.current);
@@ -330,10 +330,13 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
     const t = latest(), q = t?.querySelector(".ak-q"), status = t?.querySelector(".ak-status");
     if (!t || !q) return;
     const to = q.getBoundingClientRect(), d = L.scrollTop - pre.s0, origin = pre.from;
+    // The heading breaks its lines differently from the row it came from (a one-line row, a two-line heading):
+    // the row lets go where it stood and the travelling copy fades in as it leaves, so the two never overlap.
+    const reflow = !!origin?.h && Math.abs(to.height * (origin.size / fontSize(q)) - origin.h) > 6;
     if (first) {
       grow(pre.p0); slide(composer.current, pre.c0); slide(foot.current, pre.f0);
       // The tapped row does not fade where it stood: it is the one that travels.
-      letGo([pre.hello, ...pre.rows.filter(r => !origin || Math.abs(parseFloat(r.style.top) + pre.p0.top - origin.y) > 6)], 90);
+      letGo([pre.hello, ...pre.rows.filter(r => reflow || !origin || Math.abs(parseFloat(r.style.top) + pre.p0.top - origin.y) > 6)], 90);
     }
     if (origin) {
       // A copy flies above everything; the heading itself shows the moment it lands.
@@ -342,7 +345,8 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
         g.style.transformOrigin = "0 0"; g.style.textWrap = "pretty"; P.append(g);
         an(q, [{ opacity: 0 }, { opacity: 0 }], { fill: "none" });
         const off = () => g.remove();
-        const a = an(g, [{ transform: `translate(${origin.x - to.left}px,${origin.y - to.top}px) scale(${origin.size / fontSize(q)})` }, { transform: "none" }], { fill: "forwards" });
+        const start = `translate(${origin.x - to.left}px,${origin.y - to.top}px) scale(${origin.size / fontSize(q)})`;
+        const a = an(g, reflow ? [{ transform: start, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1 }] : [{ transform: start }, { transform: "none" }], { fill: "forwards" });
         if (a) a.finished.then(off, off); else off();
       }
     } else an(q, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 320 });

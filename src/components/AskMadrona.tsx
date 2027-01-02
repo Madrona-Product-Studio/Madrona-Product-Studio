@@ -1,7 +1,8 @@
 // "Ask Madrona" on this site: the reusable panel (src/ask-panel, concept E,
 // 2027-01) with the site's own starters, pages, words, analytics and hand-off.
 //
-// There is no floating button. Any page opens the panel with openAsk() from
+// There is no floating button. The panel is a drawer docked at the bottom
+// right (a bottom sheet on a phone). Any page opens it with openAsk() from
 // src/lib/ask.ts (the nav's "Ask a question", the home hero, "Ask about this
 // service", the footer), and the "/" key opens it too. On /ask the page owns
 // the conversation and this panel stays shut.
@@ -35,20 +36,20 @@ const PLACES: AskPlace[] = ENTRIES.flatMap(e => {
   ];
 });
 
-// A comparison switch for the docked placement (2027-01, for Charlie to try
-// beside the centred panel): `?ask=dock` turns it on and is remembered for the
-// tab's session, `?ask=center` turns it back. `&tab=1` keeps a small tab at the
-// bottom edge whenever the panel is shut; `&tab=2` (the default) shows the tab
-// only after the visitor minimises the panel. With no parameter, and nothing
-// remembered, the panel is the centred one.
+// The panel is docked at the bottom right (Charlie's pick, 2027-01-02, after
+// trying it beside the centred one), with no permanent launcher: the small tab
+// on the bottom edge shows only after the visitor minimises the panel.
+// Escape hatches, remembered for the tab's session: `?ask=center` brings back
+// the centred panel (`?ask=dock` undoes that), and `?ask=dock&tab=1` keeps the
+// tab on the bottom edge whenever the panel is shut (`&tab=2` undoes that).
 const PLACE_KEY = "ask-placement", TAB_KEY = "ask-dock-tab";
 function askPlacement(search: string): { placement: "center" | "dock"; dockTab: "always" | "minimised" } {
   const q = new URLSearchParams(search), ask = q.get("ask"), tab = q.get("tab");
   try {
     if (ask === "dock" || ask === "center") sessionStorage.setItem(PLACE_KEY, ask);
     if (tab === "1" || tab === "2") sessionStorage.setItem(TAB_KEY, tab);
-    return { placement: sessionStorage.getItem(PLACE_KEY) === "dock" ? "dock" : "center", dockTab: sessionStorage.getItem(TAB_KEY) === "1" ? "always" : "minimised" };
-  } catch { return { placement: ask === "dock" ? "dock" : "center", dockTab: tab === "1" ? "always" : "minimised" }; }
+    return { placement: sessionStorage.getItem(PLACE_KEY) === "center" ? "center" : "dock", dockTab: sessionStorage.getItem(TAB_KEY) === "1" ? "always" : "minimised" };
+  } catch { return { placement: ask === "center" ? "center" : "dock", dockTab: tab === "1" ? "always" : "minimised" }; }
 }
 
 const FROND = <img src="/brand/madrona-frond-only.svg" alt="" width={9} height={17} />;
