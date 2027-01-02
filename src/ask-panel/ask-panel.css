@@ -94,7 +94,10 @@
 .ak-row .ak-t{flex:1;min-width:0;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color 160ms ease;text-wrap:pretty}
 .ak-row:hover .ak-t{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 .ak-row .ak-k{flex:none;font-size:14px;color:var(--ak-mute)}
-.ak-sugs{flex:none;padding:10px var(--ak-pad) 0}
+/* The rows give way before the field does: on a short screen, or above a phone's keyboard, they scroll under it. */
+.ak-sugs{flex:0 1 auto;min-height:92px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:10px var(--ak-pad) 0}
+.ak-sugs::-webkit-scrollbar{display:none}
+.ak-sugs.is-over{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
 .ak-sugs li+li .ak-row{border-top:1px solid var(--ak-line)}
 .ak-sugs mark{background:none;color:var(--ak-fg);font-weight:560}
 .ak-pwrap{height:0;overflow:hidden;transition:height 240ms var(--ak-out)}
@@ -178,7 +181,7 @@
 @media (max-width:700px){
   /* a top sheet: as tall as what it holds, then the whole screen once there is an answer to read */
   .ak{--ak-pad:20px}
-  .ak-panel{top:0;left:0;width:100vw;max-width:none;max-height:100dvh;border-radius:0 0 20px 20px;padding-top:env(safe-area-inset-top);transform:scale(.985)}
+  .ak-panel{top:0;left:0;width:100vw;max-width:none;max-height:calc(100dvh - var(--ak-kb));border-radius:0 0 20px 20px;padding-top:env(safe-area-inset-top);transform:scale(.985)}
   .ak.is-open .ak-panel{transform:none}
   .ak-panel.is-asked{height:100dvh;border-radius:0}
   .ak-top{height:56px}
@@ -189,6 +192,8 @@
   .ak-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
   .ak-panel.is-asked .ak-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom) + var(--ak-kb))}
   .ak-panel:not(.is-asked) .ak-foot{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .ak-panel[data-kb]:not(.is-asked) .ak-foot{display:none}
+  .ak-panel[data-kb]:not(.is-asked) .ak-sugs{padding-bottom:6px}
 }
 
 @media (prefers-reduced-motion:reduce){

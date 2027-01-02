@@ -22,8 +22,8 @@ export type Turn = AskTurn;
 export const KEY = "ask-madrona";
 export const BRIEF_KEY = "ask-brief";
 
-// The panel's example questions (Charlie's pick and order, 2027-01-01). The
-// first three show in the empty panel; all six are suggested while typing.
+// The panel's example questions (Charlie's pick and order, 2027-01-01). All
+// six show in the empty panel, in this order, on every page (2027-01-02).
 // /ask keeps its own grouped starters below.
 export const STARTERS = [
   "What is Madrona?",
