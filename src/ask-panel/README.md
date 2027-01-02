@@ -58,10 +58,14 @@ Mount it once, near the root. It renders nothing visible until it is opened.
 | `storageKey` | no | sessionStorage key for the conversation. Two surfaces with the same key carry on from each other. |
 | `shortcut` | no | A key that opens the panel from anywhere on the page. Default `/`; `false` for none. It is ignored while typing in a field or while another dialog is open. |
 | `disabled` | no | Keep the panel shut and the shortcut off (for a page that hosts its own Ask). |
+| `placement` | no | `"center"` (default): a modal card near the top. `"dock"`: a drawer that rises from the bottom right and leaves the page usable; a bottom sheet on a phone. Same content, states and words either way. |
+| `dockTab` | no | Docked only: when the small tab on the bottom edge shows. `"minimised"` (default): only after the visitor folds the panel down, so there is no permanent launcher. `"always"`: whenever the panel is shut. |
 
 ## Handle
 
-`open({ question?, source?, about?, returnFocusTo? })`, `close()`, `isOpen()`.
+`open({ question?, source?, about?, returnFocusTo? })`, `close()`, `minimise()`, `isOpen()`.
+
+`minimise()` folds a docked panel down to its tab and keeps the conversation; on the centred panel it is the same as `close()`.
 
 - `question`: asked as soon as the panel opens.
 - `source`: goes on the `ask_open` event.
@@ -95,7 +99,7 @@ The text is plain, with a little markdown. The panel maps it like this:
 
 | Event | Fields | When |
 |---|---|---|
-| `ask_open` | page, source | The panel opened |
+| `ask_open` | page, source, placement (`center` or `dock`) | The panel opened (`source` is `tab` when it was opened from the dock's tab) |
 | `ask_question` | page | A question was sent |
 | `ask_answer` | page, outcome, links | An answer finished (`outcome` from `classify`, or `error`) |
 | `ask_starter` | page, from (`starters` or `typing`) | An example question was picked |
@@ -107,5 +111,6 @@ The text is plain, with a little markdown. The panel maps it like this:
 - **Motion ("Travel").** On send, the words leave the field (or the row that was tapped), cross the panel and land as the heading; the field slides to the bottom. The panel's top edge never moves; it only grows downward, and never shrinks while a conversation is open. Every animation is finished at once if the visitor acts again. Under `prefers-reduced-motion` nothing animates.
 - **Layout.** About 640px wide, centred near the top on a wide screen. At 700px and under it is a top sheet as tall as its content, and full height once a question is sent. The example questions give way before the field does: on a short screen, or above a phone's keyboard, they scroll under the field and the last one showing fades out (with the keyboard up the small print steps aside).
 - **Accessibility.** A modal dialog: focus moves to the field on open, Tab stays inside, Esc closes and returns focus to the control that opened it. One polite status line announces "Reading …" and then the finished answer as plain words; the stream itself is never read out. Controls are 44px targets with a visible focus ring.
+- **Docked (`placement="dock"`).** A drawer 440px wide, 24px from the right, attached to the bottom edge, at most 720px tall and never closer than 96px to the top of the window. It is not modal on a wide screen: no scrim, the page behind scrolls and takes clicks, Tab moves on into the page, and Esc closes it when focus is inside it (or nowhere in particular). The questions sit above the field and the field stays at the bottom from the start, so on send only the words move, up to become the heading, and it is the bottom edge that never moves; the panel grows upward. At 700px and under it is a bottom sheet (modal, lightly dimmed page, a grab bar that follows a drag and lets go past 72px), as tall as its content and 85% of the screen once a question is sent, so the page stays in view above it; above a phone's keyboard it sits on the keyboard. The tab shows "Ask a question", or the last question once there is one; at the very end of a long page it tucks away so it never covers the footer. With `dockTab="minimised"` the header has Minimise and Close, and the tab has its own Dismiss; with `"always"` the one control folds the panel into the tab.
 - **Theming.** Set the `--ak-*` custom properties on `.ak` (ground, ink, line, action, accent, font). The default face is Hanken Grotesk, falling back to the system face; the panel loads no fonts.
 - **What it never does.** It never renders HTML from the endpoint, never shows a source that is not in `places`, and never makes up a cost row.

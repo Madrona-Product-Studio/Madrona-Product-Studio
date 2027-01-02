@@ -10,7 +10,11 @@
 // land as the heading, and the field moves to the bottom. The panel's top
 // edge never moves. Every animation can be finished at once when the visitor
 // acts again, and under reduced motion none run.
-import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+//
+// placement="dock" is the same panel as a drawer at the bottom right (a
+// bottom sheet on a phone): not modal on a wide screen, the field at the
+// bottom from the start, and it is the BOTTOM edge that never moves.
+import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { ASK_COPY, type AskCopy } from "./copy";
 import { linksIn, parseAnswer, plainAnswer, type AnswerBlock } from "./parseAnswer";
@@ -40,7 +44,13 @@ export type AskOpenOptions = {
   about?: string;
 };
 
-export type AskPanelHandle = { open: (options?: AskOpenOptions) => void; close: () => void; isOpen: () => boolean };
+export type AskPanelHandle = {
+  open: (options?: AskOpenOptions) => void;
+  close: () => void;
+  /** Docked: fold the panel down to its tab, keeping the conversation. Centred: the same as close. */
+  minimise: () => void;
+  isOpen: () => boolean;
+};
 
 export type AskPanelProps = {
   /** Where questions are posted (see useAskConversation.ts for the contract). */
@@ -75,6 +85,10 @@ export type AskPanelProps = {
   shortcut?: string | false;
   /** Keep the panel shut and the shortcut off (a page that hosts its own Ask). */
   disabled?: boolean;
+  /** "center" (default): a modal card near the top of the screen. "dock": a drawer that rises from the bottom right and leaves the page usable; a bottom sheet on a phone. */
+  placement?: "center" | "dock";
+  /** Docked only: when the small tab at the bottom edge shows. "minimised" (default): only after the visitor folds the panel down. "always": whenever the panel is shut. */
+  dockTab?: "minimised" | "always";
 };
 
 const MS = 440, EASE = "cubic-bezier(.23,1,.32,1)";
@@ -87,6 +101,8 @@ const ICONS = {
   up: <path d="M9 14.5v-11M4.5 8 9 3.5 13.5 8" />,
   stop: <rect className="ak-solid" x="5" y="5" width="8" height="8" rx="1.5" />,
   x: <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />,
+  down: <path d="M4.5 7 9 11.5 13.5 7" />,
+  rise: <path d="M4.5 11 9 6.5 13.5 11" />,
   next: <path d="M4 3.5v5a2 2 0 0 0 2 2h8M11 7.5l3 3-3 3" />,
   out: <path d="M6.5 4.5h7v7M13.5 4.5l-9 9" />,
 };
@@ -174,10 +190,24 @@ const leadOf = (t: HTMLElement) => (t.previousElementSibling ? parseFloat(getCom
 const roomFor = (log: HTMLElement, h: number, t: HTMLElement) => { const cs = getComputedStyle(log); return h - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + leadOf(t); };
 
 export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPanel(props, ref) {
-  const { starters, startersShown = 3, places, onEvent, onHandOff, suggestPerson, onNavigate, mark, shortcut = "/", disabled = false, page = "" } = props;
+  const { starters, startersShown = 3, places, onEvent, onHandOff, suggestPerson, onNavigate, mark, shortcut = "/", disabled = false, page = "", placement = "center", dockTab = "minimised" } = props;
+  const dock = placement === "dock";
   const copy = useMemo(() => ({ ...ASK_COPY, ...props.copy }), [props.copy]);
   const known = useMemo(() => new Map((places ?? []).map(p => [p.href, p])), [places]);
   const [open, setOpen] = useState(false);
+  // Docked: folded down to the tab (kept for the tab's life, so a reload does not lose it).
+  const miniKey = `${props.storageKey ?? "ask-conversation"}:tab`;
+  const [mini, setMiniState] = useState(() => { try { return dock && sessionStorage.getItem(miniKey) === "1"; } catch { return false; } });
+  const setMini = useCallback((on: boolean) => { setMiniState(on); try { if (on) sessionStorage.setItem(miniKey, "1"); else sessionStorage.removeItem(miniKey); } catch { /* private mode */ } }, [miniKey]);
+  const [small, setSmall] = useState(phone);
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return;
+    const mq = matchMedia(PHONE), on = () => setSmall(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  // The docked panel leaves the page usable on a wide screen; a phone's sheet covers it, so there it is modal.
+  const modal = !dock || small;
   const [draft, setDraft] = useState("");
   const [about, setAbout] = useState("");
   const [hush, setHush] = useState(false);
@@ -193,6 +223,9 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
   const hello = useRef<HTMLHeadingElement>(null), rows = useRef<HTMLUListElement>(null), pagesList = useRef<HTMLUListElement>(null);
   const sugs = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
+  const origin = useRef<HTMLElement | null>(null), tab = useRef<HTMLButtonElement>(null);
+  // The tallest the answering panel gets on a wide screen.
+  const cap = useCallback(() => (dock ? Math.min(window.innerHeight - 96, 720) : Math.min(window.innerHeight * 0.8, 720)), [dock]);
   const openRef = useRef(false);
   const height = useRef(0); // the asked panel's settled height on a wide screen
 
@@ -256,13 +289,13 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
     const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), top = L.scrollTop;
     const cur = height.current || shown;
     t.style.minHeight = "";
-    const want = Math.round(Math.min(Math.max(cur, chrome + pad + t.offsetHeight - leadOf(t) + 8), Math.min(window.innerHeight * 0.8, 720)));
+    const want = Math.round(Math.min(Math.max(cur, chrome + pad + t.offsetHeight - leadOf(t) + 8), cap()));
     height.current = want;
     P.style.setProperty("--ak-h", `${want}px`);
     t.style.minHeight = `${Math.max(0, roomFor(L, want - chrome, t))}px`;
     L.scrollTop = top;
     if (!quick && !still() && want - shown > 1) an(P, [{ height: `${shown}px` }, { height: `${want}px` }], { fill: "none" });
-  }, [an, latest]);
+  }, [an, cap, latest]);
 
   // ---------- the field grows with what is typed
   useLayoutEffect(() => {
@@ -283,24 +316,27 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
     settle();
     const first = !asked, move = !still() && openRef.current;
     // Where everything is now: the words are in the field, or in the row that was tapped.
-    const pre = { p0: P.getBoundingClientRect(), c0: composer.current!.getBoundingClientRect(), f0: foot.current!.getBoundingClientRect(), s0: L.scrollTop, from: null as null | { x: number; y: number; size: number }, hello: null as HTMLElement | null, rows: [] as HTMLElement[] };
-    if (from) { const r = from.getBoundingClientRect(); pre.from = { x: r.left, y: r.top, size: fontSize(from) }; }
+    const pre = { p0: P.getBoundingClientRect(), c0: composer.current!.getBoundingClientRect(), f0: foot.current!.getBoundingClientRect(), s0: L.scrollTop, from: null as null | { x: number; y: number; size: number; h?: number }, hello: null as HTMLElement | null, rows: [] as HTMLElement[] };
+    if (from) { const r = from.getBoundingClientRect(); pre.from = { x: r.left, y: r.top, size: fontSize(from), h: r.height }; }
     else if (T.value.trim() === text && openRef.current) { const r = T.getBoundingClientRect(), cs = getComputedStyle(T); pre.from = { x: r.left + parseFloat(cs.paddingLeft), y: r.top + parseFloat(cs.paddingTop), size: parseFloat(cs.fontSize) }; }
     if (move && first) {
       pre.hello = ghostOf(hello.current);
       pre.rows = Array.from(rows.current?.querySelectorAll(".ak-t") ?? []).map(n => ghostOf(n)).filter((g): g is HTMLDivElement => g !== null);
     }
-    if (first && !phone()) { height.current = Math.max(400, Math.min(Math.round(pre.p0.height), 560)); P.style.setProperty("--ak-h", `${height.current}px`); }
+    if (first && !phone()) { height.current = Math.max(400, Math.min(Math.round(pre.p0.height), dock ? cap() : 560)); P.style.setProperty("--ak-h", `${height.current}px`); }
     flushSync(() => { setDraft(""); chat.ask(text); });
     placeLatest();
     if (!move) return;
     const t = latest(), q = t?.querySelector(".ak-q"), status = t?.querySelector(".ak-status");
     if (!t || !q) return;
     const to = q.getBoundingClientRect(), d = L.scrollTop - pre.s0, origin = pre.from;
+    // The heading breaks its lines differently from the row it came from (a one-line row, a two-line heading):
+    // the row lets go where it stood and the travelling copy fades in as it leaves, so the two never overlap.
+    const reflow = !!origin?.h && Math.abs(to.height * (origin.size / fontSize(q)) - origin.h) > 6;
     if (first) {
       grow(pre.p0); slide(composer.current, pre.c0); slide(foot.current, pre.f0);
       // The tapped row does not fade where it stood: it is the one that travels.
-      letGo([pre.hello, ...pre.rows.filter(r => !origin || Math.abs(parseFloat(r.style.top) + pre.p0.top - origin.y) > 6)], 90);
+      letGo([pre.hello, ...pre.rows.filter(r => reflow || !origin || Math.abs(parseFloat(r.style.top) + pre.p0.top - origin.y) > 6)], 90);
     }
     if (origin) {
       // A copy flies above everything; the heading itself shows the moment it lands.
@@ -309,14 +345,15 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
         g.style.transformOrigin = "0 0"; g.style.textWrap = "pretty"; P.append(g);
         an(q, [{ opacity: 0 }, { opacity: 0 }], { fill: "none" });
         const off = () => g.remove();
-        const a = an(g, [{ transform: `translate(${origin.x - to.left}px,${origin.y - to.top}px) scale(${origin.size / fontSize(q)})` }, { transform: "none" }], { fill: "forwards" });
+        const start = `translate(${origin.x - to.left}px,${origin.y - to.top}px) scale(${origin.size / fontSize(q)})`;
+        const a = an(g, reflow ? [{ transform: start, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1 }] : [{ transform: start }, { transform: "none" }], { fill: "forwards" });
         if (a) a.finished.then(off, off); else off();
       }
     } else an(q, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 320 });
     if (!first && d && inner.current) an(inner.current, [{ transform: `translateY(${d}px)` }, { transform: "none" }]);
     if (status) an(status, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 250, easing: "ease" });
     setHush(true); window.setTimeout(() => setHush(false), 240);
-  }, [an, asked, busy, chat, ghostOf, grow, latest, letGo, placeLatest, settle, slide]);
+  }, [an, asked, busy, cap, chat, dock, ghostOf, grow, latest, letGo, placeLatest, settle, slide]);
 
   // ---------- the newest turn, as data
   const pairs = useMemo(() => {
@@ -339,31 +376,40 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
     if (disabled) return;
     if (!openRef.current) {
       trigger.current = options.returnFocusTo ?? (document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null);
+      // The page's own control, remembered apart from the tab (which may be gone by the time the panel closes).
+      if (trigger.current !== tab.current) origin.current = trigger.current;
+      if (dock) setMini(false);
       chat.sync();
       setPageOff(false);
       setAbout(options.about ?? "");
       openRef.current = true;
       flushSync(() => setOpen(true));
-      onEvent?.("ask_open", { page, ...(options.source ? { source: options.source } : {}) });
+      onEvent?.("ask_open", { page, placement, ...(options.source ? { source: options.source } : {}) });
       // A conversation from earlier in this tab: the newest turn sits at the top.
       if (inner.current?.children.length) { placeLatest(); fitPanel(true); }
     }
     window.setTimeout(() => field.current?.focus({ preventScroll: true }), 60);
-  }, [chat, disabled, fitPanel, onEvent, page, placeLatest]);
-  const hide = useCallback(() => {
+  }, [chat, disabled, dock, fitPanel, onEvent, page, placeLatest, placement, setMini]);
+  // "minimise" folds a docked panel down to its tab; anything else shuts it.
+  const hide = useCallback((how?: unknown) => {
     if (!openRef.current) return;
     settle();
     openRef.current = false;
-    setOpen(false);
-    const back = trigger.current;
-    if (back && back.isConnected) back.focus({ preventScroll: true });
-  }, [settle]);
+    const fold = dock && how === "minimise";
+    if (panel.current) { panel.current.style.transform = ""; panel.current.style.transition = ""; }
+    // At once, so the tab is there to take the focus.
+    flushSync(() => { setOpen(false); if (dock) setMini(fold); });
+    const shown = (n: HTMLElement | null): n is HTMLElement => !!n && n.isConnected && !n.closest("[inert]");
+    const back = (fold ? [tab.current] : [trigger.current, origin.current, tab.current]).find(shown);
+    back?.focus({ preventScroll: true });
+  }, [dock, setMini, settle]);
   // The newest send (it closes over the current turns) for the delayed ask above.
   const sendRef = useRef(send);
   useEffect(() => { sendRef.current = send; });
   useImperativeHandle(ref, () => ({
     open: (options = {}) => { const { question, ...rest } = options; show(rest); if (question) window.setTimeout(() => sendRef.current(question), 90); },
-    close: hide,
+    close: () => hide(),
+    minimise: () => hide("minimise"),
     isOpen: () => openRef.current,
   }), [show, hide]);
   // A page that hosts its own Ask: the panel shuts when the visitor arrives there.
@@ -374,7 +420,12 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       const root = panel.current;
-      if (openRef.current && root) {
+      if (openRef.current && root && !modal) {
+        // Not modal: Esc closes from inside the panel (or from nowhere in particular); Tab moves on into the page.
+        const at = document.activeElement;
+        if (e.key === "Escape" && !e.defaultPrevented && (!at || at === document.body || root.contains(at))) { e.preventDefault(); hide(); return; }
+        if (e.key === "Escape" || e.key === "Tab") return;
+      } else if (openRef.current && root) {
         if (e.key === "Escape") { e.preventDefault(); hide(); return; }
         if (e.key !== "Tab") return;
         const f = Array.from(root.querySelectorAll<HTMLElement>("button,a[href],textarea,input")).filter(n => n.offsetParent !== null && !(n as HTMLButtonElement).disabled && !n.closest("[inert]"));
@@ -395,7 +446,7 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [disabled, hide, shortcut, show]);
+  }, [disabled, hide, modal, shortcut, show]);
 
   // On a short screen (or above a phone's keyboard) the example questions scroll
   // under the field; the last one showing fades out instead of being cut.
@@ -405,13 +456,13 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
   }, []);
   // The page behind does not scroll while the panel is open.
   useEffect(() => {
-    if (!open) return;
+    if (!open || !modal) return;
     const body = document.body, before = { overflow: body.style.overflow, pad: body.style.paddingRight };
     const bar = window.innerWidth - document.documentElement.clientWidth;
     body.style.overflow = "hidden";
     if (bar > 0) body.style.paddingRight = `${bar}px`;
     return () => { body.style.overflow = before.overflow; body.style.paddingRight = before.pad; };
-  }, [open]);
+  }, [open, modal]);
   // Phones: keep the field above the on-screen keyboard.
   useEffect(() => {
     const vv = window.visualViewport, el = panel.current;
@@ -422,6 +473,41 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
     vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); window.addEventListener("resize", edge);
     return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); window.removeEventListener("resize", edge); el.style.removeProperty("--ak-kb"); el.removeAttribute("data-kb"); };
   }, [open, edge]);
+
+  // ---------- docked: the tab at the bottom edge, and the phone sheet's drag
+  const tabOn = dock && !disabled && !open && (dockTab === "always" || mini);
+  // At the very end of the page the tab tucks away, so it never sits on the footer.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    if (!tabOn) return;
+    const see = () => { const d = document.documentElement; setTucked(d.scrollHeight > window.innerHeight + 240 && window.innerHeight + window.scrollY >= d.scrollHeight - 96); };
+    see();
+    window.addEventListener("scroll", see, { passive: true }); window.addEventListener("resize", see);
+    return () => { window.removeEventListener("scroll", see); window.removeEventListener("resize", see); };
+  }, [tabOn, page]);
+  // A phone's sheet follows the finger down from its top bar, and lets go past a third of a hand.
+  const drag = useRef<{ y: number; id: number } | null>(null);
+  const dragStart = (e: PointerEvent<HTMLElement>) => {
+    if (!dock || !small || (e.target as HTMLElement).closest("button,a")) return;
+    settle();
+    drag.current = { y: e.clientY, id: e.pointerId };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const dragMove = (e: PointerEvent<HTMLElement>) => {
+    const d = drag.current, P = panel.current;
+    if (!d || !P || e.pointerId !== d.id) return;
+    P.style.transition = "none";
+    P.style.transform = `translateY(${Math.max(0, e.clientY - d.y)}px)`;
+  };
+  const dragEnd = (e: PointerEvent<HTMLElement>) => {
+    const d = drag.current, P = panel.current;
+    if (!d || !P || e.pointerId !== d.id) return;
+    drag.current = null;
+    const far = e.type === "pointerup" && e.clientY - d.y > 72;
+    void P.offsetHeight; // the sheet eases from where the finger left it
+    P.style.transition = "";
+    if (far) hide(dockTab === "minimised" ? "minimise" : undefined); else P.style.transform = "";
+  };
 
   // ---------- what the controls do
   const go = useCallback<Go>((href, event) => {
@@ -472,16 +558,37 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
   const last = turns[turns.length - 1];
   const status = busy ? `${copy.reading}.` : !last || last.role !== "assistant" ? "" : last.error ? `${copy.errorTitle} ${last.content}` : last.stopped ? copy.stopped : `${copy.answerReady} ${plainAnswer(last.content)}`;
 
-  return <div className={`ak${open ? " is-open" : ""}`}>
+  const lastQ = pairs[pairs.length - 1]?.q.content;
+  const composerEl = <form className="ak-composer" ref={composer} onSubmit={submit}>
+    <div className={`ak-well${hush ? " is-hush" : ""}`}>
+      <textarea ref={field} rows={1} maxLength={1000} value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={onKey} placeholder={!asked ? copy.placeholder : last?.error ? copy.errorPlaceholder : copy.followUpPlaceholder} aria-label={asked ? copy.followUpPlaceholder : copy.placeholder} enterKeyHint="send" />
+      <button className={`ak-send${busy ? " is-stop" : value ? " is-ready" : ""}`} type="submit" aria-label={busy ? copy.stop : copy.ask} aria-disabled={!busy && !value ? true : undefined}><span><Icon name={busy ? "stop" : "up"} /></span></button>
+    </div>
+    {about && !asked && <p className="ak-context"><span>{copy.about}&nbsp;</span><b>{about}</b><button type="button" aria-label={copy.aboutClear} onClick={() => { setPageOff(true); setAbout(""); field.current?.focus(); }}><Icon name="x" /></button></p>}
+  </form>;
+  const sugsEl = <div className="ak-sugs" ref={sugs} onScroll={edge} onMouseDown={e => e.preventDefault()}>
+    <ul className="ak-rows" ref={rows}>
+      {list.map(s => <li key={s}><button className="ak-row" type="button" onClick={e => { onEvent?.("ask_starter", { page, from: value ? "typing" : "starters" }); send(s, e.currentTarget.querySelector(".ak-t")); }}><span className="ak-t">{value ? <Marked text={s} value={value} /> : s}</span></button></li>)}
+    </ul>
+    <div className="ak-pwrap" ref={pagesWrap} inert={!found.length}>
+      <ul className="ak-rows" ref={pagesList}>
+        {pagesShown.map(p => <li key={p.href}><a className="ak-row" href={p.href} onClick={e => go(p.href, e)}><span className="ak-t">{p.title}</span><span className="ak-k">{p.kind}</span></a></li>)}
+      </ul>
+    </div>
+  </div>;
+
+  return <div className={`ak${open ? " is-open" : ""}${dock ? " is-dock" : ""}`}>
     <div className="ak-scrim" aria-hidden="true" onClick={hide} />
     <p className="ak-sr" role="status" aria-live="polite" aria-atomic="true">{open ? status : ""}</p>
-    <section ref={panel} className={`ak-panel${asked ? " is-asked" : ""}`} role="dialog" aria-modal="true" aria-labelledby={titleId} inert={!open}>
-      <header className="ak-top">
+    <section ref={panel} className={`ak-panel${asked ? " is-asked" : ""}`} role="dialog" aria-modal={modal ? "true" : undefined} aria-labelledby={titleId} inert={!open}>
+      <header className="ak-top" onPointerDown={dragStart} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={dragEnd}>
+        {dock && <span className="ak-grab" aria-hidden="true" />}
         {mark && <span className="ak-mark" aria-hidden="true">{mark}</span>}
         <p className="ak-name" id={titleId}>{copy.title}</p>
         <span className="ak-sp" />
         {asked && <button className="ak-textbtn" type="button" onClick={startOver}>{copy.startOver}</button>}
-        <button className="ak-tap" type="button" onClick={hide} aria-label={copy.close}><Icon name="x" /></button>
+        {dock && dockTab === "minimised" && <button className="ak-tap ak-min" type="button" onClick={() => hide("minimise")} aria-label={copy.minimise}><Icon name="down" /></button>}
+        <button className="ak-tap" type="button" onClick={hide} aria-label={copy.close}><Icon name={dock && dockTab === "always" ? "down" : "x"} /></button>
       </header>
       <div className="ak-start"><h2 className="ak-hello" ref={hello}>{copy.greeting}</h2></div>
       <div className="ak-log" ref={log} onScroll={e => e.currentTarget.classList.toggle("is-scrolled", e.currentTarget.scrollTop > 6)} role="log" aria-live="off" aria-label={copy.logLabel} tabIndex={-1}>
@@ -520,25 +627,18 @@ export const AskPanel = forwardRef<AskPanelHandle, AskPanelProps>(function AskPa
           })}
         </div>
       </div>
-      <form className="ak-composer" ref={composer} onSubmit={submit}>
-        <div className={`ak-well${hush ? " is-hush" : ""}`}>
-          <textarea ref={field} rows={1} maxLength={1000} value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={onKey} placeholder={!asked ? copy.placeholder : last?.error ? copy.errorPlaceholder : copy.followUpPlaceholder} aria-label={asked ? copy.followUpPlaceholder : copy.placeholder} enterKeyHint="send" />
-          <button className={`ak-send${busy ? " is-stop" : value ? " is-ready" : ""}`} type="submit" aria-label={busy ? copy.stop : copy.ask} aria-disabled={!busy && !value ? true : undefined}><span><Icon name={busy ? "stop" : "up"} /></span></button>
-        </div>
-        {about && !asked && <p className="ak-context"><span>{copy.about}&nbsp;</span><b>{about}</b><button type="button" aria-label={copy.aboutClear} onClick={() => { setPageOff(true); setAbout(""); field.current?.focus(); }}><Icon name="x" /></button></p>}
-      </form>
-      <div className="ak-sugs" ref={sugs} onScroll={edge} onMouseDown={e => e.preventDefault()}>
-        <ul className="ak-rows" ref={rows}>
-          {list.map(s => <li key={s}><button className="ak-row" type="button" onClick={e => { onEvent?.("ask_starter", { page, from: value ? "typing" : "starters" }); send(s, e.currentTarget.querySelector(".ak-t")); }}><span className="ak-t">{value ? <Marked text={s} value={value} /> : s}</span></button></li>)}
-        </ul>
-        <div className="ak-pwrap" ref={pagesWrap} inert={!found.length}>
-          <ul className="ak-rows" ref={pagesList}>
-            {pagesShown.map(p => <li key={p.href}><a className="ak-row" href={p.href} onClick={e => go(p.href, e)}><span className="ak-t">{p.title}</span><span className="ak-k">{p.kind}</span></a></li>)}
-          </ul>
-        </div>
-      </div>
+      {/* Docked, the field sits at the bottom from the start, so the questions come before it. */}
+      {dock ? <>{sugsEl}{composerEl}</> : <>{composerEl}{sugsEl}</>}
       <p className="ak-foot" ref={foot}>{copy.footer}{onHandOff && <> <button className="ak-textbtn" type="button" onClick={person}>{copy.handOff}</button></>}</p>
     </section>
+    {dock && <div className={`ak-tab${tabOn ? " is-on" : ""}${tucked ? " is-tucked" : ""}`} inert={!tabOn || tucked}>
+      <button ref={tab} className="ak-tab-open" type="button" onClick={() => show({ source: "tab", returnFocusTo: tab.current })}>
+        {mark && <span className="ak-mark" aria-hidden="true">{mark}</span>}
+        {lastQ ? <><span className="ak-sr">{copy.tabBack} </span><span className="ak-tab-t">{lastQ}</span></> : <span className="ak-tab-t">{copy.tab}</span>}
+        <Icon name="rise" />
+      </button>
+      {dockTab === "minimised" && <button className="ak-tab-x" type="button" onClick={() => { setMini(false); if (origin.current?.isConnected) origin.current.focus({ preventScroll: true }); }} aria-label={copy.tabClose}><Icon name="x" /></button>}
+    </div>}
   </div>;
 });
 
