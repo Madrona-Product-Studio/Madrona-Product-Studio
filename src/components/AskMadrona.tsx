@@ -5,7 +5,7 @@
 // src/lib/ask.ts (the nav's "Ask a question", the home hero, "Ask about this
 // service", the footer), and the "/" key opens it too. On /ask the page owns
 // the conversation and this panel stays shut.
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AskPanel, type AskCopy, type AskPanelHandle, type AskPlace, type AskTurn } from "../ask-panel";
 import { ASK_ENDPOINT, ENTRIES, KEY, STARTERS, askEvent, handOff } from "../lib/askChat";
@@ -35,10 +35,27 @@ const PLACES: AskPlace[] = ENTRIES.flatMap(e => {
   ];
 });
 
+// A comparison switch for the docked placement (2027-01, for Charlie to try
+// beside the centred panel): `?ask=dock` turns it on and is remembered for the
+// tab's session, `?ask=center` turns it back. `&tab=1` keeps a small tab at the
+// bottom edge whenever the panel is shut; `&tab=2` (the default) shows the tab
+// only after the visitor minimises the panel. With no parameter, and nothing
+// remembered, the panel is the centred one.
+const PLACE_KEY = "ask-placement", TAB_KEY = "ask-dock-tab";
+function askPlacement(search: string): { placement: "center" | "dock"; dockTab: "always" | "minimised" } {
+  const q = new URLSearchParams(search), ask = q.get("ask"), tab = q.get("tab");
+  try {
+    if (ask === "dock" || ask === "center") sessionStorage.setItem(PLACE_KEY, ask);
+    if (tab === "1" || tab === "2") sessionStorage.setItem(TAB_KEY, tab);
+    return { placement: sessionStorage.getItem(PLACE_KEY) === "dock" ? "dock" : "center", dockTab: sessionStorage.getItem(TAB_KEY) === "1" ? "always" : "minimised" };
+  } catch { return { placement: ask === "dock" ? "dock" : "center", dockTab: tab === "1" ? "always" : "minimised" }; }
+}
+
 const FROND = <img src="/brand/madrona-frond-only.svg" alt="" width={9} height={17} />;
 
 export default function AskMadrona() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const { placement, dockTab } = useMemo(() => askPlacement(search), [search]);
   const navigate = useNavigate();
   const panel = useRef<AskPanelHandle>(null);
   // /ask is the same conversation as a page; the internal pages have no Ask.
@@ -55,7 +72,13 @@ export default function AskMadrona() {
   }, [off]);
 
   // Follow a source: the panel closes so the page can be read.
-  const go = useCallback((href: string) => { panel.current?.close(); navigate(href); }, [navigate]);
+  // Docked on a wide screen it is not in the way, so it stays open beside the
+  // page; a phone's sheet folds down to its tab.
+  const go = useCallback((href: string) => {
+    if (placement !== "dock") panel.current?.close();
+    else if (window.matchMedia("(max-width:700px)").matches) panel.current?.minimise();
+    navigate(href);
+  }, [navigate, placement]);
   // "Talk to a person": the conversation goes to /connect as a short brief the
   // visitor reads and can edit before anything is sent (lib/askChat.ts).
   const person = useCallback((turns: AskTurn[], draft: string) => {
@@ -66,5 +89,5 @@ export default function AskMadrona() {
   }, [navigate]);
 
   return <AskPanel ref={panel} endpoint={ASK_ENDPOINT} storageKey={KEY} page={pathname} starters={STARTERS} startersShown={STARTERS.length} places={PLACES} copy={COPY} mark={FROND}
-    onEvent={askEvent} classify={classifyAnswer} onHandOff={person} onNavigate={go} disabled={off} />;
+    onEvent={askEvent} classify={classifyAnswer} onHandOff={person} onNavigate={go} disabled={off} placement={placement} dockTab={dockTab} />;
 }

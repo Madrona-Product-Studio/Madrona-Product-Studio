@@ -11,6 +11,14 @@ export type AskCopy = {
   sendToPerson: string;
   startOver: string;
   close: string;
+  /** Docked: folds the panel down to its tab. */
+  minimise: string;
+  /** Docked: the tab's words before anything is asked. */
+  tab: string;
+  /** Docked: read out before the last question on the tab. */
+  tabBack: string;
+  /** Docked: takes the tab away. */
+  tabClose: string;
   ask: string;
   stop: string;
   stopped: string;
@@ -36,6 +44,10 @@ export const ASK_COPY: AskCopy = {
   sendToPerson: "Send this question to a person",
   startOver: "Start over",
   close: "Close",
+  minimise: "Minimise",
+  tab: "Ask a question",
+  tabBack: "Back to your question:",
+  tabClose: "Dismiss",
   ask: "Ask",
   stop: "Stop",
   stopped: "Stopped.",

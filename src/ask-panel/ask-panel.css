@@ -196,6 +196,76 @@
   .ak-panel[data-kb]:not(.is-asked) .ak-sugs{padding-bottom:6px}
 }
 
+/* ---------- placement="dock": the same panel as a drawer at the bottom right.
+   It rises out of the bottom edge and folds back into it; nothing dims and the
+   page behind stays in use. The field sits at the bottom from the start, so on
+   send it is the words that move (up, to become the heading) and the bottom
+   edge never does. A small tab on the same edge brings it back. */
+.ak.is-dock{--ak-pad:24px;--ak-side:max(24px,env(safe-area-inset-right))}
+.ak.is-dock .ak-scrim{display:none}
+.ak.is-dock .ak-panel{
+  top:auto;left:auto;right:var(--ak-side);bottom:0;width:440px;max-width:calc(100vw - 32px);max-height:min(720px,calc(100dvh - 96px));
+  border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 0 0 1px rgba(26,23,20,.1),0 -2px 6px rgba(20,16,12,.05),0 -18px 48px -18px rgba(20,16,12,.38);
+  opacity:1;transform:translateY(calc(100% + 12px));transform-origin:100% 100%;
+  transition:transform 200ms cubic-bezier(.4,0,.8,.4),visibility 0s 200ms;
+}
+.ak.is-dock.is-open .ak-panel{transform:none;transition:transform 300ms var(--ak-out)}
+.ak.is-dock .ak-top{height:50px}
+.ak.is-dock .ak-top{padding-right:10px}
+.ak.is-dock .ak-top .ak-tap{width:38px}
+.ak.is-dock .ak-top .ak-textbtn{padding:0 8px}
+.ak.is-dock .ak-start{padding-top:10px}
+.ak.is-dock .ak-hello{margin-bottom:10px;font-size:22px;line-height:1.25}
+.ak.is-dock .ak-sugs{padding-top:0;padding-bottom:12px}
+.ak.is-dock .ak-sugs.is-over{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
+/* the pages that join while typing sit above the questions' last rule, nearest the field */
+.ak.is-dock .ak-context{margin:10px 0 0}
+.ak.is-dock .ak-panel:not(.is-asked) .ak-foot{padding-top:12px;padding-bottom:16px}
+.ak.is-dock .ak-q{font-size:20px}
+.ak.is-dock .ak-log{padding-top:6px}
+/* the newest question rests at the very top of the column, so the soft edge above it is kept short enough to leave its words whole */
+.ak.is-dock .ak-log.is-scrolled{-webkit-mask-image:linear-gradient(transparent,#000 8px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(transparent,#000 8px,#000 calc(100% - 44px),transparent)}
+.ak-grab{display:none}
+
+/* the tab: the drawer's top edge, left showing */
+.ak-tab{position:fixed;right:var(--ak-side);bottom:0;z-index:var(--ak-z);display:flex;align-items:stretch;max-width:calc(100vw - 32px);
+  padding-bottom:env(safe-area-inset-bottom);border-radius:12px 12px 0 0;background:var(--ak-ground);color:var(--ak-fg2);
+  box-shadow:0 0 0 1px rgba(26,23,20,.12),0 -8px 24px -12px rgba(20,16,12,.35);
+  font:600 14px/1 var(--ak-ff);letter-spacing:0;-webkit-font-smoothing:antialiased;
+  visibility:hidden;transform:translateY(calc(100% + 4px));transition:transform 160ms cubic-bezier(.4,0,.8,.4),visibility 0s 160ms}
+.ak-tab.is-on{visibility:visible;transform:none;transition:transform 260ms var(--ak-out) 120ms}
+.ak-tab.is-on.is-tucked{visibility:hidden;transform:translateY(calc(100% + 4px));transition:transform 160ms cubic-bezier(.4,0,.8,.4),visibility 0s 160ms}
+.ak-tab button{margin:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none;cursor:pointer}
+.ak-tab-open{display:flex;align-items:center;gap:8px;min-width:0;height:44px;padding:0 12px 0 16px;border-radius:12px 12px 0 0;transition:color 160ms ease}
+.ak-tab-open:hover{color:var(--ak-fg)}
+.ak-tab-open .ak-mark :is(img,svg){height:15px}
+.ak-tab-t{min-width:0;max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ak-tab-open .ak-icon{flex:none;width:16px;height:16px;color:var(--ak-mute);transition:transform 200ms var(--ak-out),color 160ms ease}
+.ak-tab-open:hover .ak-icon{transform:translateY(-2px);color:var(--ak-fg)}
+.ak-tab-x{display:grid;place-items:center;flex:none;width:40px;height:44px;padding:0;border-left:1px solid var(--ak-line)!important;border-radius:0 12px 0 0;color:var(--ak-mute)!important;transition:color 160ms ease}
+.ak-tab-x:hover{color:var(--ak-fg)!important}
+.ak-tab-x .ak-icon{width:14px;height:14px}
+.ak-tab :focus-visible{outline:2px solid var(--ak-accent);outline-offset:-3px;border-radius:9px}
+
+@media (max-width:700px){
+  /* a bottom sheet: as tall as what it holds, then the whole screen once there is an answer to read */
+  .ak.is-dock{--ak-pad:20px;--ak-side:max(16px,env(safe-area-inset-right))}
+  .ak.is-dock .ak-scrim{display:block;background:rgba(24,25,28,.3)}
+  .ak.is-dock .ak-panel{left:0;right:0;bottom:var(--ak-kb);width:100vw;max-width:none;max-height:calc(100dvh - var(--ak-kb) - 28px);border-radius:20px 20px 0 0;padding-top:0;padding-bottom:0;transform:translateY(calc(100% + 12px))}
+  .ak.is-dock.is-open .ak-panel{transform:none}
+  .ak.is-dock .ak-panel.is-asked{height:calc(100dvh - var(--ak-kb));max-height:none;border-radius:0;padding-top:env(safe-area-inset-top)}
+  .ak.is-dock .ak-top{height:58px;padding-top:10px;touch-action:none}
+  .ak-grab{display:block;position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(26,23,20,.2)}
+  .ak.is-dock .ak-panel.is-asked .ak-grab{top:calc(8px + env(safe-area-inset-top))}
+  .ak.is-dock .ak-hello{font-size:22px}
+  .ak.is-dock .ak-q{font-size:20px}
+  .ak.is-dock .ak-foot,.ak.is-dock .ak-panel.is-asked .ak-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .ak.is-dock .ak-panel:not(.is-asked) .ak-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .ak.is-dock .ak-panel[data-kb] .ak-foot{display:none}
+  .ak.is-dock .ak-panel[data-kb] .ak-composer{padding-bottom:12px}
+}
+
 @media (prefers-reduced-motion:reduce){
   .ak *,.ak *::before,.ak *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .ak-node::after{animation:none;opacity:.55;transform:none}
