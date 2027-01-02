@@ -65,6 +65,6 @@ export default function AskMadrona() {
     navigate("/connect?from=ask");
   }, [navigate]);
 
-  return <AskPanel ref={panel} endpoint={ASK_ENDPOINT} storageKey={KEY} page={pathname} starters={STARTERS} places={PLACES} copy={COPY} mark={FROND}
+  return <AskPanel ref={panel} endpoint={ASK_ENDPOINT} storageKey={KEY} page={pathname} starters={STARTERS} startersShown={STARTERS.length} places={PLACES} copy={COPY} mark={FROND}
     onEvent={askEvent} classify={classifyAnswer} onHandOff={person} onNavigate={go} disabled={off} />;
 }
